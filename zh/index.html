@@ -190,8 +190,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-5">
-    <script src="/assets/site.js?v=20261212-5" defer=""></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-6">
+    <script src="/assets/site.js?v=20261212-6" defer=""></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -247,9 +247,9 @@
         <div class="copy">
             <p class="origin" data-i18n="location">里昂独立软件工作室</p>
             <h1 data-i18n="hero.title">AI 做准备。<br><em>你来决定。</em></h1>
-            <p class="intro" data-i18n="intro">用 <a href="#taveni">Taveni</a> 找回会议中的承诺，用 <a href="#compagnon">Compagnon</a> 在旅途中灵活调整行程。</p>
+            <p class="intro" data-i18n="intro">开会时，<a href="#taveni">Taveni</a> 起草会议纪要，让你专心听。旅行时，<a href="#compagnon">Compagnon</a> 把行程和车票收在一起，让你随时调整计划。</p>
             <div class="actions"><a class="pill primary" href="#produits"><span data-i18n="explore">探索产品</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"></path></svg></a>
-                <button class="reel" aria-haspopup="dialog" hidden=""><svg aria-hidden="true"><use href="#triangle"></use></svg><span data-i18n="gallery">观看短片</span></button>
+                <button class="reel" aria-haspopup="dialog" aria-controls="films" hidden=""><span class="reel-art" aria-hidden="true"><svg><use href="#triangle"></use></svg></span><span data-i18n="gallery">观看短片</span></button>
             </div>
         </div>
         <div class="object">
@@ -264,7 +264,7 @@
         <h2 class="section-label" data-i18n="pair">两款产品</h2>
         <div class="grid">
             <article id="taveni">
-                <a class="poster" href="/assets/films/taveni-zh.mp4" aria-haspopup="dialog">
+                <a class="poster" href="/assets/films/taveni-zh.mp4" aria-haspopup="dialog" data-portrait="/assets/films/taveni-zh-portrait.mp4">
                     <img width="1440" height="810" src="/assets/films/taveni.webp" decoding="async" loading="lazy" alt="">
                     <div class="product-title"><h3><svg aria-hidden="true"><use href="#wave"></use></svg>Taveni</h3><span data-i18n="tTag">会议记忆</span></div>
                     <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span class="film-label"><strong data-i18n="tFilm">周五的报价单</strong><span data-i18n="watch">观看短片</span><time datetime="PT24S">00:24</time></span></span>
@@ -283,7 +283,7 @@
                 </div>
             </article>
             <article id="compagnon">
-                <a class="poster" href="/assets/films/compagnon-zh.mp4" aria-haspopup="dialog">
+                <a class="poster" href="/assets/films/compagnon-zh.mp4" aria-haspopup="dialog" data-portrait="/assets/films/compagnon-zh-portrait.mp4">
                     <img width="1440" height="810" src="/assets/films/compagnon.webp" decoding="async" loading="lazy" alt="">
                     <div class="product-title"><h3><svg aria-hidden="true"><use href="#sun"></use></svg>Compagnon</h3><span data-i18n="cTag">旅行手册</span></div>
                     <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span class="film-label"><strong data-i18n="cFilm">雨中的京都</strong><span data-i18n="watch">观看短片</span><time datetime="PT24S">00:24</time></span></span>
@@ -385,6 +385,27 @@
     </details>
     <a class="round up" href="#top" data-i18n="back" aria-label="返回顶部"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m7 7-7-7-7 7"></path></svg></a>
 </footer>
+<dialog id="films" aria-labelledby="film-choice">
+    <div class="bar">
+        <h2 id="film-choice" data-i18n="choose">选择短片</h2>
+        <form method="dialog"><button class="round" data-i18n="close" autofocus="" aria-label="关闭"><svg aria-hidden="true"><use href="#cross"></use></svg></button></form>
+    </div>
+    <div class="covers">
+        <button data-film="taveni">
+            <img width="720" height="900" src="/assets/films/taveni-portrait.webp" alt="" loading="lazy" decoding="async">
+            <span class="byline"><svg aria-hidden="true"><use href="#wave"></use></svg>Taveni</span>
+            <strong data-i18n="tFilm">周五的报价单</strong>
+            <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span data-i18n="watch">观看短片</span><time datetime="PT24S">00:24</time></span>
+        </button>
+        <button data-film="compagnon">
+            <img width="720" height="900" src="/assets/films/compagnon-portrait.webp" alt="" loading="lazy" decoding="async">
+            <span class="byline"><svg aria-hidden="true"><use href="#sun"></use></svg>Compagnon</span>
+            <strong data-i18n="cFilm">雨中的京都</strong>
+            <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span data-i18n="watch">观看短片</span><time datetime="PT24S">00:24</time></span>
+        </button>
+    </div>
+    <p data-i18n="fiction">虚构故事 · AI 配音 · 原创音乐</p>
+</dialog>
 <dialog id="cinema" aria-labelledby="film-title" aria-describedby="film-info">
     <div class="bar"><strong id="film-title"></strong><small id="film-info" data-i18n="fiction">虚构故事 · AI 配音 · 原创音乐</small>
         <form method="dialog"><button class="round" data-i18n="close" autofocus="" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"></path></svg></button></form>

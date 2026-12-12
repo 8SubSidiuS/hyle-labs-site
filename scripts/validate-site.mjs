@@ -321,6 +321,7 @@ for (const [language, page] of Object.entries(pages)) {
         referencedLocalAssets.add(target);
     };
     collectReference($("#sculpture").attr("data-src"));
+    $(".poster").each((_, node) => collectReference($(node).attr("data-portrait")));
     $("[src], [href]").each((_index, node) => {
         collectReference($(node).attr("src") || $(node).attr("href"));
     });

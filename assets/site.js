@@ -1,8 +1,9 @@
 (() => {
   "use strict";
 
+  const find = (selector, root = document) => root.querySelector(selector);
+  const all = selector => document.querySelectorAll(selector);
   const byId = id => document.getElementById(id);
-  // Keep old language links working on the static pages.
   const url = new URL(window.location.href);
   const lang = url.searchParams.get("lang")?.trim().toLowerCase();
   const localeCode = ["cn", "mandarin", "中文"].includes(lang) ? "zh" : lang?.slice(0, 2);
@@ -21,20 +22,18 @@
 
   const dialog = byId("cinema");
   if (!dialog) return;
-  // Published deep links from the former Taveni landing page.
-  const fragments = new Map([
-    ["#questions", "faq"], ["#hyle-labs", "studio"], ["#contenu", "main"],
-    ["#commencer", "taveni"], ["#probleme", "taveni"], ["#fonctionnement", "taveni"],
-    ["#difference", "taveni"], ["#capture-reelle", "taveni"],
-    ["#cout-ia", "taveni"], ["#souverainete", "taveni"]
-  ]);
-  const followLegacyLink = () => {
-    const id = fragments.get(window.location.hash);
-    if (id) byId(id).scrollIntoView();
-  };
-  window.addEventListener("hashchange", followLegacyLink);
-  followLegacyLink();
-  const menus = document.querySelectorAll("header details, footer details");
+  // Legacy anchors.
+  function legacy() {
+    const hash = location.hash.slice(1);
+    const id = {questions:"faq", "hyle-labs":"studio", contenu:"main"}[hash];
+    if (typeof id === "string") byId(id).scrollIntoView();
+    if (/^(commencer|probleme|fonctionnement|difference|capture-reelle|cout-ia|souverainete)$/.test(hash)) {
+      byId("taveni").scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", legacy);
+  legacy();
+  const menus = all("header details, footer details");
   document.addEventListener("click", event => {
     for (const menu of menus) {
       if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
@@ -45,33 +44,33 @@
     for (const menu of menus) {
       if (menu.open) {
         menu.open = false;
-        menu.querySelector("summary").focus();
+        find("summary", menu).focus();
       }
     }
   });
 
   const loop = byId("sculpture");
-  const toggle = document.querySelector(".toggle");
+  const toggle = find(".toggle");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const connection = navigator.connection;
-  let enabled = !reduced.matches && !connection?.saveData &&
-    !/2g|3g/.test(connection?.effectiveType || "") && !matchMedia("(max-width: 700px)").matches;
+  const net = navigator.connection;
+  let enabled = !reduced.matches && !net?.saveData &&
+    !/2g|3g/.test(net?.effectiveType || "") && !matchMedia("(max-width: 700px)").matches;
   let visible = false;
   function label() {
     toggle.setAttribute("aria-label", loop.paused ? toggle.dataset.play : toggle.dataset.pause);
     toggle.classList.toggle("running", !loop.paused);
   }
   function sync() {
-    if (!enabled || !visible || document.hidden || document.querySelector("dialog[open]")) {
+    if (!enabled || !visible || document.hidden || find("dialog[open]")) {
       loop.pause();
       return;
     }
     if (!loop.src) loop.src = loop.dataset.src;
     loop.play().catch(label);
   }
-  loop.addEventListener("playing", () => { loop.classList.add("ready"); label(); });
-  loop.addEventListener("pause", label);
-  loop.addEventListener("error", () => { toggle.hidden = true; loop.classList.remove("ready"); });
+  loop.onplaying = () => { loop.classList.add("ready"); label(); };
+  loop.onpause = label;
+  loop.onerror = () => { toggle.hidden = true; loop.classList.remove("ready"); };
   toggle.addEventListener("click", () => {
     enabled = loop.paused;
     sync();
@@ -88,95 +87,108 @@
   } else visible = true;
 
   const screen = byId("screen");
-  const cards = [...document.querySelectorAll("#produits article")];
+  const cards = [...all("#produits article")];
   const next = byId("next");
-  const locale = document.documentElement.dataset.siteLocale;
+  const html = document.documentElement;
   const passages = byId("passages");
   const explore = byId("explore-case");
-  let cues = [];
   function followNarration() {
     let current;
-    for (const cue of cues) if (cue.start <= screen.currentTime) current = cue;
-    for (const cue of cues) {
-      if (cue === current) cue.button.setAttribute("aria-current", "time");
-      else cue.button.removeAttribute("aria-current");
+    for (const button of all("#passages button")) {
+      if (+button.value <= screen.currentTime) current = button;
     }
+    const last = find("[aria-current]", passages);
+    if (last === current) return;
+    last?.removeAttribute("aria-current");
+    current?.setAttribute("aria-current", "time");
+  }
+  function play() {
+    screen.play().catch(() => {});
   }
   function setPassages(card) {
     passages.replaceChildren();
-    cues = [...card.querySelectorAll(".story [data-start]")].map(line => {
-      const start = Number(line.dataset.start);
+    for (const line of card.querySelectorAll(".story [data-start]")) {
       const item = document.createElement("li");
       const button = document.createElement("button");
       const stamp = document.createElement("span");
-      stamp.textContent = "0:" + String(Math.floor(start)).padStart(2, "0");
+      button.value = line.dataset.start;
+      stamp.textContent = "0:" + String(Math.floor(button.value)).padStart(2, "0");
       button.append(stamp, line.textContent);
       button.onclick = e => {
         if (e.detail) dialog.scrollTop = 0;
-        screen.currentTime = start;
-        screen.play().catch(() => {});
+        screen.currentTime = +button.value;
+        play();
       };
       item.append(button);
       passages.append(item);
-      return { start, button };
-    });
+    }
   }
-  screen.addEventListener("timeupdate", followNarration);
-  screen.addEventListener("seeked", followNarration);
-  screen.addEventListener("playing", () => dialog.classList.remove("finished"));
-  screen.addEventListener("ended", () => dialog.classList.add("finished"));
+  screen.ontimeupdate = screen.onseeked = followNarration;
+  screen.onplaying = () => dialog.classList.remove("finished");
+  screen.onended = () => dialog.classList.add("finished");
   const title = byId("film-title");
   function show(card) {
-    const other = cards.find(item => item !== card);
-    title.textContent = card.querySelector(".film-label strong").textContent;
-    screen.setAttribute("aria-label", card.querySelector("h3").textContent + " · " + title.textContent);
+    const other = cards.find(c => c !== card);
+    title.textContent = find(".film-label strong", card).textContent;
+    screen.setAttribute("aria-label", find("h3", card).textContent + " · " + title.textContent);
     dialog.dataset.product = card.id;
     dialog.classList.remove("finished");
     setPassages(card);
-    const example = document.querySelector('#studio .example[data-for="' + card.id + '"]');
-    explore.querySelector("span").textContent = example.querySelector("span").textContent;
+    const example = find('#studio .example[data-for="' + card.id + '"]');
+    find("span", explore).textContent = find("span", example).textContent;
     explore.onclick = () => {
       screen.pause();
       dialog.close();
       example.click();
     };
-    next.querySelector("strong").textContent = other.querySelector("h3").textContent;
+    find("strong", next).textContent = find("h3", other).textContent;
     next.onclick = () => show(other);
     const cc = screen.textTracks[0]?.mode === "showing";
     screen.pause();
     screen.replaceChildren();
-    screen.poster = card.querySelector("img").src;
-    screen.src = card.querySelector(".poster").href;
+    const poster = find(".poster", card);
+    const portrait = matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
+    dialog.classList.toggle("portrait", portrait);
+    screen.poster = portrait ? find('[data-film="' + card.id + '"] img').src : find("img", card).src;
+    screen.src = portrait ? poster.dataset.portrait : poster.href;
     followNarration();
     const track = document.createElement("track");
     track.kind = "captions";
-    track.label = document.querySelector(".language-button[aria-current]").textContent;
-    track.srclang = document.documentElement.lang;
-    track.src = "/assets/films/" + card.id + "-" + locale + ".vtt";
+    track.label = find(".language-button[aria-current]").textContent;
+    track.srclang = html.lang;
+    track.src = "/assets/films/" + card.id + "-" + html.dataset.siteLocale + ".vtt";
     screen.append(track);
     if (cc) track.track.mode = "showing";
-    if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
-    sync();
-    screen.play().catch(() => {});
+    openPanel(dialog);
+    play();
   }
   if (!dialog.showModal) return;
-  const reel = document.querySelector(".reel");
+  const films = byId("films");
+  function openPanel(panel) {
+    if (!panel.open) panel.showModal();
+    panel.scrollTop = 0;
+    sync();
+  }
+  const reel = find(".reel");
   reel.hidden = false;
-  reel.onclick = () => show(cards[0]);
-  for (const button of document.querySelectorAll(".example")) {
+  reel.onclick = () => openPanel(films);
+  for (const button of all("[data-film]")) {
+    button.onclick = () => {
+      films.close();
+      show(byId(button.dataset.film));
+    };
+  }
+  for (const button of all(".example")) {
     const panel = byId(button.dataset.for + "-case");
     button.hidden = false;
     button.onclick = () => {
-      panel.querySelector("input").checked = true;
-      panel.showModal();
-      panel.scrollTop = 0;
-      sync();
+      find("input", panel).checked = true;
+      openPanel(panel);
     };
+  }
+  for (const panel of all("dialog")) {
     panel.onclose = sync;
-    panel.onclick = event => {
-      if (event.target === panel) panel.close();
-    };
+    panel.onclick = e => { if (e.target === panel) panel.close(); };
   }
   const copy = byId("copy");
   if (navigator.clipboard?.writeText) {
@@ -195,21 +207,17 @@
     };
   }
   for (const card of cards) {
-    card.querySelector(".poster").addEventListener("click", event => {
+    find(".poster", card).addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       show(card);
     });
   }
-  dialog.addEventListener("click", event => {
-    if (event.target === dialog) dialog.close();
-  });
   dialog.addEventListener("close", () => {
     if (dialog.open) return;
     screen.pause();
     screen.replaceChildren();
     screen.removeAttribute("src");
     screen.load();
-    sync();
   });
 })();

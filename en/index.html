@@ -190,8 +190,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-5">
-    <script src="/assets/site.js?v=20261212-5" defer=""></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-6">
+    <script src="/assets/site.js?v=20261212-6" defer=""></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -247,9 +247,9 @@
         <div class="copy">
             <p class="origin" data-i18n="location">Independent software studio in Lyon</p>
             <h1 data-i18n="hero.title">AI prepares.<br><em>You decide.</em></h1>
-            <p class="intro" data-i18n="intro">Use <a href="#taveni">Taveni</a> to find out who agreed to what in a meeting. With <a href="#compagnon">Compagnon</a>, adjust your itinerary as you travel.</p>
+            <p class="intro" data-i18n="intro"><a href="#taveni">Taveni</a> drafts your meeting notes so you can listen. <a href="#compagnon">Compagnon</a> keeps your itinerary and tickets together so you can change plans as you travel.</p>
             <div class="actions"><a class="pill primary" href="#produits"><span data-i18n="explore">Explore products</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"></path></svg></a>
-                <button class="reel" aria-haspopup="dialog" hidden=""><svg aria-hidden="true"><use href="#triangle"></use></svg><span data-i18n="gallery">Watch films</span></button>
+                <button class="reel" aria-haspopup="dialog" aria-controls="films" hidden=""><span class="reel-art" aria-hidden="true"><svg><use href="#triangle"></use></svg></span><span data-i18n="gallery">Watch films</span></button>
             </div>
         </div>
         <div class="object">
@@ -264,7 +264,7 @@
         <h2 class="section-label" data-i18n="pair">Our two products</h2>
         <div class="grid">
             <article id="taveni">
-                <a class="poster" href="/assets/films/taveni-en.mp4" aria-haspopup="dialog">
+                <a class="poster" href="/assets/films/taveni-en.mp4" aria-haspopup="dialog" data-portrait="/assets/films/taveni-en-portrait.mp4">
                     <img width="1440" height="810" src="/assets/films/taveni.webp" decoding="async" loading="lazy" alt="">
                     <div class="product-title"><h3><svg aria-hidden="true"><use href="#wave"></use></svg>Taveni</h3><span data-i18n="tTag">Meeting memory</span></div>
                     <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span class="film-label"><strong data-i18n="tFilm">Friday’s quote</strong><span data-i18n="watch">Watch film</span><time datetime="PT24S">00:24</time></span></span>
@@ -283,7 +283,7 @@
                 </div>
             </article>
             <article id="compagnon">
-                <a class="poster" href="/assets/films/compagnon-en.mp4" aria-haspopup="dialog">
+                <a class="poster" href="/assets/films/compagnon-en.mp4" aria-haspopup="dialog" data-portrait="/assets/films/compagnon-en-portrait.mp4">
                     <img width="1440" height="810" src="/assets/films/compagnon.webp" decoding="async" loading="lazy" alt="">
                     <div class="product-title"><h3><svg aria-hidden="true"><use href="#sun"></use></svg>Compagnon</h3><span data-i18n="cTag">Travel journal</span></div>
                     <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span class="film-label"><strong data-i18n="cFilm">Kyoto in the rain</strong><span data-i18n="watch">Watch film</span><time datetime="PT24S">00:24</time></span></span>
@@ -385,6 +385,27 @@
     </details>
     <a class="round up" href="#top" data-i18n="back" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m7 7-7-7-7 7"></path></svg></a>
 </footer>
+<dialog id="films" aria-labelledby="film-choice">
+    <div class="bar">
+        <h2 id="film-choice" data-i18n="choose">Choose a film</h2>
+        <form method="dialog"><button class="round" data-i18n="close" autofocus="" aria-label="Close"><svg aria-hidden="true"><use href="#cross"></use></svg></button></form>
+    </div>
+    <div class="covers">
+        <button data-film="taveni">
+            <img width="720" height="900" src="/assets/films/taveni-portrait.webp" alt="" loading="lazy" decoding="async">
+            <span class="byline"><svg aria-hidden="true"><use href="#wave"></use></svg>Taveni</span>
+            <strong data-i18n="tFilm">Friday’s quote</strong>
+            <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span data-i18n="watch">Watch film</span><time datetime="PT24S">00:24</time></span>
+        </button>
+        <button data-film="compagnon">
+            <img width="720" height="900" src="/assets/films/compagnon-portrait.webp" alt="" loading="lazy" decoding="async">
+            <span class="byline"><svg aria-hidden="true"><use href="#sun"></use></svg>Compagnon</span>
+            <strong data-i18n="cFilm">Kyoto in the rain</strong>
+            <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span data-i18n="watch">Watch film</span><time datetime="PT24S">00:24</time></span>
+        </button>
+    </div>
+    <p data-i18n="fiction">Fiction · AI-generated voice · Original score</p>
+</dialog>
 <dialog id="cinema" aria-labelledby="film-title" aria-describedby="film-info">
     <div class="bar"><strong id="film-title"></strong><small id="film-info" data-i18n="fiction">Fiction · AI-generated voice · Original score</small>
         <form method="dialog"><button class="round" data-i18n="close" autofocus="" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"></path></svg></button></form>

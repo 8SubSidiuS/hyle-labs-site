@@ -1,6 +1,7 @@
 // Build-time copy. Each row is French, English, Spanish, Simplified Chinese.
 export const copy = {
     faqNav: ["FAQ", "FAQ", "Preguntas", "常见问题"],
+    choose: ["Choisir un film", "Choose a film", "Elige un corto", "选择短片"],
     gallery: ["Voir les films", "Watch films", "Ver cortos", "观看短片"],
     pair: ["Nos deux produits", "Our two products", "Nuestros dos productos", "两款产品"],
     tTag: ["La mémoire des réunions", "Meeting memory", "La memoria de las reuniones", "会议记忆"],
@@ -63,7 +64,7 @@ export const copy = {
     home: ["Accueil", "Home", "Inicio", "首页"],
     location: ["Éditeur de logiciels indépendant à Lyon", "Independent software studio in Lyon", "Estudio de software independiente en Lyon", "里昂独立软件工作室"],
     "hero.title": ["L’IA prépare.<br><em>Vous décidez.</em>", "AI prepares.<br><em>You decide.</em>", "La IA prepara.<br><em>Tú decides.</em>", "AI 做准备。<br><em>你来决定。</em>"],
-    intro: ["Avec <a href=\"#taveni\">Taveni</a>, retrouvez les engagements pris en réunion. Avec <a href=\"#compagnon\">Compagnon</a>, ajustez votre itinéraire au fil du voyage.", "Use <a href=\"#taveni\">Taveni</a> to find out who agreed to what in a meeting. With <a href=\"#compagnon\">Compagnon</a>, adjust your itinerary as you travel.", "Con <a href=\"#taveni\">Taveni</a>, recupera los compromisos de cada reunión. Con <a href=\"#compagnon\">Compagnon</a>, ajusta tu itinerario sobre la marcha.", "用 <a href=\"#taveni\">Taveni</a> 找回会议中的承诺，用 <a href=\"#compagnon\">Compagnon</a> 在旅途中灵活调整行程。"],
+    intro: ["En réunion, <a href=\"#taveni\">Taveni</a> prépare le compte rendu pour vous laisser écouter. En voyage, <a href=\"#compagnon\">Compagnon</a> rassemble vos étapes et vos billets pour vous laisser improviser.", "<a href=\"#taveni\">Taveni</a> drafts your meeting notes so you can listen. <a href=\"#compagnon\">Compagnon</a> keeps your itinerary and tickets together so you can change plans as you travel.", "En una reunión, <a href=\"#taveni\">Taveni</a> prepara el acta para que puedas escuchar. De viaje, <a href=\"#compagnon\">Compagnon</a> reúne tu itinerario y tus billetes para que puedas improvisar.", "开会时，<a href=\"#taveni\">Taveni</a> 起草会议纪要，让你专心听。旅行时，<a href=\"#compagnon\">Compagnon</a> 把行程和车票收在一起，让你随时调整计划。"],
     explore: ["Découvrir les produits", "Explore products", "Ver productos", "探索产品"],
     motion: ["Animer la sculpture", "Animate sculpture", "Animar la escultura", "播放雕塑动画"],
     pause: ["Mettre en pause", "Pause animation", "Pausar animación", "暂停动画"],

@@ -172,6 +172,7 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
         });
         const file = language === "fr" ? name : name + "-" + language;
         $(node).attr("href", "/assets/films/" + file + ".mp4");
+        $(node).attr("data-portrait", "/assets/films/" + file + "-portrait.mp4");
     });
     $("#taveni-images img").each((_, node) => {
         const image = $(node);

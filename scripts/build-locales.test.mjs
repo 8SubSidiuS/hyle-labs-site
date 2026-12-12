@@ -192,3 +192,22 @@ test("the two interface comparisons are localized and usable without scripts", (
         }
     }
 });
+
+test("the film picker offers both products and defers the portrait streams", () => {
+    const pages = generateLocalizedArtifacts(repoRoot);
+    for (const [locale, route] of Object.entries(localeRoutes)) {
+        const $ = load(pages.get(route.slice(1) + "index.html"));
+        const picker = $("#" + $(".reel").attr("aria-controls"));
+        assert.equal(picker.find("[data-film]").length, 2);
+        assert.equal(picker.find("video,source").length, 0);
+        for (const name of ["taveni", "compagnon"]) {
+            const cover = picker.find('[data-film="' + name + '"]');
+            const poster = $("#" + name + " .poster");
+            assert.equal(cover.find("strong").text(), poster.find("strong").text());
+            assert.equal(cover.find("img").attr("loading"), "lazy");
+            const file = name + (locale === "fr" ? "" : "-" + locale) + "-portrait.mp4";
+            assert.equal(poster.attr("data-portrait"), "/assets/films/" + file);
+            assert.equal($('[src$="' + file + '"]').length, 0);
+        }
+    }
+});
