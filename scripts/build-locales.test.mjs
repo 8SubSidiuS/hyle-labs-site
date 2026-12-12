@@ -293,3 +293,22 @@ test("product navigation, canonical URLs, language switches and examples maintai
         }
     }
 });
+
+test("Taveni uses a single wordmark with the check as its v in every locale", () => {
+    for (const [file, html] of generateLocalizedArtifacts(repoRoot)) {
+        if (!file.endsWith("index.html")) continue;
+        const $ = load(html);
+        assert.equal($("#taveni-wordmark").length, 1, file);
+        assert.equal($("#taveni-wordmark path").length, 2, file);
+        assert.equal($("#taveni-wordmark path").last().attr("d"), "m1098 235h166l104 302 180-522h179l-299 706h-124z");
+        for (const selector of [".catalog", ...($(".opening").length
+            ? ($(".taveni").length ? [".opening h1"] : [])
+            : ["#taveni h3", ".signature", ".byline", ".full-films", "#taveni-case .bar"])]) {
+            const logo = $(selector).find("svg.taveni-logo");
+            assert.equal(logo.length, 1, file + " " + selector);
+            assert.equal(logo.attr("aria-hidden"), "true");
+            assert.equal(logo.find("use").attr("href"), "#taveni-wordmark");
+            assert.equal(logo.next(".taveni-label").text(), "Taveni");
+        }
+    }
+});

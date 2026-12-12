@@ -679,3 +679,21 @@ fieldset:has(label:last-of-type :checked)+div .answer:first-child {display:none}
     #theater nav button {flex-direction:column;justify-content:center;align-items:start;gap:4px}
     #theater .retry {grid-column:1/-1}
 }
+
+/* Le V est la coche du mot dessiné dans apps/taveni/index.html. */
+#top svg.taveni-logo {
+    --taveni-check:#0f766e;
+    color:#1d1d1f;
+    display:block;
+    stroke:none;
+    width:2.955em;
+    height:.732em;
+}
+.catalog a svg.taveni-logo {font-size:20px;margin-block:4px 6px}
+.opening h1 span svg.taveni-logo {font-size:1.24em}
+.signature svg.taveni-logo {font-size:24px}
+[data-theme=dark] #top svg.taveni-logo, #top :is(.poster,.signature,.covers,.case) svg.taveni-logo {
+    color:#f8fafc;
+    --taveni-check:#5eead4;
+}
+.taveni-label {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

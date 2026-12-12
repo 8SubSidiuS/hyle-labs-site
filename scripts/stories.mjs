@@ -77,12 +77,15 @@ function feature(name, language, title, dict) {
     </figure>`;
 }
 
+const taveniLogo = '<svg class="taveni-logo" aria-hidden="true" focusable="false" viewBox="0 0 2955 732"><use href="#taveni-wordmark"/></svg><i class="taveni-label">Taveni</i>';
+
 export function addStories($, language, dict, root) {
+    $("[data-taveni-logo]").replaceWith(taveniLogo);
     const copy = Object.fromEntries(rows("stories", language));
     $("#manifeste").html(feature("manifeste", language, copy.manifest, dict));
     $("#films .covers").after(`<nav class="full-films" aria-label="${dict.gallery}">
         <a id="manifest-link" href="#manifeste"><span>Hylé Labs</span>${copy.manifest}<time>1:02</time></a>
-        <a href="${root}taveni/"><span>Taveni</span>${copy.tFilm}<time>1:18</time></a>
+        <a href="${root}taveni/"><span>${taveniLogo}</span>${copy.tFilm}<time>1:18</time></a>
         <a href="${root}compagnon/"><span>Compagnon</span>${copy.cFilm}<time>1:18</time></a>
     </nav>`);
     for (const name of ["taveni","compagnon"]) {
@@ -135,7 +138,7 @@ export function productPage(html, language, name, contract, routes, origin) {
     }).join("");
     $("main").attr("class","product "+name).html(`
         <section class="wrap opening">
-            <div><h1><span><svg aria-hidden="true"><use href="#${isTeam?"wave":"sun"}"/></svg>${brand}</span>${t("Title")}</h1>
+            <div><h1><span>${isTeam ? taveniLogo : '<svg aria-hidden="true"><use href="#sun"/></svg>Compagnon'}</span>${t("Title")}</h1>
             <p>${t("Intro")}</p><a class="pill" href="#scenario">${dict.example}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
             <small class="state">${dict[name[0]+"Status"]}</small></div>
             ${feature(isTeam?"memoire":"voyage", language, t("Film"), dict)}
