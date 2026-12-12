@@ -145,8 +145,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-3">
-    <script src="/assets/site.js?v=20261212-3" defer></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-4">
+    <script src="/assets/site.js?v=20261212-4" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -221,7 +221,7 @@
                 <a class="poster" href="/assets/films/taveni.mp4" aria-haspopup="dialog">
                     <img width="1440" height="810" src="/assets/films/taveni.webp" decoding="async" loading="lazy" alt="">
                     <div class="product-title"><h3><svg aria-hidden="true"><use href="#wave"/></svg>Taveni</h3><span data-i18n="tTag"></span></div>
-                    <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"/></svg></span><span data-i18n="watch"></span><time datetime="PT24S">00:24</time></span>
+                    <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"/></svg></span><span class="film-label"><strong data-i18n="tFilm"></strong><span data-i18n="watch"></span><time datetime="PT24S">00:24</time></span></span>
                 </a>
                 <div class="body">
                     <h4 data-i18n="tLead"></h4>
@@ -240,7 +240,7 @@
                 <a class="poster" href="/assets/films/compagnon.mp4" aria-haspopup="dialog">
                     <img width="1440" height="810" src="/assets/films/compagnon.webp" decoding="async" loading="lazy" alt="">
                     <div class="product-title"><h3><svg aria-hidden="true"><use href="#sun"/></svg>Compagnon</h3><span data-i18n="cTag"></span></div>
-                    <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"/></svg></span><span data-i18n="watch"></span><time datetime="PT24S">00:24</time></span>
+                    <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"/></svg></span><span class="film-label"><strong data-i18n="cFilm"></strong><span data-i18n="watch"></span><time datetime="PT24S">00:24</time></span></span>
                 </a>
                 <div class="body">
                     <h4 data-i18n="cLead"></h4>
@@ -321,9 +321,16 @@
     <div class="bar"><strong id="film-title"></strong><small id="film-info" data-i18n="fiction"></small>
         <form method="dialog"><button class="round" data-i18n="close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form>
     </div>
-    <video id="screen" controls playsinline preload="none"></video>
-    <div class="bar"><details class="story"><summary data-i18n="transcript"></summary><p></p></details>
-        <button id="next"><span data-i18n="next"></span> · <strong></strong> →</button>
+    <div class="screening">
+        <video id="screen" controls playsinline preload="none"></video>
+        <div class="film-actions">
+            <button id="explore-case" aria-haspopup="dialog"><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            <button id="next"><span data-i18n="next"></span> · <strong></strong><svg aria-hidden="true"><use href="#triangle"/></svg></button>
+        </div>
+        <section class="chapters" aria-labelledby="chapter-title">
+            <h2 id="chapter-title" data-i18n="chapters"></h2>
+            <ol id="passages"></ol>
+        </section>
     </div>
 </dialog>
 <dialog id="taveni-case" class="case" aria-labelledby="taveni-title">

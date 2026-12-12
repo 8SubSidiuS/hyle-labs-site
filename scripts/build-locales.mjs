@@ -136,6 +136,15 @@ const makeRootRelativeAssets = ($) => {
     });
 };
 
+function cueTimes(name, language) {
+    // The fourth shot has two spoken beats. Keep the subtitle break on the recorded pause.
+    const breaks = {
+        taveni: { fr: 16.65, en: 17.1, es: 16.9, zh: 17.1 },
+        compagnon: { fr: 16.95, en: 16.6, es: 17, zh: 16.85 }
+    };
+    return [0, 4, 9, 14, breaks[name][language], 20, 24];
+}
+
 export const renderLocalizedPage = (language, sourceHtml, contract) => {
     assert(Object.hasOwn(generatedLocaleFiles, language), `Unsupported generated locale: ${language}`);
     const $ = load(sourceHtml, { decodeEntities: false });
@@ -151,7 +160,16 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
     setLocalizedMetadata($, language, contract);
     makeRootRelativeAssets($);
     $(".poster").each((_, node) => {
-        const name = $(node).closest("article").attr("id");
+        const card = $(node).closest("article");
+        const name = card.attr("id");
+        const times = cueTimes(name, language);
+        const lines = contract.subtitles[language][name];
+        assert.equal(lines.length, times.length - 1, "Missing narration segment for " + name);
+        const transcript = card.find(".story p").empty();
+        lines.forEach((text, i) => {
+            if (i) transcript.append(" ");
+            transcript.append($("<span>").attr("data-start", times[i]).text(text));
+        });
         const file = language === "fr" ? name : name + "-" + language;
         $(node).attr("href", "/assets/films/" + file + ".mp4");
     });
@@ -199,15 +217,9 @@ export const generateLocalizedArtifacts = (root = repoRoot) => {
         artifacts.set(relativePath, renderLocalizedPage(language, sourceHtml, contract));
     }
     const cue = seconds => "00:00:" + seconds.toFixed(3).padStart(6, "0");
-    // The fourth shot has two spoken beats. Keep the subtitle break on the recorded pause.
-    const breaks = {
-        taveni: { fr: 16.65, en: 17.1, es: 16.9, zh: 17.1 },
-        compagnon: { fr: 16.95, en: 16.6, es: 17, zh: 16.85 }
-    };
     for (const [language, stories] of Object.entries(contract.subtitles)) {
         for (const [name, lines] of Object.entries(stories)) {
-            const times = [0, 4, 9, 14, breaks[name][language], 20, 24];
-            if (lines.length !== times.length - 1) throw new Error("Missing narration segment for " + name);
+            const times = cueTimes(name, language);
             const cues = lines.map((line, i) => cue(times[i]) + " --> " + cue(times[i+1]) + "\n" + line);
             artifacts.set("assets/films/" + name + "-" + language + ".vtt", "WEBVTT\n\n" + cues.join("\n\n") + "\n");
         }

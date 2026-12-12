@@ -99,7 +99,15 @@ article {min-width:0;display:flex;flex-direction:column}
 #compagnon .product-title {color:#3c1b09}
 #taveni .product-title {text-shadow:0 1px 5px #002223aa}
 #taveni .poster:after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#02191e99,transparent 59%)}
-.play {gap:13px;font-size:14px;font-weight:550;text-shadow:0 1px 5px #0005}
+.poster:before {content:"";position:absolute;inset:45% 0 0;z-index:-1;background:linear-gradient(0deg,#001011b8,transparent)}
+#compagnon .poster:before {background:linear-gradient(0deg,#260e0abc,transparent)}
+.play {gap:14px;font-size:13px;font-weight:460;text-shadow:0 1px 5px #0005}
+.film-label strong {display:block;font:560 clamp(18px,1.72vw,26px)/1.16 var(--display);letter-spacing:-.02em;margin-bottom:4px}
+.film-label time {margin-left:11px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .film-label {transition:transform .35s ease}
+    .poster:hover .film-label {transform:translateX(4px)}
+}
 .play .round {width:46px;height:46px;background:#ffffff1a;backdrop-filter:blur(15px);border:1px solid #ffffff7a;transition:.24s}
 .poster:hover .round,.poster:focus-visible .round {color:#112b29;background:white}
 .play time {border-left:1px solid #fff7;padding-left:13px;line-height:1;font-size:12px;font-weight:450;font-variant-numeric:tabular-nums}
@@ -183,12 +191,48 @@ dialog::backdrop {background:#081313cf;backdrop-filter:blur(12px)}
 .bar form {margin-left:auto}
 .bar small {color:#d5dad6}
 .bar button {font-size:14px;white-space:nowrap}
-#screen {width:100%;aspect-ratio:16/9;display:block;background:black}
+#cinema {--accent:#8df2d8;--panel:#0f1b1b;background:var(--panel);width:min(95vw,1360px,185dvh);color-scheme:dark;box-shadow:0 24px 96px #0005}
+#cinema[data-product=compagnon] {--accent:#ffcb98;--panel:#201818}
+#cinema>.bar {position:sticky;top:0;z-index:2;background:var(--panel)}
+#cinema :focus-visible {outline-color:var(--accent);outline-offset:2px}
+#film-title {font:600 23px/1.1 var(--display);letter-spacing:-.03em;color:var(--accent)}
+.screening {display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,28vw,380px);grid-template-rows:auto auto}
+#screen {width:100%;aspect-ratio:16/9;display:block;background:black;align-self:center}
 #screen::cue {font-family:Inter,sans-serif}
-dialog .story,dialog .story p {margin:0;color:#d5dad6}
-dialog .story summary:hover {color:white}
-dialog .story p {max-width:72ch}
-.bar:last-child {align-items:baseline;padding-block:16px}
+.film-actions {display:flex;align-items:center;justify-content:space-between;gap:6px 20px;padding:14px 22px;flex-wrap:wrap}
+.film-actions button {display:flex;align-items:center;gap:7px;min-height:44px;font-size:14px;font-weight:520;letter-spacing:-.018em;line-height:1.35}
+#explore-case {padding:8px 18px;border-radius:28px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);transition:color .25s,background .25s}
+#explore-case:hover,#explore-case:focus-visible,#cinema.finished #explore-case {color:#121716;background:var(--accent)}
+#next {color:#d5dad6}
+#next strong,#next:hover {color:white}
+#next svg {width:13px;fill:var(--accent);stroke:none}
+.chapters {grid-area:1/2/3/3;border-left:1px solid #ffffff19;padding:8px 18px 18px;display:flex;flex-direction:column}
+.chapters h2 {margin:4px 12px 16px;font-size:21px}
+#passages {list-style:none;padding:0;margin:0;display:grid;gap:3px;flex:1}
+#passages button {width:100%;height:100%;min-height:44px;color:#c3cbca;display:flex;text-align:left;align-items:center;gap:13px;padding:10px 12px;font-size:14px;letter-spacing:-.012em;line-height:1.47;border-radius:10px;transition:background .2s,color .2s}
+#passages span {font-size:12px;letter-spacing:.015em;font-variant-numeric:tabular-nums;color:#adb6b4}
+#passages button:hover {background:#ffffff0b;color:white}
+#passages [aria-current] {background:color-mix(in srgb,var(--accent) 11%,transparent);color:white}
+#passages [aria-current] span {color:var(--accent);font-weight:620}
+@media (max-width:970px),(max-height:540px) {
+    #cinema {width:min(94vw,760px,149dvh)}
+    .screening {display:block}
+    .chapters {border-left:0;border-top:1px solid #ffffff19;padding:16px 10px 12px}
+    .chapters h2 {font-size:18px;margin:2px 12px 10px}
+    #passages {gap:0}
+    #passages button {padding-block:6px}
+    .film-actions {padding:10px 14px}
+}
+@media (max-width:570px) {
+    #film-title {font-size:18px}
+    #cinema .bar:first-child {display:grid;grid-template-columns:1fr auto;gap:3px 6px;padding:10px 12px}
+    #cinema form {grid-area:1/2/3/3}
+    #film-info {grid-column:1}
+    .chapters {padding-block:12px 8px}
+    .film-actions {flex-direction:column;gap:0;padding:14px 10px 4px}
+    #explore-case {justify-content:center;width:100%}
+    #passages button {font-size:13px}
+}
 .case {width:min(94vw,568px);border-radius:24px;background:var(--paper);color:var(--ink)}
 .case .bar {padding:12px 20px 12px 30px;background:#063f3b;color:white;position:sticky;top:0;z-index:1}
 #compagnon-case .bar {background:#6f3417}
@@ -247,7 +291,7 @@ fieldset:has(label:last-of-type :checked)+div .answer:first-child {display:none}
     .actions {column-gap:13px}
     .primary {padding:0 14px;gap:8px}
     .product-title span {margin-top:5px;font-size:12px}
-    .play {font-size:13px}
+    .play {font-size:12px;gap:10px}
     .poster {border-radius:16px}
     .catalog .dropdown {left:auto;right:0}
     .poster h3 {font-size:3.53vw}
@@ -297,7 +341,7 @@ fieldset:has(label:last-of-type :checked)+div .answer:first-child {display:none}
     #studio .parallels p {margin-right:0}
     #film-info {font-size:11px;text-wrap:balance}
     #cinema .bar:first-child {gap:10px}
-    #cinema .round {width:32px;height:36px}
+    #cinema .round {width:40px;height:40px}
     #studio p {font-size:16px}
     #faq summary {padding-block:20px}
     footer {display:grid;grid-template-columns:auto auto 1fr;gap:12px 20px;font-size:12px}

@@ -104,12 +104,20 @@ test("the publisher gives each product its own local film, transcript and contac
             assert.equal(app.publisher["@id"], publisher["@id"]);
             const name = app.name.toLowerCase();
             const card = $("#" + name);
+            const label = card.find(".poster .film-label strong");
+            assert.equal(label.length, 1);
+            assert.equal(label.text(), contract.translations[locale][name === "taveni" ? "tFilm" : "cFilm"]);
             const suffix = locale === "fr" ? "" : "-" + locale;
             assert.equal(card.find(".poster").attr("href"), "/assets/films/" + name + suffix + ".mp4");
             const vtt = artifacts.get("assets/films/" + name + "-" + locale + ".vtt");
             assert.equal(vtt.match(/ --> /g).length, 6);
             assert(vtt.includes("00:00:20.000 --> 00:00:24.000"));
-            for (const line of contract.subtitles[locale][name]) {
+            const passages = card.find(".story [data-start]");
+            assert.equal(passages.length, 6);
+            const starts = [...vtt.matchAll(/^00:00:([0-9.]+) -->/gm)].map(match => Number(match[1]));
+            assert.deepEqual(passages.map((_, el) => Number($(el).attr("data-start"))).get(), starts);
+            for (const [i, line] of contract.subtitles[locale][name].entries()) {
+                assert.equal(passages.eq(i).text(), line);
                 assert(vtt.includes(line));
                 assert(card.find(".story").text().includes(line));
             }
