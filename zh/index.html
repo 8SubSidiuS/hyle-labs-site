@@ -190,8 +190,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-4">
-    <script src="/assets/site.js?v=20261212-4" defer=""></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-5">
+    <script src="/assets/site.js?v=20261212-5" defer=""></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -215,6 +215,7 @@
             <div class="dropdown">
                 <a href="#taveni"><svg aria-hidden="true"><use href="#wave"></use></svg><span>Taveni<small data-i18n="tTag">会议记忆</small></span></a>
                 <a href="#compagnon"><svg aria-hidden="true"><use href="#sun"></use></svg><span>Compagnon<small data-i18n="cTag">旅行手册</small></span></a>
+                <a href="#interfaces"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="M2 9h20M10 9v11"></path></svg><span data-i18n="interfaces">产品界面</span></a>
             </div>
         </details>
         <a href="#studio" data-i18n="studio">我们的理念</a>
@@ -235,7 +236,7 @@
         <details id="nav-menu">
             <summary class="round" data-i18n="menu" aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"></path></svg></summary>
             <nav class="dropdown">
-                <a href="#taveni">Taveni</a><a href="#compagnon">Compagnon</a><a href="#studio" data-i18n="studio">我们的理念</a>
+                <a href="#taveni">Taveni</a><a href="#compagnon">Compagnon</a><a href="#interfaces" data-i18n="interfaces">产品界面</a><a href="#studio" data-i18n="studio">我们的理念</a>
                 <a href="#faq" data-i18n="faqNav">常见问题</a><a href="#contact" data-i18n="contact">联系我们</a>
             </nav>
         </details>
@@ -314,17 +315,39 @@
                     <details class="etymology"><summary data-i18n="why">为什么叫 Hylé？</summary><p data-i18n="meaning">Hylé 源自希腊语 ὕλη，意为原材料。一段录音、一张车票、随手记下的地址，都是我们的原材料。我们在里昂设计软件，把它们整理成会议纪要或旅行手册。</p></details>
                 </div>
             </div>
+            <div id="interfaces">
+                <h3 data-i18n="interfaces">产品界面</h3>
+                <span data-i18n="previewNote">截图使用虚构数据</span>
+            </div>
             <div class="parallels">
                 <div>
                     <div class="signature"><svg aria-hidden="true"><use href="#wave"></use></svg>Taveni</div>
                     <h3 data-i18n="listen">专心听对方说话。</h3>
-                    <p data-i18n="meetingChoice">“如果支付测试通过……”一个“如果”就能改变整句话的意思。Taveni 整理好纪要，你可以回听原话，再决定能否公布日期。</p>
+                    <p data-i18n="meetingChoice">“周四中午，我把价格发给你们。”你听出了伊内丝的声音。在 Taveni 里，你可以确认她的姓名，也可以表示暂时不确定。</p>
+                    <fieldset class="peek" id="taveni-preview">
+                        <legend data-i18n="tPreview">Taveni · 辨认发言人</legend>
+                        <label><input type="radio" name="taveni-screen" aria-controls="taveni-images" checked=""><span data-i18n="tBefore">姓名待确认</span></label>
+                        <label><input type="radio" name="taveni-screen" aria-controls="taveni-images"><span data-i18n="tAfter">已确认姓名</span></label>
+                        <div id="taveni-images" aria-live="polite">
+                            <img width="1248" height="618" src="/assets/screens/taveni-zh-empty.webp" data-i18n="tBeforeAlt" decoding="async" loading="lazy" alt="Taveni 显示“周四中午，我把价格发给你们。”发言人姓名待确认。">
+                            <img width="1248" height="690" src="/assets/screens/taveni-zh-saved.webp" data-i18n="tAfterAlt" decoding="async" loading="lazy" alt="核对后，原话下方显示已保存的发言人姓名“伊内丝”。">
+                        </div>
+                    </fieldset>
                     <button class="example" data-for="taveni" aria-haspopup="dialog" hidden=""><span data-i18n="compare">对比两次会议</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></button>
                 </div>
                 <div>
                     <div class="signature"><svg aria-hidden="true"><use href="#sun"></use></svg>Compagnon</div>
                     <h3 data-i18n="look">抬头看看这座城市。</h3>
-                    <p data-i18n="travelChoice">京都下雨了，散步的计划得改，火车却照常出发。助手建议去附近的博物馆。在 Compagnon 里，你来选择替换哪一站，其他行程照旧。</p>
+                    <p data-i18n="travelChoice">在京都，你采纳了助手的建议，上午九点半改去博物馆。中午十二点的火车仍在行程中。</p>
+                    <fieldset class="peek" id="compagnon-preview">
+                        <legend data-i18n="cPreview">Compagnon · 京都的早晨</legend>
+                        <label><input type="radio" name="compagnon-screen" aria-controls="compagnon-images" checked=""><span data-i18n="cBefore">下雨前</span></label>
+                        <label><input type="radio" name="compagnon-screen" aria-controls="compagnon-images"><span data-i18n="cAfter">新行程</span></label>
+                        <div id="compagnon-images" aria-live="polite">
+                            <img width="1095" height="579" src="/assets/screens/compagnon-sun.webp" data-i18n="cBeforeAlt" decoding="async" loading="lazy" alt="法语旅行手册显示上午九点半去植物园，中午十二点从京都乘火车出发。">
+                            <img width="1095" height="579" src="/assets/screens/compagnon-rain.webp" data-i18n="cAfterAlt" decoding="async" loading="lazy" alt="上午九点半改去博物馆，附有日文地址。火车仍然在中午十二点出发。">
+                        </div>
+                    </fieldset>
                     <button class="example" data-for="compagnon" aria-haspopup="dialog" hidden=""><span data-i18n="replan">重新安排京都的上午</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></button>
                 </div>
             </div>

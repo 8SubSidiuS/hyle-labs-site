@@ -145,8 +145,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-4">
-    <script src="/assets/site.js?v=20261212-4" defer></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-5">
+    <script src="/assets/site.js?v=20261212-5" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -170,6 +170,7 @@
             <div class="dropdown">
                 <a href="#taveni"><svg aria-hidden="true"><use href="#wave"/></svg><span>Taveni<small data-i18n="tTag"></small></span></a>
                 <a href="#compagnon"><svg aria-hidden="true"><use href="#sun"/></svg><span>Compagnon<small data-i18n="cTag"></small></span></a>
+                <a href="#interfaces"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M10 9v11"/></svg><span data-i18n="interfaces"></span></a>
             </div>
         </details>
         <a href="#studio" data-i18n="studio"></a>
@@ -190,7 +191,7 @@
         <details id="nav-menu">
             <summary class="round" data-i18n="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></summary>
             <nav class="dropdown">
-                <a href="#taveni">Taveni</a><a href="#compagnon">Compagnon</a><a href="#studio" data-i18n="studio"></a>
+                <a href="#taveni">Taveni</a><a href="#compagnon">Compagnon</a><a href="#interfaces" data-i18n="interfaces"></a><a href="#studio" data-i18n="studio"></a>
                 <a href="#faq" data-i18n="faqNav"></a><a href="#contact" data-i18n="contact"></a>
             </nav>
         </details>
@@ -269,17 +270,39 @@
                     <details class="etymology"><summary data-i18n="why"></summary><p data-i18n="meaning"></p></details>
                 </div>
             </div>
+            <div id="interfaces">
+                <h3 data-i18n="interfaces"></h3>
+                <span data-i18n="previewNote"></span>
+            </div>
             <div class="parallels">
                 <div>
                     <div class="signature"><svg aria-hidden="true"><use href="#wave"/></svg>Taveni</div>
                     <h3 data-i18n="listen"></h3>
                     <p data-i18n="meetingChoice"></p>
+                    <fieldset class="peek" id="taveni-preview">
+                        <legend data-i18n="tPreview"></legend>
+                        <label><input type="radio" name="taveni-screen" aria-controls="taveni-images" checked><span data-i18n="tBefore"></span></label>
+                        <label><input type="radio" name="taveni-screen" aria-controls="taveni-images"><span data-i18n="tAfter"></span></label>
+                        <div id="taveni-images" aria-live="polite">
+                            <img width="1248" height="618" src="/assets/screens/taveni-fr-empty.webp" data-i18n="tBeforeAlt" decoding="async" loading="lazy" alt="">
+                            <img width="1248" height="690" src="/assets/screens/taveni-fr-saved.webp" data-i18n="tAfterAlt" decoding="async" loading="lazy" alt="">
+                        </div>
+                    </fieldset>
                     <button class="example" data-for="taveni" aria-haspopup="dialog" hidden><span data-i18n="compare"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
                 </div>
                 <div>
                     <div class="signature"><svg aria-hidden="true"><use href="#sun"/></svg>Compagnon</div>
                     <h3 data-i18n="look"></h3>
                     <p data-i18n="travelChoice"></p>
+                    <fieldset class="peek" id="compagnon-preview">
+                        <legend data-i18n="cPreview"></legend>
+                        <label><input type="radio" name="compagnon-screen" aria-controls="compagnon-images" checked><span data-i18n="cBefore"></span></label>
+                        <label><input type="radio" name="compagnon-screen" aria-controls="compagnon-images"><span data-i18n="cAfter"></span></label>
+                        <div id="compagnon-images" aria-live="polite">
+                            <img width="1095" height="579" src="/assets/screens/compagnon-sun.webp" data-i18n="cBeforeAlt" decoding="async" loading="lazy" alt="">
+                            <img width="1095" height="579" src="/assets/screens/compagnon-rain.webp" data-i18n="cAfterAlt" decoding="async" loading="lazy" alt="">
+                        </div>
+                    </fieldset>
                     <button class="example" data-for="compagnon" aria-haspopup="dialog" hidden><span data-i18n="replan"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
                 </div>
             </div>

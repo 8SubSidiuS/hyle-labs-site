@@ -190,8 +190,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-4">
-    <script src="/assets/site.js?v=20261212-4" defer=""></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-5">
+    <script src="/assets/site.js?v=20261212-5" defer=""></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -215,6 +215,7 @@
             <div class="dropdown">
                 <a href="#taveni"><svg aria-hidden="true"><use href="#wave"></use></svg><span>Taveni<small data-i18n="tTag">La mémoire des réunions</small></span></a>
                 <a href="#compagnon"><svg aria-hidden="true"><use href="#sun"></use></svg><span>Compagnon<small data-i18n="cTag">Le carnet de voyage</small></span></a>
+                <a href="#interfaces"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="M2 9h20M10 9v11"></path></svg><span data-i18n="interfaces">Les interfaces en action</span></a>
             </div>
         </details>
         <a href="#studio" data-i18n="studio">Notre philosophie</a>
@@ -235,7 +236,7 @@
         <details id="nav-menu">
             <summary class="round" data-i18n="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"></path></svg></summary>
             <nav class="dropdown">
-                <a href="#taveni">Taveni</a><a href="#compagnon">Compagnon</a><a href="#studio" data-i18n="studio">Notre philosophie</a>
+                <a href="#taveni">Taveni</a><a href="#compagnon">Compagnon</a><a href="#interfaces" data-i18n="interfaces">Les interfaces en action</a><a href="#studio" data-i18n="studio">Notre philosophie</a>
                 <a href="#faq" data-i18n="faqNav">FAQ</a><a href="#contact" data-i18n="contact">Nous contacter</a>
             </nav>
         </details>
@@ -314,17 +315,39 @@
                     <details class="etymology"><summary data-i18n="why">Pourquoi « Hylé » ?</summary><p data-i18n="meaning">Hylé vient du grec ὕλη, la matière. Une parole enregistrée, un billet de train, une adresse griffonnée sont notre matière première. À Lyon, nous créons des logiciels qui lui donnent une forme utile, du compte rendu au carnet de voyage.</p></details>
                 </div>
             </div>
+            <div id="interfaces">
+                <h3 data-i18n="interfaces">Les interfaces en action</h3>
+                <span data-i18n="previewNote">Captures d’écran · Données fictives</span>
+            </div>
             <div class="parallels">
                 <div>
                     <div class="signature"><svg aria-hidden="true"><use href="#wave"></use></svg>Taveni</div>
                     <h3 data-i18n="listen">Écouter la personne en face.</h3>
-                    <p data-i18n="meetingChoice">« Si les tests de paiement passent… » Ce « si » change tout. Taveni prépare le compte rendu. Vous revenez aux mots exacts et décidez si la date peut être annoncée.</p>
-                    <button class="example" data-for="taveni" aria-haspopup="dialog" hidden=""><span data-i18n="compare">Comparer les deux réunions</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></button>
+                    <p data-i18n="meetingChoice">« Je vous envoie les tarifs jeudi midi. » Vous reconnaissez la voix d’Inès. Taveni vous laisse confirmer son nom ou indiquer un doute.</p>
+                    <fieldset class="peek" id="taveni-preview">
+                        <legend data-i18n="tPreview">Taveni · Identifier une voix</legend>
+                        <label><input type="radio" name="taveni-screen" aria-controls="taveni-images" checked=""><span data-i18n="tBefore">Voix à identifier</span></label>
+                        <label><input type="radio" name="taveni-screen" aria-controls="taveni-images"><span data-i18n="tAfter">Nom confirmé</span></label>
+                        <div id="taveni-images" aria-live="polite">
+                            <img width="1248" height="618" src="/assets/screens/taveni-fr-empty.webp" data-i18n="tBeforeAlt" decoding="async" loading="lazy" alt="Taveni affiche « Je vous envoie les tarifs jeudi midi. » Le nom de la personne qui parle reste à confirmer.">
+                            <img width="1248" height="690" src="/assets/screens/taveni-fr-saved.webp" data-i18n="tAfterAlt" decoding="async" loading="lazy" alt="Le même passage, avec le nom d’Inès enregistré après vérification.">
+                        </div>
+                    </fieldset>
+                    <button class="example" data-for="taveni" aria-haspopup="dialog" hidden=""><span data-i18n="compare">Comparer deux réunions</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></button>
                 </div>
                 <div>
                     <div class="signature"><svg aria-hidden="true"><use href="#sun"></use></svg>Compagnon</div>
                     <h3 data-i18n="look">Lever les yeux sur la ville.</h3>
-                    <p data-i18n="travelChoice">À Kyoto, la pluie change la promenade, pas l’heure du train. Votre assistant propose un musée à proximité. Dans Compagnon, vous choisissez l’étape à remplacer et gardez le reste de la journée intact.</p>
+                    <p data-i18n="travelChoice">À Kyoto, vous retenez le musée proposé par votre assistant pour 9 h 30. Le jardin attendra. Votre train part toujours à midi.</p>
+                    <fieldset class="peek" id="compagnon-preview">
+                        <legend data-i18n="cPreview">Compagnon · La matinée à Kyoto</legend>
+                        <label><input type="radio" name="compagnon-screen" aria-controls="compagnon-images" checked=""><span data-i18n="cBefore">Avant l’averse</span></label>
+                        <label><input type="radio" name="compagnon-screen" aria-controls="compagnon-images"><span data-i18n="cAfter">Nouveau plan</span></label>
+                        <div id="compagnon-images" aria-live="polite">
+                            <img width="1095" height="579" src="/assets/screens/compagnon-sun.webp" data-i18n="cBeforeAlt" decoding="async" loading="lazy" alt="Dans le carnet, jardin botanique à 9 h 30 et départ du train de Kyoto à midi.">
+                            <img width="1095" height="579" src="/assets/screens/compagnon-rain.webp" data-i18n="cAfterAlt" decoding="async" loading="lazy" alt="Le musée remplace le jardin à 9 h 30. L’adresse est en japonais et le train part toujours à midi.">
+                        </div>
+                    </fieldset>
                     <button class="example" data-for="compagnon" aria-haspopup="dialog" hidden=""><span data-i18n="replan">Repenser la matinée à Kyoto</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></button>
                 </div>
             </div>

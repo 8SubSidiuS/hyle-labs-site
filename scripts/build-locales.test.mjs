@@ -168,3 +168,27 @@ test("the philosophy links each product to its own example and identifies synthe
         }
     }
 });
+
+test("the two interface comparisons are localized and usable without scripts", () => {
+    const pages = generateLocalizedArtifacts(repoRoot);
+    for (const [locale, route] of Object.entries(localeRoutes)) {
+        const $ = load(pages.get(route.slice(1) + "index.html"));
+        for (const name of ["taveni", "compagnon"]) {
+            const panel = $("#" + name + "-preview");
+            assert(panel.find("legend").text().includes(name === "taveni" ? "Taveni" : "Compagnon"));
+            assert.equal(panel.find('input[type="radio"][aria-controls="' + name + '-images"]').length, 2);
+            assert.equal(panel.find("input[checked]").length, 1);
+            const shots = panel.find("img");
+            assert.equal(shots.length, 2);
+            const files = name === "taveni" ? ["empty", "saved"] : ["sun", "rain"];
+            shots.each((i, el) => {
+                const stem = name === "taveni" ? name + "-" + locale : name;
+                const src = "/assets/screens/" + stem + "-" + files[i] + ".webp";
+                assert.equal($(el).attr("src"), src);
+                assert($(el).attr("alt").trim());
+                assert.equal($(el).attr("loading"), "lazy");
+                assert(readFileSync(resolve(repoRoot, src.slice(1))).length < 24576);
+            });
+        }
+    }
+});

@@ -173,6 +173,10 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
         const file = language === "fr" ? name : name + "-" + language;
         $(node).attr("href", "/assets/films/" + file + ".mp4");
     });
+    $("#taveni-images img").each((_, node) => {
+        const image = $(node);
+        image.attr("src", image.attr("src").replace("taveni-fr-", "taveni-" + language + "-"));
+    });
     $(".language-button").removeAttr("aria-current");
     $(`.language-button[data-lang="${language}"]`).attr("aria-current", "page");
 

@@ -148,14 +148,47 @@ h4 {font-size:clamp(26px,2.2vw,35px);margin:0 0 14px;letter-spacing:-.022em}
 .etymology[open] summary:before {content:"−"}
 .etymology summary:hover {color:white}
 #studio .etymology p {font-size:16px;margin-top:3px}
-.parallels {margin-top:clamp(44px,5vw,84px)}
-.parallels>div {display:flex;align-items:flex-start;flex-direction:column;--thread:#a1e2d4;border-top:1px solid #ffffff3d;padding-top:32px}
+#interfaces {display:flex;align-items:baseline;gap:6px 20px;justify-content:space-between;flex-wrap:wrap;margin:clamp(52px,6vw,94px) 0 24px}
+#interfaces h3 {font-size:clamp(25px,2.1vw,36px)}
+#interfaces span {font-size:14px;color:#c1d9d3}
+.catalog a[href="#interfaces"] {border-top:1px solid var(--line);margin-top:5px;padding-top:16px;font-size:14px}
+.catalog a[href="#interfaces"] svg {color:var(--tone);height:21px}
+.peek {width:100%;min-width:0;margin:auto 0 12px;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 6px}
+.peek legend {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.peek label {position:relative;cursor:pointer}
+.peek input {position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.peek label span {display:flex;align-items:center;justify-content:center;height:100%;min-height:44px;padding:4px;text-align:center;border-radius:22px;font-size:14px;font-weight:520;line-height:1.28;background:#ffffff0b}
+.peek label:hover span {background:#ffffff19}
+.peek input:checked+span {background:var(--thread);color:#082e2a}
+.peek input:focus-visible+span {outline:3px solid white;outline-offset:2px}
+.peek>div {grid-column:1/-1;display:grid;place-items:center;aspect-ratio:1.73;margin-top:12px;isolation:isolate;position:relative;overflow:hidden;border-radius:18px;background:#064343 url(films/taveni.webp) center/cover}
+#compagnon-images {background:#d77e48 url(films/compagnon.webp) center/cover}
+.peek img {display:block;grid-area:1/1;width:84%;height:auto;background:white;border-radius:14px;box-shadow:0 12px 25px #001c2738,0 0 0 5px #ffffff38}
+#taveni-images img {padding:0 3% 1.5%;align-self:start;margin-top:6%;border-top:1px solid white}
+.peek:has(input:checked) img {visibility:hidden}
+.peek:has(label:first-of-type input:checked) img:first-child,
+.peek:has(label:last-of-type input:checked) img:last-child {visibility:visible}
+@media (prefers-reduced-motion:no-preference) {
+    .peek label span {transition:background .22s,color .22s}
+    .peek img {transition:opacity .2s,visibility .2s}
+    .peek:has(label:first-of-type input:checked) img:last-child,
+    .peek:has(label:last-of-type input:checked) img:first-child {opacity:0}
+}
+@supports not selector(:has(input:checked)) {
+    .peek label,.peek img:last-child {display:none}
+}
+@media (max-width:980px) {
+    .peek label span {font-size:13px}
+    .peek>div {aspect-ratio:1.59}
+    .peek img {width:91%;border-radius:10px}
+}
+.parallels>div {min-width:0;display:flex;align-items:flex-start;flex-direction:column;--thread:#a1e2d4;border-top:1px solid #ffffff3d;padding-top:32px}
 .parallels>div+div {--thread:#ffbf8f}
 .signature {display:flex;align-items:center;gap:10px;color:var(--thread);font:550 18px/1.3 var(--display);letter-spacing:-.03em}
 .signature svg {width:24px;height:24px}
 .parallels h3 {font:500 clamp(25px,2.4vw,39px)/1.12 var(--display);letter-spacing:-.045em;margin-top:20px;text-wrap:balance}
-#studio .parallels p {font-size:clamp(16px,1.18vw,18px);max-width:48ch;color:#d0e5df;margin:13px 6% 14px 0}
-.parallels .example {flex-wrap:nowrap;color:var(--thread);background:none;text-align:left;padding:0;margin-top:auto;border-radius:4px}
+#studio .parallels p {font-size:clamp(16px,1.18vw,18px);max-width:48ch;color:#d0e5df;margin:13px 6% 24px 0}
+.parallels .example {flex-wrap:nowrap;color:var(--thread);background:none;text-align:left;padding:0;margin-top:0;border-radius:4px}
 .parallels .example:hover {color:white}
 .parallels .example svg {flex:none}
 #studio :focus-visible {outline-color:#fff}
