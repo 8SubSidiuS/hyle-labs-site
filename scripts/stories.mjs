@@ -35,18 +35,45 @@ export function longTracks(artifacts) {
     }
 }
 
+// Group by cue index so navigation, transcripts and captions stay in sync.
+const chapterCues = {
+    manifeste: [[0, "listening"], [4, "attention"], [8, "detour"], [11, "outlook"]],
+    memoire: [[0, "project"], [6, "incident"], [10, "revise"], [15, "confirm"]],
+    voyage: [[0, "tickets"], [5, "stages"], [9, "rain"], [14, "choice"]]
+};
+
 function feature(name, language, title, dict) {
     const copy = Object.fromEntries(rows("stories", language));
     const tracks = locales.map((code, i) =>
         `<track kind="captions" label="${labels[i]}" srclang="${code}" src="/assets/films/${name}-${code}.vtt"${code === language ? " default" : ""}>`).join("");
-    const text = captions(name, language).map(c => c.text).join(language === "zh" ? "" : " ");
+    const lines = captions(name, language);
+    const groups = chapterCues[name].map(([index, key], i, list) => {
+        const start = index ? lines[index].time : 0;
+        const text = lines.slice(index, list[i + 1]?.[0]).map(c => c.text).join(language === "zh" ? "" : " ");
+        const stamp = timestamp(start).slice(4, 8);
+        return { start, text, label: copy[key], stamp };
+    });
+    const chapterButtons = groups.map(({ start, stamp, label }) =>
+        `<button value="${start}"><time>${stamp}</time><span>${label}</span></button>`).join("");
+    const text = groups.map(({ text, stamp, label, start }) =>
+        `<section><button hidden value="${start}"><svg aria-hidden="true"><use href="#triangle"/></svg>${stamp} · ${label}</button><div>${text}</div></section>`).join("");
+    const duration = name === "manifeste" ? "1:02" : "1:18";
     return `<figure class="feature">
-        <a id="feature" href="/assets/films/${name}.mp4" aria-label="${copy.film} · ${title}">
+        <a id="feature" href="/assets/films/${name}.mp4" aria-haspopup="dialog" aria-label="${title} ${duration} · ${copy.film}">
             <img width="1280" height="720" src="/assets/films/${name}.webp" alt="" ${name === "manifeste" ? 'loading="lazy"' : 'fetchpriority="high"'}>
-            <span><svg aria-hidden="true"><use href="#triangle"/></svg>${title}<time>1:${name === "manifeste" ? "02" : "18"}</time></span>
+            <span><svg aria-hidden="true"><use href="#triangle"/></svg>${title} <time>${duration}</time></span>
         </a>
-        <video id="long" aria-label="${title}" controls hidden playsinline preload="none">${tracks}</video>
-        <figcaption><small>${copy.audio}</small><details><summary>${dict.transcript}</summary><div>${text}</div></details></figcaption>
+        <dialog id="theater" aria-labelledby="long-title">
+            <div class="bar">
+                <h2 id="long-title">${title}</h2><small>${copy.audio}</small>
+                <button class="cc" aria-label="${copy.cc}" title="${copy.cc}" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 10a2.5 2.5 0 1 0 0 4m7-4a2.5 2.5 0 1 0 0 4"/></svg></button>
+                <form method="dialog"><button class="round" aria-label="${dict.close}" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+            </div>
+            <video id="long" aria-label="${title}" controls playsinline preload="none">${tracks}</video>
+            <button class="retry" hidden>${copy.issue}</button>
+            <nav aria-label="${copy.chapters}">${chapterButtons}</nav>
+        </dialog>
+        <figcaption><small>${copy.audio}</small><details><summary>${dict.transcript}</summary>${text}</details></figcaption>
     </figure>`;
 }
 

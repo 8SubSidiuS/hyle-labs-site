@@ -11,6 +11,7 @@
     "test": "npm run check:syntax && npm run test:unit && npm run check:generated && npm run validate"
   },
   "devDependencies": {
-    "cheerio": "1.0.0"
+    "cheerio": "1.0.0",
+    "terser": "5.49.0"
   }
 }

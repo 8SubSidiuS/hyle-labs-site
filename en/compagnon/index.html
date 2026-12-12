@@ -128,8 +128,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-8">
-    <script src="/assets/site.js?v=20261212-8" defer=""></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-9">
+    <script src="/assets/site.js?v=20261212-9" defer=""></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -147,7 +147,7 @@
 </svg>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="wrap">
-    <a class="brand" href="/en/" data-i18n="home" aria-label="Home"><svg aria-hidden="true"><use href="#mark"></use></svg>Hylé Labs</a>
+    <a class="brand" href="/en/" data-i18n="home" aria-label="Hylé Labs · Home"><svg aria-hidden="true"><use href="#mark"></use></svg>Hylé Labs</a>
     <nav class="desktop">
         <details class="catalog">
             <summary><span data-i18n="products">Products</span><svg aria-hidden="true"><use href="#chevron"></use></svg></summary>
@@ -162,7 +162,7 @@
     </nav>
     <div class="tools">
         <details id="locale">
-            <summary data-i18n="language" aria-label="Language"><span data-i18n="locale">EN</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></summary>
+            <summary data-i18n="language" aria-label="EN · Language"><span data-i18n="locale">EN</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></summary>
             <div class="dropdown">
                 <a class="language-button" lang="fr" hreflang="fr" data-lang="fr" aria-label="Français" href="/compagnon/">Français</a>
                 <a class="language-button" lang="en" hreflang="en" data-lang="en" aria-label="English" href="/en/compagnon/" aria-current="page">English</a>
@@ -187,12 +187,21 @@
             <p>Compagnon brings stops, tickets and addresses together on your phone. With a connected assistant, you can ask for another idea and check what would change before accepting.</p><a class="pill" href="#scenario">Explore an example<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"></path></svg></a>
             <small class="state">In private development</small></div>
             <figure class="feature">
-        <a id="feature" href="/assets/films/voyage.mp4" aria-label="Watch the film · A trip that changes">
+        <a id="feature" href="/assets/films/voyage.mp4" aria-haspopup="dialog" aria-label="A trip that changes 1:18 · Watch the film">
             <img width="1280" height="720" src="/assets/films/voyage.webp" alt="" fetchpriority="high">
-            <span><svg aria-hidden="true"><use href="#triangle"></use></svg>A trip that changes<time>1:18</time></span>
+            <span><svg aria-hidden="true"><use href="#triangle"></use></svg>A trip that changes <time>1:18</time></span>
         </a>
-        <video id="long" aria-label="A trip that changes" controls="" hidden="" playsinline="" preload="none"><track kind="captions" label="Français" srclang="fr" src="/assets/films/voyage-fr.vtt"><track kind="captions" label="English" srclang="en" src="/assets/films/voyage-en.vtt" default=""><track kind="captions" label="Español" srclang="es" src="/assets/films/voyage-es.vtt"><track kind="captions" label="中文" srclang="zh" src="/assets/films/voyage-zh.vtt"></video>
-        <figcaption><small>AI-generated French narration</small><details><summary>Film transcript</summary><div>Four of us are going to Japan. And right now, only one of us knows where all the tickets are. Know who I mean? Often the same person who spends the whole trip answering questions. When do we leave? Where are we staying tonight? Far from the station? Before leaving, I use Compagnon to gather our stops, hotel addresses and train tickets. I can go through our trip day by day. Tokyo to Kyoto. Then Kyoto to Osaka. Thursday morning in Kyoto, we wanted to see the garden. Then… a downpour. We already have seats on the noon train. I ask my assistant for an idea near the station. It suggests a museum, ten minutes away on foot. I check the suggestion. The museum at 9:30 gives us time. I accept. Only the morning changes. Our train is still at noon. We’re still staying in Osaka tonight. Out on the street, I find the museum address in Japanese. I can just show it to someone. This time, when they ask what we’ll do next… I look up. Compagnon. Your travel journal.</div></details></figcaption>
+        <dialog id="theater" aria-labelledby="long-title">
+            <div class="bar">
+                <h2 id="long-title">A trip that changes</h2><small>AI-generated French narration</small>
+                <button class="cc" aria-label="Captions" title="Captions" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M10 10a2.5 2.5 0 1 0 0 4m7-4a2.5 2.5 0 1 0 0 4"></path></svg></button>
+                <form method="dialog"><button class="round" aria-label="Close" autofocus=""><svg aria-hidden="true"><use href="#cross"></use></svg></button></form>
+            </div>
+            <video id="long" aria-label="A trip that changes" controls="" playsinline="" preload="none"><track kind="captions" label="Français" srclang="fr" src="/assets/films/voyage-fr.vtt"><track kind="captions" label="English" srclang="en" src="/assets/films/voyage-en.vtt" default=""><track kind="captions" label="Español" srclang="es" src="/assets/films/voyage-es.vtt"><track kind="captions" label="中文" srclang="zh" src="/assets/films/voyage-zh.vtt"></video>
+            <button class="retry" hidden="">Unable to play. Try again</button>
+            <nav aria-label="Chapters"><button value="0"><time>0:00</time><span>Tickets</span></button><button value="17.45"><time>0:17</time><span>The itinerary</span></button><button value="31.7"><time>0:31</time><span>The downpour</span></button><button value="49.6"><time>0:49</time><span>The choice</span></button></nav>
+        </dialog>
+        <figcaption><small>AI-generated French narration</small><details><summary>Film transcript</summary><section><button hidden="" value="0"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:00 · Tickets</button><div>Four of us are going to Japan. And right now, only one of us knows where all the tickets are. Know who I mean? Often the same person who spends the whole trip answering questions. When do we leave? Where are we staying tonight? Far from the station?</div></section><section><button hidden="" value="17.45"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:17 · The itinerary</button><div>Before leaving, I use Compagnon to gather our stops, hotel addresses and train tickets. I can go through our trip day by day. Tokyo to Kyoto. Then Kyoto to Osaka.</div></section><section><button hidden="" value="31.7"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:31 · The downpour</button><div>Thursday morning in Kyoto, we wanted to see the garden. Then… a downpour. We already have seats on the noon train. I ask my assistant for an idea near the station. It suggests a museum, ten minutes away on foot.</div></section><section><button hidden="" value="49.6"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:49 · The choice</button><div>I check the suggestion. The museum at 9:30 gives us time. I accept. Only the morning changes. Our train is still at noon. We’re still staying in Osaka tonight. Out on the street, I find the museum address in Japanese. I can just show it to someone. This time, when they ask what we’ll do next… I look up. Compagnon. Your travel journal.</div></section></details></figcaption>
     </figure>
         </section>
         <section id="scenario"><div class="wrap">

@@ -45,3 +45,18 @@ tDetail|Taveni transcrit la réunion et repère les engagements. Vous pouvez con
 cDetail|Avant le départ, vérifiez que le carnet est disponible hors connexion. Vous pouvez alors consulter sur ce téléphone les étapes et adresses déjà enregistrées. Pour demander une autre idée à votre assistant, reconnectez-vous. L’assistant ne réserve rien et ne paie rien.|Before leaving, check the journal is available offline. You can then read saved stops and addresses on that phone. Reconnect for a new suggestion. Your assistant makes no bookings or payments.|Antes de salir comprueba que el cuaderno esté disponible sin conexión. Podrás consultar las etapas y direcciones guardadas en ese móvil. Vuelve a conectarte para pedir otra idea. El asistente no reserva ni paga.|出发前请确认手册可离线使用。随后就能在这台手机上查看已保存的行程和地址。需要新的建议时请重新联网。助手不会代你预订或付款。
 tAsk|Quel suivi aimeriez-vous simplifier ? Décrivez-nous un type de réunion pour définir ensemble un essai.|What follow-up would you like to simplify? Tell us about a meeting type and we’ll plan an evaluation together.|¿Qué seguimiento quieres simplificar? Cuéntanos qué tipo de reunión tienes para definir una prueba.|哪种会后跟进最费心？介绍一下会议类型，一起设计试用方案。
 cAsk|Compagnon est un nom de travail. L’accès reste privé. Racontez-nous ce qui vous prend le plus de temps en voyage.|Compagnon is a working name. Access is private. Tell us what takes up your time on a trip.|Compagnon es un nombre provisional. El acceso sigue siendo privado. Cuéntanos qué te lleva más tiempo al viajar.|Compagnon 是暂用名，目前仅内部开放。欢迎告诉我们旅行时最耗时的事情。
+chapters|Chapitres|Chapters|Capítulos|章节
+listening|Écouter|Listening|Escuchar|倾听
+attention|L’attention|Attention|La atención|专注
+detour|Le détour|The detour|El desvío|绕路
+outlook|Notre conviction|Our belief|Nuestra visión|我们的理念
+project|120 ou 12 ?|120 or 12?|¿120 o 12?|120 还是 12？
+incident|L’incident|The incident|El incidente|意外情况
+revise|Réviser|Revise|Revisar|修订
+confirm|Confirmer|Confirm|Confirmar|确认
+tickets|Les billets|Tickets|Los billetes|车票
+stages|Les étapes|The itinerary|Las etapas|行程
+rain|L’averse|The downpour|El chaparrón|阵雨
+choice|Le choix|The choice|La decisión|选择
+issue|Lecture indisponible. Réessayer|Unable to play. Try again|No se pudo reproducir. Reintentar|无法播放，重试
+cc|Sous-titres|Captions|Subtítulos|字幕

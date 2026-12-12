@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { load } from "cheerio";
+import { minify_sync } from "terser";
 
 import { addStories, productPage, longTracks } from "./stories.mjs";
 import { loadSiteContract } from "./site-contract.mjs";
@@ -229,10 +230,8 @@ export const generateLocalizedArtifacts = (root = repoRoot) => {
     const sourceHtml = readFileSync(resolve(root, "_docs/index.template.html"), "utf8");
     const contract = loadSiteContract(root);
     const artifacts = new Map();
-    // The small runtime uses single-line strings. Only strip indentation and empty lines.
     const js = readFileSync(resolve(root, "_docs/site.runtime.js"), "utf8");
-    if (js.includes("`") || js.includes("\\\n")) throw new Error("Runtime must use single-line strings");
-    const compact = js.split("\n").map(line => line.trimStart()).filter(Boolean).join("\n");
+    const { code: compact } = minify_sync(js, { ecma: 2020, format: { max_line_len: 240 } });
     artifacts.set("assets/site.js", "// Generated from _docs/site.runtime.js\n" + compact + "\n");
     for (const [language, relativePath] of Object.entries(generatedLocaleFiles)) {
         const home = renderLocalizedPage(language, sourceHtml, contract);

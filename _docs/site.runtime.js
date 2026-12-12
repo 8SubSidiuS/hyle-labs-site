@@ -10,7 +10,8 @@
   const code = ["cn", "mandarin", "中文"].includes(lang) ? "zh" : lang?.slice(0, 2);
   if (["fr", "en", "es", "zh"].includes(code) && loc.protocol !== "file:") {
     url.searchParams.delete("lang");
-    loc.replace((code === "fr" ? "/" : "/" + code + "/") + url.search + url.hash);
+    const product = url.pathname.match(/^\/(?:en\/|es\/|zh\/)?(taveni|compagnon)\/(?:index\.html)?$/);
+    loc.replace((code === "fr" ? "/" : "/" + code + "/") + (product ? product[1] + "/" : "") + url.search + url.hash);
     return;
   }
   try {
@@ -51,16 +52,71 @@
     }
   };
 
+  // Chromium can retain both adjacent cues after a seek on their shared boundary.
+  // Seek inside the requested cue, less than one frame past the cut.
+  const insideCue = seconds => seconds > 0 ? seconds + 0.01 : 0;
   const film = get("long");
-  get("feature").onclick = e => {
-    e.preventDefault();
-    const a = e.currentTarget;
-    a.hidden = true;
-    film.src = a.href;
-    film.hidden = false;
-    film.focus();
-    film.play().catch(() => {});
-  };
+  const theater = get("theater");
+  const cover = get("feature");
+  const retry = $(".retry", theater);
+  const chapters = all("#theater nav button");
+  const reader = all(".feature details button");
+  const captions = $(".cc", theater);
+  const preferred = $("track[default]", film).track;
+  const activeTrack = () => [...film.textTracks].find(track => track.mode === "showing");
+  let previousTrack = preferred;
+  let resumeAt = 0;
+  function playLong(time) {
+    if (!theater.open) theater.showModal();
+    if (dialog) sync();
+    retry.hidden = true;
+    if (!film.src || film.error) film.src = cover.href;
+    film.currentTime = time;
+    film.play().catch(() => {
+      if (film.error) retry.hidden = false;
+    });
+  }
+  if (theater.showModal) {
+    cover.onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      playLong(resumeAt);
+    };
+    for (const button of [...reader, ...chapters]) {
+      button.hidden = false;
+      button.onclick = () => playLong(insideCue(+button.value));
+    }
+    film.textTracks.onchange = () => {
+      const current = activeTrack();
+      if (current) previousTrack = current;
+      captions.setAttribute("aria-pressed", String(!!current));
+    };
+    captions.onclick = () => {
+      const track = activeTrack();
+      if (track) track.mode = "disabled";
+      else previousTrack.mode = "showing";
+    };
+    film.ontimeupdate = film.onseeked = () => {
+      let active = chapters[0];
+      for (const button of chapters) {
+        if (+button.value <= film.currentTime) active = button;
+      }
+      if (active.hasAttribute("aria-current")) return;
+      for (const button of chapters) button.removeAttribute("aria-current");
+      active.setAttribute("aria-current", "time");
+    };
+    film.onerror = () => { retry.hidden = false; };
+    retry.onclick = () => playLong(resumeAt);
+    theater.onclose = () => {
+      if (theater.open) return;
+      resumeAt = film.ended ? 0 : film.currentTime;
+      film.pause();
+      film.removeAttribute("src");
+      film.load();
+      if (dialog) sync();
+    };
+    theater.onclick = e => { if (e.target === theater) theater.close(); };
+  }
   if (!dialog) return;
   const loop = get("sculpture");
   const toggle = $(".toggle");
@@ -120,7 +176,7 @@
     listen.hidden = true;
     video.controls = true;
     if (!video.src) video.src = video.dataset.src;
-    video.currentTime = start;
+    video.currentTime = insideCue(start);
     video.play().catch(() => {});
   }
   get("replay").onclick = () => play();
@@ -215,7 +271,7 @@
       openPanel(panel);
     };
   }
-  for (const panel of all("dialog")) {
+  for (const panel of all("dialog:not(#theater)")) {
     panel.onclose = sync;
     panel.onclick = e => { if (e.target === panel) panel.close(); };
   }

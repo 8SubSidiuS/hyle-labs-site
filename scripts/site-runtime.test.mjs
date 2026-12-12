@@ -48,3 +48,10 @@ test("legacy locale URLs redirect to fixed same-origin routes and preserve unrel
     assert.equal(legacyRedirect("https://hyle-labs.net/?lang=https://evil.example"), null);
     assert.equal(legacyRedirect("file:///tmp/index.html?lang=en"), null);
 });
+
+test("legacy language links stay on the selected product without accepting arbitrary destinations", () => {
+    assert.equal(legacyRedirect("https://hyle-labs.net/en/taveni/?lang=es#scenario"), "/es/taveni/#scenario");
+    assert.equal(legacyRedirect("https://hyle-labs.net/compagnon/?lang=cn"), "/zh/compagnon/");
+    assert.equal(legacyRedirect("https://hyle-labs.net/es/compagnon/index.html?lang=fr"), "/compagnon/");
+    assert.equal(legacyRedirect("https://hyle-labs.net//example.org?lang=en"), "/en/");
+});

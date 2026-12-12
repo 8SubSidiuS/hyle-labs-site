@@ -151,7 +151,7 @@ test("the philosophy links each product to its own example and identifies synthe
     for (const [locale, route] of Object.entries(localeRoutes)) {
         const $ = load(pages.get(route.slice(1) + "index.html"));
         const dict = contract.translations[locale];
-        assert.equal($("#studio h2").text(), dict.studio);
+        assert.equal($("#studio #philosophy").text(), dict.studio);
         assert.equal($("#studio .etymology p").text(), dict.meaning);
         assert.equal($("#cinema").attr("aria-describedby"), "film-info");
         assert.equal($("#film-info").text(), dict.fiction);
@@ -252,7 +252,18 @@ test("the three longer films have transcripts and four matching caption tracks, 
             const vtt = pages.get($("#long track[default]").attr("src").slice(1));
             const speech = vtt.trim().split("\n\n").slice(1).map(block => block.split("\n")[1]);
             assert(speech.length >= 15);
-            assert.equal($(".feature details div").text(), speech.join(locale === "zh" ? "" : " "));
+            const paragraphs = $(".feature details section div").toArray().map(node => $(node).text());
+            assert.equal(paragraphs.join(locale === "zh" ? "" : " "), speech.join(locale === "zh" ? "" : " "));
+            const jumps = $("#theater nav button").toArray().map(node => +$(node).attr("value"));
+            assert.equal(jumps.length, 4);
+            assert.deepEqual(jumps, $(".feature details button").toArray().map(node => +$(node).attr("value")));
+            assert.equal(jumps[0], 0);
+            for (const seconds of jumps.slice(1)) {
+                assert(vtt.includes(new Date(seconds * 1000).toISOString().slice(11, 23) + " -->"));
+            }
+            assert($("#feature").attr("aria-label").startsWith($("#feature span").text().replace(/1:\d+$/, "")));
+            assert($(".brand").attr("aria-label").includes("Hylé Labs"));
+            assert($("#locale summary").attr("aria-label").includes($("#locale summary span").text()));
         }
     }
 });

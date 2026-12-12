@@ -128,8 +128,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-8">
-    <script src="/assets/site.js?v=20261212-8" defer=""></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-9">
+    <script src="/assets/site.js?v=20261212-9" defer=""></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -147,7 +147,7 @@
 </svg>
 <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
 <header class="wrap">
-    <a class="brand" href="/" data-i18n="home" aria-label="Accueil"><svg aria-hidden="true"><use href="#mark"></use></svg>Hylé Labs</a>
+    <a class="brand" href="/" data-i18n="home" aria-label="Hylé Labs · Accueil"><svg aria-hidden="true"><use href="#mark"></use></svg>Hylé Labs</a>
     <nav class="desktop">
         <details class="catalog">
             <summary><span data-i18n="products">Produits</span><svg aria-hidden="true"><use href="#chevron"></use></svg></summary>
@@ -162,7 +162,7 @@
     </nav>
     <div class="tools">
         <details id="locale">
-            <summary data-i18n="language" aria-label="Langue"><span data-i18n="locale">FR</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></summary>
+            <summary data-i18n="language" aria-label="FR · Langue"><span data-i18n="locale">FR</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></summary>
             <div class="dropdown">
                 <a class="language-button" lang="fr" hreflang="fr" data-lang="fr" aria-label="Français" href="/compagnon/" aria-current="page">Français</a>
                 <a class="language-button" lang="en" hreflang="en" data-lang="en" aria-label="English" href="/en/compagnon/">English</a>
@@ -187,12 +187,21 @@
             <p>Compagnon rassemble étapes, billets et adresses dans un carnet sur votre téléphone. Avec un assistant connecté, vous pouvez demander une autre idée et vérifier ce qu’elle changerait avant de l’accepter.</p><a class="pill" href="#scenario">Explorer un exemple<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"></path></svg></a>
             <small class="state">En développement privé</small></div>
             <figure class="feature">
-        <a id="feature" href="/assets/films/voyage.mp4" aria-label="Voir le film · Un voyage qui évolue">
+        <a id="feature" href="/assets/films/voyage.mp4" aria-haspopup="dialog" aria-label="Un voyage qui évolue 1:18 · Voir le film">
             <img width="1280" height="720" src="/assets/films/voyage.webp" alt="" fetchpriority="high">
-            <span><svg aria-hidden="true"><use href="#triangle"></use></svg>Un voyage qui évolue<time>1:18</time></span>
+            <span><svg aria-hidden="true"><use href="#triangle"></use></svg>Un voyage qui évolue <time>1:18</time></span>
         </a>
-        <video id="long" aria-label="Un voyage qui évolue" controls="" hidden="" playsinline="" preload="none"><track kind="captions" label="Français" srclang="fr" src="/assets/films/voyage-fr.vtt" default=""><track kind="captions" label="English" srclang="en" src="/assets/films/voyage-en.vtt"><track kind="captions" label="Español" srclang="es" src="/assets/films/voyage-es.vtt"><track kind="captions" label="中文" srclang="zh" src="/assets/films/voyage-zh.vtt"></video>
-        <figcaption><small>Voix française générée par IA</small><details><summary>Version texte du film</summary><div>On est quatre à partir au Japon. Et pour l’instant, une seule personne sait où sont tous les billets. Vous voyez de qui je parle ? C’est souvent la même qui passe le voyage à répondre aux questions. À quelle heure on part ? On dort où, ce soir ? C’est loin de la gare ? Avant le départ, dans Compagnon, je rassemble nos étapes, les adresses des hôtels et nos billets de train. Je peux reprendre le voyage jour par jour. De Tokyo à Kyoto. Puis de Kyoto à Osaka. Jeudi matin, à Kyoto, on voulait voir le jardin. Et là… une averse. On a déjà nos places pour le train de midi. Je demande à mon assistant une idée près de la gare. Il propose un musée, à dix minutes à pied. Je vérifie la proposition. Le musée à 9 h 30, ça nous laisse le temps. Je l’accepte. Seule la matinée change. Notre train reste à midi. Ce soir, on dort toujours à Osaka. Dans la rue, je retrouve l’adresse du musée en japonais. Je peux la montrer, tout simplement. Et cette fois, quand on me demande ce qu’on fait après… je lève les yeux. Compagnon. Votre carnet de voyage.</div></details></figcaption>
+        <dialog id="theater" aria-labelledby="long-title">
+            <div class="bar">
+                <h2 id="long-title">Un voyage qui évolue</h2><small>Voix française générée par IA</small>
+                <button class="cc" aria-label="Sous-titres" title="Sous-titres" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M10 10a2.5 2.5 0 1 0 0 4m7-4a2.5 2.5 0 1 0 0 4"></path></svg></button>
+                <form method="dialog"><button class="round" aria-label="Fermer" autofocus=""><svg aria-hidden="true"><use href="#cross"></use></svg></button></form>
+            </div>
+            <video id="long" aria-label="Un voyage qui évolue" controls="" playsinline="" preload="none"><track kind="captions" label="Français" srclang="fr" src="/assets/films/voyage-fr.vtt" default=""><track kind="captions" label="English" srclang="en" src="/assets/films/voyage-en.vtt"><track kind="captions" label="Español" srclang="es" src="/assets/films/voyage-es.vtt"><track kind="captions" label="中文" srclang="zh" src="/assets/films/voyage-zh.vtt"></video>
+            <button class="retry" hidden="">Lecture indisponible. Réessayer</button>
+            <nav aria-label="Chapitres"><button value="0"><time>0:00</time><span>Les billets</span></button><button value="17.45"><time>0:17</time><span>Les étapes</span></button><button value="31.7"><time>0:31</time><span>L’averse</span></button><button value="49.6"><time>0:49</time><span>Le choix</span></button></nav>
+        </dialog>
+        <figcaption><small>Voix française générée par IA</small><details><summary>Version texte du film</summary><section><button hidden="" value="0"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:00 · Les billets</button><div>On est quatre à partir au Japon. Et pour l’instant, une seule personne sait où sont tous les billets. Vous voyez de qui je parle ? C’est souvent la même qui passe le voyage à répondre aux questions. À quelle heure on part ? On dort où, ce soir ? C’est loin de la gare ?</div></section><section><button hidden="" value="17.45"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:17 · Les étapes</button><div>Avant le départ, dans Compagnon, je rassemble nos étapes, les adresses des hôtels et nos billets de train. Je peux reprendre le voyage jour par jour. De Tokyo à Kyoto. Puis de Kyoto à Osaka.</div></section><section><button hidden="" value="31.7"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:31 · L’averse</button><div>Jeudi matin, à Kyoto, on voulait voir le jardin. Et là… une averse. On a déjà nos places pour le train de midi. Je demande à mon assistant une idée près de la gare. Il propose un musée, à dix minutes à pied.</div></section><section><button hidden="" value="49.6"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:49 · Le choix</button><div>Je vérifie la proposition. Le musée à 9 h 30, ça nous laisse le temps. Je l’accepte. Seule la matinée change. Notre train reste à midi. Ce soir, on dort toujours à Osaka. Dans la rue, je retrouve l’adresse du musée en japonais. Je peux la montrer, tout simplement. Et cette fois, quand on me demande ce qu’on fait après… je lève les yeux. Compagnon. Votre carnet de voyage.</div></section></details></figcaption>
     </figure>
         </section>
         <section id="scenario"><div class="wrap">

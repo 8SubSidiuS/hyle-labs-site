@@ -190,8 +190,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-8">
-    <script src="/assets/site.js?v=20261212-8" defer=""></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-9">
+    <script src="/assets/site.js?v=20261212-9" defer=""></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -209,7 +209,7 @@
 </svg>
 <a class="skip" href="#main" data-i18n="skip">跳至正文</a>
 <header class="wrap">
-    <a class="brand" href="#top" data-i18n="home" aria-label="首页"><svg aria-hidden="true"><use href="#mark"></use></svg>Hylé Labs</a>
+    <a class="brand" href="#top" data-i18n="home" aria-label="Hylé Labs · 首页"><svg aria-hidden="true"><use href="#mark"></use></svg>Hylé Labs</a>
     <nav class="desktop">
         <details class="catalog">
             <summary><span data-i18n="products">产品</span><svg aria-hidden="true"><use href="#chevron"></use></svg></summary>
@@ -224,7 +224,7 @@
     </nav>
     <div class="tools">
         <details id="locale">
-            <summary data-i18n="language" aria-label="语言"><span data-i18n="locale">中文</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></summary>
+            <summary data-i18n="language" aria-label="中文 · 语言"><span data-i18n="locale">中文</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></summary>
             <div class="dropdown">
                 <a class="language-button" lang="fr" hreflang="fr" data-lang="fr" aria-label="Français" href="/">Français</a>
                 <a class="language-button" lang="en" hreflang="en" data-lang="en" aria-label="English" href="/en/">English</a>
@@ -310,12 +310,21 @@
         <div class="wrap">
             <div class="manifesto">
                 <div id="manifeste"><figure class="feature">
-        <a id="feature" href="/assets/films/manifeste.mp4" aria-label="观看影片 · 我们的理念">
+        <a id="feature" href="/assets/films/manifeste.mp4" aria-haspopup="dialog" aria-label="我们的理念 1:02 · 观看影片">
             <img width="1280" height="720" src="/assets/films/manifeste.webp" alt="" loading="lazy">
-            <span><svg aria-hidden="true"><use href="#triangle"></use></svg>我们的理念<time>1:02</time></span>
+            <span><svg aria-hidden="true"><use href="#triangle"></use></svg>我们的理念 <time>1:02</time></span>
         </a>
-        <video id="long" aria-label="我们的理念" controls="" hidden="" playsinline="" preload="none"><track kind="captions" label="Français" srclang="fr" src="/assets/films/manifeste-fr.vtt"><track kind="captions" label="English" srclang="en" src="/assets/films/manifeste-en.vtt"><track kind="captions" label="Español" srclang="es" src="/assets/films/manifeste-es.vtt"><track kind="captions" label="中文" srclang="zh" src="/assets/films/manifeste-zh.vtt" default=""></video>
-        <figcaption><small>AI 生成的法语旁白</small><details><summary>阅读短片文字版</summary><div>你还记得上一次认真听别人说话是什么时候吗？不用一边记上一句，一边听下一句。还记得旅途中那条让你想随意走走的街吗？可你还得弄清楚火车几点出发。在 Hylé Labs，我们从这些不得不分心的时刻开始设计。用 Taveni，你可以回到会议中的原话。谁答应了？什么时候完成？核对原话后，由你决定分享什么。有了 Compagnon，整趟旅程都装进一本手册。计划有变，助手可以提议换条路线。中午的车照坐，上午的时间由你安排。软件是否有用，要看它给眼前的人，或身边的城市，留下多少空间。Hylé Labs。AI 做准备，你做决定。</div></details></figcaption>
+        <dialog id="theater" aria-labelledby="long-title">
+            <div class="bar">
+                <h2 id="long-title">我们的理念</h2><small>AI 生成的法语旁白</small>
+                <button class="cc" aria-label="字幕" title="字幕" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M10 10a2.5 2.5 0 1 0 0 4m7-4a2.5 2.5 0 1 0 0 4"></path></svg></button>
+                <form method="dialog"><button class="round" aria-label="关闭" autofocus=""><svg aria-hidden="true"><use href="#cross"></use></svg></button></form>
+            </div>
+            <video id="long" aria-label="我们的理念" controls="" playsinline="" preload="none"><track kind="captions" label="Français" srclang="fr" src="/assets/films/manifeste-fr.vtt"><track kind="captions" label="English" srclang="en" src="/assets/films/manifeste-en.vtt"><track kind="captions" label="Español" srclang="es" src="/assets/films/manifeste-es.vtt"><track kind="captions" label="中文" srclang="zh" src="/assets/films/manifeste-zh.vtt" default=""></video>
+            <button class="retry" hidden="">无法播放，重试</button>
+            <nav aria-label="章节"><button value="0"><time>0:00</time><span>倾听</span></button><button value="18.55"><time>0:18</time><span>专注</span></button><button value="35.45"><time>0:35</time><span>绕路</span></button><button value="47"><time>0:47</time><span>我们的理念</span></button></nav>
+        </dialog>
+        <figcaption><small>AI 生成的法语旁白</small><details><summary>阅读短片文字版</summary><section><button hidden="" value="0"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:00 · 倾听</button><div>你还记得上一次认真听别人说话是什么时候吗？不用一边记上一句，一边听下一句。还记得旅途中那条让你想随意走走的街吗？可你还得弄清楚火车几点出发。</div></section><section><button hidden="" value="18.55"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:18 · 专注</button><div>在 Hylé Labs，我们从这些不得不分心的时刻开始设计。用 Taveni，你可以回到会议中的原话。谁答应了？什么时候完成？核对原话后，由你决定分享什么。</div></section><section><button hidden="" value="35.45"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:35 · 绕路</button><div>有了 Compagnon，整趟旅程都装进一本手册。计划有变，助手可以提议换条路线。中午的车照坐，上午的时间由你安排。</div></section><section><button hidden="" value="47"><svg aria-hidden="true"><use href="#triangle"></use></svg>0:47 · 我们的理念</button><div>软件是否有用，要看它给眼前的人，或身边的城市，留下多少空间。Hylé Labs。AI 做准备，你做决定。</div></section></details></figcaption>
     </figure></div>
                 <div>
                     <h2 class="eyebrow" id="philosophy" data-i18n="studio">我们的理念</h2>

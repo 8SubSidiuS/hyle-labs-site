@@ -18,6 +18,8 @@ export function loadSiteContract() {
     const translations = {}, pageMeta = {}, subtitles = {};
     for (const [index, lang] of Object.keys(supportedLanguages).entries()) {
         const dict = Object.fromEntries(Object.entries(copy).map(([key, row]) => [key, row[index]]));
+        dict.home = "Hylé Labs · " + dict.home;
+        dict.language = dict.locale + " · " + dict.language;
         const [title, description, ogImageAlt, greeting] = meta[index];
         pageMeta[lang] = {
             title, description, ogTitle: title, ogDescription: description, ogImageAlt,
