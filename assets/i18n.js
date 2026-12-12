@@ -33,7 +33,15 @@ export const copy = {
 
     skip: ["Aller au contenu", "Skip to content", "Saltar al contenido", "跳至正文"],
     products: ["Produits", "Products", "Productos", "产品"],
-    studio: ["Le studio", "Studio", "El estudio", "工作室"],
+    studio: ["Notre philosophie", "Our philosophy", "Nuestra filosofía", "我们的理念"],
+    why: ["Pourquoi « Hylé » ?", "Why “Hylé”?", "¿Por qué «Hylé»?", "为什么叫 Hylé？"],
+    meaning: ["Hylé vient du grec ὕλη, la matière. Une parole enregistrée, un billet de train, une adresse griffonnée sont notre matière première. À Lyon, nous créons des logiciels qui lui donnent une forme utile, du compte rendu au carnet de voyage.", "Hylé is Greek for matter. A recorded conversation, a train ticket, a handwritten address. These are our raw materials. Our studio in Lyon gives them a useful form, from meeting notes to a travel journal.", "Hylé viene del griego ὕλη, materia. Una conversación grabada, un billete de tren o una dirección apuntada a mano son nuestra materia prima. En Lyon creamos programas que le dan forma, desde un acta hasta un cuaderno de viaje.", "Hylé 源自希腊语 ὕλη，意为原材料。一段录音、一张车票、随手记下的地址，都是我们的原材料。我们在里昂设计软件，把它们整理成会议纪要或旅行手册。"],
+    listen: ["Écouter la personne en face.", "Hear the person across the table.", "Escuchar a quien tienes delante.", "专心听对方说话。"],
+    look: ["Lever les yeux sur la ville.", "Look up at the city.", "Levantar la vista y ver la ciudad.", "抬头看看这座城市。"],
+    meetingChoice: ["« Si les tests de paiement passent… » Ce « si » change tout. Taveni prépare le compte rendu. Vous revenez aux mots exacts et décidez si la date peut être annoncée.", "“If the payment tests pass…” That “if” matters. Taveni drafts the notes. You check the exact words and decide whether to announce the date.", "«Si las pruebas de pago salen bien…» Ese «si» lo cambia todo. Taveni prepara el acta. Compruebas las palabras exactas y decides si ya puedes anunciar la fecha.", "“如果支付测试通过……”一个“如果”就能改变整句话的意思。Taveni 整理好纪要，你可以回听原话，再决定能否公布日期。"],
+    travelChoice: ["À Kyoto, la pluie change la promenade, pas l’heure du train. Votre assistant propose un musée à proximité. Dans Compagnon, vous choisissez l’étape à remplacer et gardez le reste de la journée intact.", "In Kyoto, the rain changes your walk, but your train still leaves at noon. Your assistant suggests a nearby museum. In Compagnon, you choose which stop to swap and keep the rest of the day intact.", "En Kioto, la lluvia cambia el paseo, pero el tren sigue saliendo a mediodía. Tu asistente propone un museo cercano. En Compagnon eliges qué parada cambiar y mantienes el resto del día tal como estaba.", "京都下雨了，散步的计划得改，火车却照常出发。助手建议去附近的博物馆。在 Compagnon 里，你来选择替换哪一站，其他行程照旧。"],
+    compare: ["Comparer les deux réunions", "Compare the two meetings", "Comparar las dos reuniones", "对比两次会议"],
+    replan: ["Repenser la matinée à Kyoto", "Replan the morning in Kyoto", "Cambiar la mañana en Kioto", "重新安排京都的上午"],
     questions: ["Questions fréquentes", "Frequently asked questions", "Preguntas frecuentes", "常见问题"],
     contact: ["Nous contacter", "Contact us", "Contactar", "联系我们"],
     theme: ["Thème sombre", "Dark theme", "Tema oscuro", "深色模式"],
@@ -48,7 +56,7 @@ export const copy = {
     motion: ["Animer la sculpture", "Animate sculpture", "Animar la escultura", "播放雕塑动画"],
     pause: ["Mettre en pause", "Pause animation", "Pausar animación", "暂停动画"],
     watch: ["Voir le film", "Watch film", "Ver el corto", "观看短片"],
-    fiction: ["Scénario fictif · Musique originale", "Fictional story · Original score", "Historia ficticia · Música original", "虚构情节 · 原创音乐"],
+    fiction: ["Fiction · Voix générée par IA · Musique originale", "Fiction · AI-generated voice · Original score", "Ficción · Voz generada por IA · Música original", "虚构故事 · AI 配音 · 原创音乐"],
     transcript: ["Version texte du film", "Film transcript", "Transcripción del corto", "阅读短片文字版"],
     next: ["Voir aussi", "Watch next", "Ver también", "另一部短片"],
     close: ["Fermer", "Close", "Cerrar", "关闭"],
@@ -60,9 +68,9 @@ export const copy = {
     cBody: ["Compagnon rassemble étapes, billets et adresses dans un carnet. Votre assistant IA peut proposer un autre itinéraire. Vous choisissez ce qui change et ce qui reste.", "Compagnon keeps your itinerary, tickets and addresses together. Your AI assistant can suggest a different route. You decide what changes and what stays.", "Compagnon reúne etapas, billetes y direcciones en un cuaderno. Tu asistente de IA puede sugerir otra ruta. Tú decides qué cambia y qué se queda.", "Compagnon 汇集行程、票据和地址。AI 助手可以提出新的路线。哪些要改，哪些保留，由你决定。"],
     tMail: ["Demander une évaluation", "Request an evaluation", "Solicitar una evaluación", "申请评估"],
     cMail: ["Parler de votre voyage", "Tell us about your trip", "Cuéntanos sobre tu viaje", "聊聊你的旅行"],
-    belief: ["De la matière à la forme.", "From matter to form.", "De la materia a la forma.", "从质料到形式。"],
-    origin: ["Hylé vient du grec ὕλη, qui signifie « matière ». Pour nous, c’est une heure de conversation, un billet de train, une adresse griffonnée sur un coin de table.", "Hylé comes from the Greek ὕλη, meaning matter. For us, that’s an hour of conversation, a train ticket, an address on a scrap of paper.", "Hylé viene del griego ὕλη, la materia. Para nosotros es una hora de conversación, un billete de tren, una dirección en un trozo de papel.", "Hylé 源自希腊语 ὕλη，意为质料。对我们来说，它可以是一小时的对话、一张车票或随手记下的地址。"],
-    principle: ["À Lyon, nous concevons des logiciels qui donnent une forme utile à ces fragments. L’IA prépare une action à confirmer ou un trajet à modifier. Vous pouvez vérifier la source et changer d’avis.", "Our Lyon studio gives these fragments a useful form. An action to confirm. A route to change. AI does the preparation and leaves the important decision to you.", "Nuestro estudio en Lyon da forma a esos fragmentos. Una tarea que confirmar. Una ruta que cambiar. La IA hace el trabajo previo y te deja la decisión importante.", "我们在里昂的工作室将片段整理成有用的内容。待确认的行动、可调整的路线。AI 负责准备，关键决定由你做出。"],
+    belief: ["Avoir le temps d’être là.", "Time to be present.", "Tiempo para estar presente.", "把时间留给当下。"],
+    origin: ["En réunion, on peut être tellement occupé à prendre des notes qu’on en oublie d’écouter. En voyage, on peut passer la matinée à organiser la journée, les yeux rivés sur son téléphone.", "In a meeting, it’s easy to get so busy taking notes that you stop listening. On a trip, you can spend the whole morning looking at your phone, planning the day.", "En una reunión, a veces tomamos tantas notas que dejamos de escuchar. De viaje, podemos pasar la mañana mirando el móvil para organizar el día.", "开会时，忙着记笔记，反而漏听了重要的一句话。旅行时，低头看手机安排行程，一上午就过去了。"],
+    principle: ["Chez Hylé Labs, nous concevons chaque produit autour d’un choix qui vous appartient. L’IA rassemble ce qu’il faut pour décider, puis elle vous passe la main.", "At Hylé Labs, we design each product around a choice that belongs to you. AI brings together what you need to make that choice, then hands it back to you.", "En Hylé Labs diseñamos cada producto en torno a una decisión que te corresponde. La IA reúne lo que necesitas para decidir y te deja la última palabra.", "在 Hylé Labs，每款产品的设计都从一个应该由你来做的决定出发。AI 把需要的信息整理好，最后由你来选。"],
     "faq.1.q": ["Qui édite Taveni et Compagnon ?", "Who makes Taveni and Compagnon?", "¿Quién desarrolla Taveni y Compagnon?", "谁开发了 Taveni 和 Compagnon？"],
     "faq.1.a": ["Hylé Labs est un éditeur de logiciels indépendant fondé à Lyon par Adryan Perez. Taveni s’adresse aux équipes. Compagnon est conçu pour les voyageurs en solo, en famille ou en petit groupe.", "Hylé Labs is an independent software company founded in Lyon by Adryan Perez. Taveni is for teams. Compagnon is designed for solo travellers, families and small groups.", "Hylé Labs es una empresa independiente de software fundada en Lyon por Adryan Perez. Taveni se dirige a equipos. Compagnon está pensado para viajar en solitario, en familia o en grupos pequeños.", "Hylé Labs 是 Adryan Perez 在里昂创立的独立软件公司。Taveni 面向团队，Compagnon 则为独自出行的旅客、家庭和小团体设计。"],
     "faq.2.q": ["Comment essayer Taveni ?", "How can I try Taveni?", "¿Cómo puedo probar Taveni?", "如何试用 Taveni？"],
@@ -90,17 +98,19 @@ export const meta = [
 
 export const captions = {
     taveni: [
-        ["Lundi en réunion. Le devis doit partir vendredi.", "Monday’s sales meeting. The quote is due Friday.", "Reunión del lunes. Hay que enviar el presupuesto el viernes.", "周一的销售会议。报价单周五要发出。"],
-        ["« Je vous envoie les tarifs jeudi midi. »", "“I’ll send you the rates at noon on Thursday.”", "«Os envío las tarifas el jueves a mediodía».", "“我周四中午把价目表发给你们。”"],
-        ["Jeudi, 9 h. Qui s’en chargeait déjà ?", "Thursday, 9 am. Who agreed to do that?", "Jueves, 9 h. ¿Quién se encargaba de eso?", "周四早上九点。谁答应要发来着？"],
-        ["Dans Taveni, vous réécoutez. C’est Inès. Vous confirmez son nom avant de partager le compte rendu.", "You replay the clip in Taveni. It’s Inès. You confirm her name before sharing the notes.", "Vuelves a escuchar el audio en Taveni. Es Inès. Confirmas su nombre antes de compartir el acta.", "在 Taveni 里回听，原来是 Inès。分享纪要前，你确认了她的名字。"],
-        ["Taveni. La mémoire des réunions.", "Taveni. A memory for meetings.", "Taveni. La memoria de las reuniones.", "Taveni，会议的记忆。"]
+        ["Lundi. Le devis doit partir vendredi.", "Monday. The quote is due on Friday.", "Lunes. El presupuesto tiene que salir el viernes.", "周一开会，报价单周五就得发出去。"],
+        ["« Je vous envoie les tarifs jeudi midi. »", "“I’ll send you the rates at noon on Thursday.”", "«Os envío las tarifas el jueves a mediodía».", "“周四中午，我把价格发给你们。”"],
+        ["Jeudi matin. Qui avait dit ça, déjà ?", "Thursday morning. Who said that again?", "Jueves por la mañana. ¿Quién lo dijo?", "到了周四早上，这话是谁说的来着？"],
+        ["Taveni retrouve le passage. C’était Inès.", "Taveni finds the moment. It was Inès.", "Taveni encuentra el momento. Fue Inés.", "用 Taveni 回听这段话。原来是伊内丝。"],
+        ["Vous vérifiez son nom avant de partager le compte rendu.", "You check her name before you share the meeting notes.", "Compruebas su nombre antes de compartir el acta.", "核对好名字，再分享会议纪要。"],
+        ["Taveni. La mémoire des réunions.", "Taveni. A memory for meetings.", "Taveni. La memoria de tus reuniones.", "Taveni，记住每一次会议。"]
     ],
     compagnon: [
-        ["Kyoto, 8 h 10. Le jardin ce matin. Le train à midi.", "Kyoto, 8:10 am. A garden this morning. The train at noon.", "Kioto, 8:10. El jardín por la mañana. El tren a mediodía.", "京都，早上八点十分。早上游园，中午坐车。"],
-        ["8 h 25, une averse. Le jardin attendra. Et maintenant ?", "8:25 am. A downpour. The garden can wait. What now?", "8:25. Un chaparrón. El jardín puede esperar. ¿Y ahora?", "八点二十五分，突降大雨。游园只好推迟。现在怎么办？"],
-        ["Votre assistant propose le musée, à dix minutes de la gare.", "Your assistant suggests the museum, ten minutes from the station.", "Tu asistente propone el museo, a diez minutos de la estación.", "助手建议去离车站十分钟的博物馆。"],
-        ["Le musée, oui. On garde le train. Dans Compagnon, vous acceptez cette étape. L’adresse en japonais est à portée de main.", "Yes to the museum. Keep the train. You accept the stop in Compagnon. The Japanese address is close at hand.", "Sí al museo. Mantenemos el tren. Aceptas la etapa en Compagnon. Tienes la dirección en japonés a mano.", "去博物馆，车次照旧。你在 Compagnon 里接受了这个行程，随时可以查看日文地址。"],
-        ["Compagnon. Le carnet de voyage qui suit vos envies.", "Compagnon. A travel journal that adapts to your plans.", "Compagnon. El cuaderno de viaje que se adapta a tus planes.", "Compagnon，随心改变的旅行手册。"]
+        ["Kyoto, 8 h 10. Le jardin ce matin. Le train à midi.", "Kyoto. A garden this morning. The train at noon.", "Kioto. El jardín por la mañana. El tren a mediodía.", "京都，早上逛庭园，中午坐火车。"],
+        ["Et là, une averse. On fait quoi ?", "Then the rain starts. Now what?", "Y de pronto, un chaparrón. ¿Qué hacemos?", "突然下起了大雨。现在去哪儿？"],
+        ["Votre assistant propose un musée, à dix minutes de la gare.", "Your assistant suggests a museum, ten minutes from the station.", "Tu asistente propone un museo a diez minutos de la estación.", "助手建议去博物馆，离车站只有十分钟。"],
+        ["Vous gardez le train. Vous ajoutez le musée.", "You keep the train, add the museum,", "Mantienes el tren y añades el museo.", "火车照坐，行程里加上博物馆。"],
+        ["Compagnon garde l’adresse en japonais sous la main.", "and Compagnon keeps the address handy in Japanese.", "Compagnon te deja la dirección en japonés a mano.", "打开 Compagnon，日文地址就在手边。"],
+        ["Compagnon. Votre carnet de voyage.", "Compagnon. Your travel journal.", "Compagnon. Tu cuaderno de viaje.", "Compagnon，你的旅行手册。"]
     ]
 };

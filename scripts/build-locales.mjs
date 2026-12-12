@@ -198,10 +198,16 @@ export const generateLocalizedArtifacts = (root = repoRoot) => {
     for (const [language, relativePath] of Object.entries(generatedLocaleFiles)) {
         artifacts.set(relativePath, renderLocalizedPage(language, sourceHtml, contract));
     }
-    const cue = seconds => "00:00:" + String(seconds).padStart(2, "0") + ".000";
-    const times = [0, 4, 9, 14, 20, 24];
+    const cue = seconds => "00:00:" + seconds.toFixed(3).padStart(6, "0");
+    // The fourth shot has two spoken beats. Keep the subtitle break on the recorded pause.
+    const breaks = {
+        taveni: { fr: 16.65, en: 17.1, es: 16.9, zh: 17.1 },
+        compagnon: { fr: 16.95, en: 16.6, es: 17, zh: 16.85 }
+    };
     for (const [language, stories] of Object.entries(contract.subtitles)) {
         for (const [name, lines] of Object.entries(stories)) {
+            const times = [0, 4, 9, 14, breaks[name][language], 20, 24];
+            if (lines.length !== times.length - 1) throw new Error("Missing narration segment for " + name);
             const cues = lines.map((line, i) => cue(times[i]) + " --> " + cue(times[i+1]) + "\n" + line);
             artifacts.set("assets/films/" + name + "-" + language + ".vtt", "WEBVTT\n\n" + cues.join("\n\n") + "\n");
         }

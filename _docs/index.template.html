@@ -145,8 +145,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-2">
-    <script src="/assets/site.js?v=20261212-2" defer></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-3">
+    <script src="/assets/site.js?v=20261212-3" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -257,13 +257,31 @@
             </article>
         </div>
     </section>
-    <section id="studio">
+    <section id="studio" aria-labelledby="philosophy">
         <div class="wrap">
-            <div class="engraving" aria-hidden="true"></div>
-            <div>
-                <h2 class="eyebrow" data-i18n="studio"></h2>
-                <h3 data-i18n="belief"></h3>
-                <p data-i18n="origin"></p><p data-i18n="principle"></p>
+            <div class="manifesto">
+                <div class="engraving" aria-hidden="true"></div>
+                <div>
+                    <h2 class="eyebrow" id="philosophy" data-i18n="studio"></h2>
+                    <h3 data-i18n="belief"></h3>
+                    <p data-i18n="origin"></p>
+                    <p data-i18n="principle"></p>
+                    <details class="etymology"><summary data-i18n="why"></summary><p data-i18n="meaning"></p></details>
+                </div>
+            </div>
+            <div class="parallels">
+                <div>
+                    <div class="signature"><svg aria-hidden="true"><use href="#wave"/></svg>Taveni</div>
+                    <h3 data-i18n="listen"></h3>
+                    <p data-i18n="meetingChoice"></p>
+                    <button class="example" data-for="taveni" aria-haspopup="dialog" hidden><span data-i18n="compare"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+                </div>
+                <div>
+                    <div class="signature"><svg aria-hidden="true"><use href="#sun"/></svg>Compagnon</div>
+                    <h3 data-i18n="look"></h3>
+                    <p data-i18n="travelChoice"></p>
+                    <button class="example" data-for="compagnon" aria-haspopup="dialog" hidden><span data-i18n="replan"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+                </div>
             </div>
         </div>
     </section>
@@ -299,8 +317,8 @@
     </details>
     <a class="round up" href="#top" data-i18n="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a>
 </footer>
-<dialog id="cinema" aria-labelledby="film-title">
-    <div class="bar"><strong id="film-title"></strong><small data-i18n="fiction"></small>
+<dialog id="cinema" aria-labelledby="film-title" aria-describedby="film-info">
+    <div class="bar"><strong id="film-title"></strong><small id="film-info" data-i18n="fiction"></small>
         <form method="dialog"><button class="round" data-i18n="close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form>
     </div>
     <video id="screen" controls playsinline preload="none"></video>

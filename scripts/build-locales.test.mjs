@@ -107,7 +107,7 @@ test("the publisher gives each product its own local film, transcript and contac
             const suffix = locale === "fr" ? "" : "-" + locale;
             assert.equal(card.find(".poster").attr("href"), "/assets/films/" + name + suffix + ".mp4");
             const vtt = artifacts.get("assets/films/" + name + "-" + locale + ".vtt");
-            assert.equal(vtt.match(/ --> /g).length, 5);
+            assert.equal(vtt.match(/ --> /g).length, 6);
             assert(vtt.includes("00:00:20.000 --> 00:00:24.000"));
             for (const line of contract.subtitles[locale][name]) {
                 assert(vtt.includes(line));
@@ -134,6 +134,29 @@ test("each fictional example has two localized choices and a product-specific ou
             assert.equal(answers.length, 2);
             assert.notEqual($(answers[0]).text(), $(answers[1]).text());
             assert.equal(dialog.find(".link").attr("href"), $("#" + name + " .link").attr("href"));
+        }
+    }
+});
+
+test("the philosophy links each product to its own example and identifies synthetic narration", () => {
+    const pages = generateLocalizedArtifacts(repoRoot);
+    for (const [locale, route] of Object.entries(localeRoutes)) {
+        const $ = load(pages.get(route.slice(1) + "index.html"));
+        const dict = contract.translations[locale];
+        assert.equal($("#studio h2").text(), dict.studio);
+        assert.equal($("#studio details p").text(), dict.meaning);
+        assert.equal($("#cinema").attr("aria-describedby"), "film-info");
+        assert.equal($("#film-info").text(), dict.fiction);
+        for (const name of ["taveni", "compagnon"]) {
+            assert.equal($('#studio button[data-for="' + name + '"]').length, 1);
+            assert.equal($("#" + name + "-case").length, 1);
+            const vtt = pages.get("assets/films/" + name + "-" + locale + ".vtt");
+            const ranges = vtt.split("\n").filter(l => l.includes(" --> ")).map(l => l.split(" --> "));
+            assert.equal(ranges[0][0], "00:00:00.000");
+            for (const [i, [start, end]] of ranges.entries()) {
+                assert(start < end);
+                if (i) assert.equal(start, ranges[i-1][1]);
+            }
         }
     }
 });
