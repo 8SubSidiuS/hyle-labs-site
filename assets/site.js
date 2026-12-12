@@ -49,151 +49,152 @@
     const year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());
 
-    const navMenu = document.getElementById("nav-menu");
-    if (navMenu) {
-        navMenu.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => navMenu.removeAttribute("open"));
-        });
-        document.addEventListener("click", (event) => {
-            if (navMenu.hasAttribute("open") && !navMenu.contains(event.target)) {
-                navMenu.removeAttribute("open");
+    const dialog = document.getElementById("cinema");
+    if (!dialog) return;
+    // Published deep links from the former Taveni landing page.
+    const fragments = new Map([
+        ["#questions", "faq"], ["#hyle-labs", "studio"], ["#contenu", "main"],
+        ["#commencer", "taveni"], ["#probleme", "taveni"], ["#fonctionnement", "taveni"],
+        ["#difference", "taveni"], ["#capture-reelle", "taveni"],
+        ["#cout-ia", "taveni"], ["#souverainete", "taveni"]
+    ]);
+    const followLegacyLink = () => {
+        const id = fragments.get(window.location.hash);
+        if (id) document.getElementById(id).scrollIntoView();
+    };
+    window.addEventListener("hashchange", followLegacyLink);
+    followLegacyLink();
+    const menus = document.querySelectorAll("header details, footer details");
+    document.addEventListener("click", event => {
+        for (const menu of menus) {
+            if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
+        }
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        for (const menu of menus) {
+            if (menu.open) {
+                menu.open = false;
+                menu.querySelector("summary").focus();
             }
-        });
-    }
-
-    // Wayfinding : marque le chapitre en cours dans la navigation.
-    // Amélioration progressive — sans IntersectionObserver, rien ne change.
-    const sectionIds = ["probleme", "fonctionnement", "difference", "cout-ia", "souverainete"];
-    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-    if ("IntersectionObserver" in window && sections.length) {
-        const currentLinks = () =>
-            document.querySelectorAll('.nav a[aria-current="location"], .nav-menu-panel a[aria-current="location"]');
-        let currentId = null;
-        const setCurrent = (id) => {
-            if (id === currentId) return;
-            currentId = id;
-            currentLinks().forEach((link) => link.removeAttribute("aria-current"));
-            if (!id) return;
-            document
-                .querySelectorAll(`.nav a[href="#${id}"], .nav-menu-panel a[href="#${id}"]`)
-                .forEach((link) => link.setAttribute("aria-current", "location"));
-        };
-        const observer = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) setCurrent(entry.target.id);
-                    else if (entry.target.id === currentId) setCurrent(null);
-                }
-            },
-            { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
-        );
-        sections.forEach((section) => observer.observe(section));
-    }
-
-    // Démo du hero (3 temps, ~5 s) ; sans demo-live, l'état final reste affiché.
-    const root = document.documentElement;
-    const demo = document.getElementById("demo");
-    if (demo && root.classList.contains("demo-live")) {
-        root.dataset.demo = "js";
-        const steps = [...demo.querySelectorAll(".demo-steps li")];
-        const caption = demo.querySelector(".demo-caption");
-        const replay = demo.querySelector(".demo-replay");
-        // Étape légendée par état 0 → 5.
-        const activeStep = [null, 0, 0, 1, 2, null];
-        const stepTimesMs = [600, 1500, 2400, 3600, 4700];
-        let timers = [];
-        const describe = (index) => {
-            const text = steps[index]?.querySelector(".demo-step-body")?.textContent || "";
-            if (!caption || caption.textContent === text) return;
-            caption.textContent = text;
-            caption.classList.remove("is-fresh");
-            void caption.offsetWidth;
-            caption.classList.add("is-fresh");
-        };
-        const show = (state) => {
-            for (let k = 1; k <= 5; k += 1) demo.classList.toggle(`s${k}`, k <= state);
-            demo.classList.toggle("is-playing", state < 5);
-            const active = activeStep[state];
-            steps.forEach((step, index) => {
-                if (index === active) step.setAttribute("aria-current", "step");
-                else step.removeAttribute("aria-current");
-            });
-            describe(active ?? (state >= 5 ? 2 : 0));
-        };
-        const play = () => {
-            timers.forEach((timer) => window.clearTimeout(timer));
-            show(0);
-            timers = stepTimesMs.map((delay, index) =>
-                window.setTimeout(() => show(index + 1), delay)
-            );
-        };
-        show(0);
-        // Départ quand la source est lisible (sous la ligne de flottaison en mobile).
-        const start = demo.querySelector(".demo-source") || demo;
-        let starter = null;
-        if ("IntersectionObserver" in window) {
-            starter = new IntersectionObserver((entries) => {
-                if (!entries.some((entry) => entry.isIntersecting)) return;
-                starter.disconnect();
-                play();
-            }, { threshold: 0.6 });
-            starter.observe(start);
-        } else {
-            play();
         }
-        if (replay) {
-            replay.addEventListener("click", () => {
-                starter?.disconnect();
-                play();
-            });
+    });
+
+    const loop = document.getElementById("sculpture");
+    const toggle = document.querySelector(".toggle");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = navigator.connection;
+    let enabled = !reduced.matches && !connection?.saveData &&
+        !/2g|3g/.test(connection?.effectiveType || "") && !matchMedia("(max-width: 700px)").matches;
+    let visible = false;
+    function label() {
+        toggle.setAttribute("aria-label", loop.paused ? toggle.dataset.play : toggle.dataset.pause);
+        toggle.classList.toggle("running", !loop.paused);
+    }
+    function sync() {
+        if (!enabled || !visible || document.hidden || document.querySelector("dialog[open]")) {
+            loop.pause();
+            return;
         }
+        if (!loop.src) loop.src = loop.dataset.src;
+        loop.play().catch(label);
     }
-
-    // Capture réelle à la place de la démo (sans JS : le lien descend vers elle).
-    const real = document.getElementById("demo-real");
-    const proof = document.getElementById("demo-proof");
-    if (real && proof) {
-        const back = real.querySelector("button");
-        const toggle = (open) => {
-            real.hidden = !open;
-            proof.setAttribute("aria-expanded", String(open));
-            (open ? back : proof).focus({ preventScroll: open });
-            if (open && real.getBoundingClientRect().top < 72) real.scrollIntoView({ block: "start" });
-        };
-        proof.setAttribute("aria-expanded", "false");
-        proof.addEventListener("click", (event) => {
-            event.preventDefault();
-            toggle(real.hidden);
-        });
-        back.addEventListener("click", () => toggle(false));
-        real.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") toggle(false);
-        });
-    }
-
-    // CTA mobile masqué sur #contact : il y couvrait le bouton e-mail.
-    const contact = document.getElementById("contact");
-    if (contact && "IntersectionObserver" in window) {
+    loop.addEventListener("playing", () => { loop.classList.add("ready"); label(); });
+    loop.addEventListener("pause", label);
+    loop.addEventListener("error", () => { toggle.hidden = true; loop.classList.remove("ready"); });
+    toggle.addEventListener("click", () => {
+        enabled = loop.paused;
+        sync();
+    });
+    label();
+    toggle.hidden = false;
+    reduced.addEventListener("change", () => { enabled = false; sync(); });
+    document.addEventListener("visibilitychange", sync);
+    if ("IntersectionObserver" in window) {
         new IntersectionObserver(([entry]) => {
-            document.body.classList.toggle("at-contact", entry.isIntersecting);
-        }).observe(contact);
-    }
+            visible = entry.isIntersecting;
+            sync();
+        }).observe(loop);
+    } else visible = true;
 
-    const dialog = document.getElementById("legal-dialog");
-    const openButton = document.getElementById("legal-open");
-    const closeButton = document.getElementById("legal-close");
-    if (dialog && openButton && closeButton) {
-        const closeDialog = () => {
-            if (typeof dialog.close === "function") dialog.close();
-            else dialog.removeAttribute("open");
+    const screen = document.getElementById("screen");
+    const cards = [...document.querySelectorAll("#produits article")];
+    const next = document.getElementById("next");
+    const locale = document.documentElement.dataset.siteLocale;
+    const story = dialog.querySelector(".story");
+    const title = document.getElementById("film-title");
+    function show(card) {
+        const other = cards.find(item => item !== card);
+        title.textContent = card.querySelector("h3").textContent;
+        screen.setAttribute("aria-label", title.textContent);
+        story.open = false;
+        story.querySelector("p").textContent = card.querySelector(".story p").textContent;
+        next.querySelector("strong").textContent = other.querySelector("h3").textContent;
+        next.onclick = () => show(other);
+        screen.pause();
+        screen.replaceChildren();
+        screen.poster = card.querySelector("img").src;
+        screen.src = card.querySelector(".poster").href;
+        const track = document.createElement("track");
+        track.kind = "captions";
+        track.label = document.querySelector(".language-button[aria-current]").textContent;
+        track.srclang = document.documentElement.lang;
+        track.src = "/assets/films/" + card.id + "-" + locale + ".vtt";
+        screen.append(track);
+        if (!dialog.open) dialog.showModal();
+        dialog.scrollTop = 0;
+        sync();
+        screen.play().catch(() => { /* Native controls remain available. */ });
+    }
+    if (!dialog.showModal) return;
+    const reel = document.querySelector(".reel");
+    reel.hidden = false;
+    reel.onclick = () => show(cards[0]);
+    for (const button of document.querySelectorAll(".example")) {
+        const panel = document.getElementById(button.dataset.for + "-case");
+        button.hidden = false;
+        button.onclick = () => {
+            panel.querySelector("input").checked = true;
+            panel.showModal();
+            panel.scrollTop = 0;
+            sync();
         };
-        openButton.addEventListener("click", () => {
-            if (typeof dialog.showModal === "function") dialog.showModal();
-            else dialog.setAttribute("open", "");
-        });
-        closeButton.addEventListener("click", closeDialog);
-        dialog.addEventListener("click", (event) => {
-            if (event.target === dialog) closeDialog();
+        panel.onclose = sync;
+        panel.onclick = event => {
+            if (event.target === panel) panel.close();
+        };
+    }
+    const copy = document.getElementById("copy");
+    if (navigator.clipboard?.writeText) {
+        copy.hidden = false;
+        let timer;
+        copy.onclick = async () => {
+            const status = copy.nextElementSibling;
+            try {
+                await navigator.clipboard.writeText(copy.previousElementSibling.textContent.trim());
+                status.textContent = copy.dataset.ok;
+            } catch {
+                status.textContent = copy.dataset.fallback;
+            }
+            clearTimeout(timer);
+            timer = setTimeout(() => { status.textContent = ""; }, 3000);
+        };
+    }
+    for (const card of cards) {
+        card.querySelector(".poster").addEventListener("click", event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            show(card);
         });
     }
+    dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+        screen.pause();
+        screen.replaceChildren();
+        screen.removeAttribute("src");
+        screen.load();
+        sync();
+    });
 })();

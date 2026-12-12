@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr" data-site-locale="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="theme-color-meta" content="#fbfbf9">
+    <script>
+        /* Thème : applique avant le premier rendu (anti-FOUC). Source de vérité = préférence
+           OS du navigateur, suivie en direct. Une bascule manuelle ne vaut que pour la session
+           en cours (sessionStorage) — aucun choix collant entre visites. On purge l'ancien
+           localStorage pour ne plus écraser la détection. Tolère le stockage indisponible. */
+        (function () {
+            var root = document.documentElement;
+            var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+            try { localStorage.removeItem("theme"); } catch (e) {}
+            var session = null;
+            try { session = sessionStorage.getItem("theme"); } catch (e) {}
+            var osTheme = function () { return mq && mq.matches ? "dark" : "light"; };
+            var meta = document.getElementById("theme-color-meta");
+            var paint = function (t) {
+                root.dataset.theme = t;
+                if (meta) meta.setAttribute("content", t === "dark" ? "#101716" : "#fbfbf9");
+                var btn = document.querySelector(".theme-toggle");
+                if (btn) btn.setAttribute("aria-pressed", String(t === "dark"));
+            };
+            paint(session === "light" || session === "dark" ? session : osTheme());
+            window.__setTheme = function (next) {
+                try { sessionStorage.setItem("theme", next); } catch (e) {}
+                paint(next);
+            };
+            /* Suit l'OS en direct tant que l'utilisateur n'a pas basculé manuellement cette session. */
+            if (mq) {
+                var onChange = function () {
+                    var s = null;
+                    try { s = sessionStorage.getItem("theme"); } catch (e) {}
+                    if (s !== "light" && s !== "dark") paint(osTheme());
+                };
+                if (mq.addEventListener) mq.addEventListener("change", onChange);
+                else if (mq.addListener) mq.addListener(onChange);
+            }
+            document.addEventListener("DOMContentLoaded", function () {
+                var btn = document.querySelector(".theme-toggle");
+                if (!btn) return;
+                btn.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+                btn.addEventListener("click", function () {
+                    window.__setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+                });
+            });
+        })();
+    </script>
+    <title></title>
+    <meta name="description" content="">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://hyle-labs.net/">
+    <link rel="alternate" hreflang="fr" href="https://hyle-labs.net/">
+    <link rel="alternate" hreflang="en" href="https://hyle-labs.net/en/">
+    <link rel="alternate" hreflang="es" href="https://hyle-labs.net/es/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://hyle-labs.net/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://hyle-labs.net/">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://hyle-labs.net/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:site_name" content="Hylé Labs">
+    <meta property="og:image" content="https://hyle-labs.net/assets/og-fr.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="">
+    <meta name="twitter:description" content="">
+    <meta name="twitter:image" content="https://hyle-labs.net/assets/og-fr.png">
+    <meta name="twitter:image:alt" content="">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-latin.woff2" crossorigin>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hyle-labs.net/#organization",
+      "name": "Hylé Labs",
+      "legalName": "HYLE LABS",
+      "url": "https://hyle-labs.net/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hyle-labs.net/assets/favicon-512.png",
+        "contentUrl": "https://hyle-labs.net/assets/favicon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "contact@hyle-labs.net",
+      "vatID": "FR92101857431",
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Rhône, France"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "SIREN",
+        "value": "101857431"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "254 rue Vendôme",
+        "postalCode": "69003",
+        "addressLocality": "Lyon",
+        "addressCountry": "FR"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://hyle-labs.net/#taveni",
+      "name": "Taveni",
+      "url": "https://hyle-labs.net/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "fr",
+      "publisher": {
+        "@id": "https://hyle-labs.net/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://hyle-labs.net/#compagnon",
+      "name": "Compagnon",
+      "url": "https://hyle-labs.net/",
+      "applicationCategory": "TravelApplication",
+      "inLanguage": "fr",
+      "publisher": {
+        "@id": "https://hyle-labs.net/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage"
+    }
+  ]
+}</script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-2">
+    <script src="/assets/site.js?v=20261212-2" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 74 88" fill="currentColor">
+        <path d="M1 0h16v36l-4 8 4 8v36H1V50l4-6-4-6zM73 0H57v36l4 8-4 8v36h16V50l-4-6 4-6z"/>
+        <rect x="29" y="36" width="16" height="16" rx="3" fill="var(--green)"/><circle cx="37" cy="44" r="3" fill="var(--paper)"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="triangle" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.85l13 8a1 1 0 0 1 0 1.7l-13 8A1 1 0 0 1 6 20z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="wave" viewBox="0 0 32 32"><path stroke-width="2.8" d="M3 14v4m5-9v14m5-19v24m6-17v10m5-15v20m5-14v8"/></symbol>
+    <symbol id="sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M4 20l8-8 7 7 4-4 5 5M8 25h16"/><circle fill="currentColor" stroke="none" cx="20" cy="10" r="2.6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+</svg>
+<a class="skip" href="#main" data-i18n="skip"></a>
+<header class="wrap">
+    <a class="brand" href="#top" data-i18n="home"><svg aria-hidden="true"><use href="#mark"/></svg>Hylé Labs</a>
+    <nav class="desktop">
+        <details class="catalog">
+            <summary><span data-i18n="products"></span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div class="dropdown">
+                <a href="#taveni"><svg aria-hidden="true"><use href="#wave"/></svg><span>Taveni<small data-i18n="tTag"></small></span></a>
+                <a href="#compagnon"><svg aria-hidden="true"><use href="#sun"/></svg><span>Compagnon<small data-i18n="cTag"></small></span></a>
+            </div>
+        </details>
+        <a href="#studio" data-i18n="studio"></a>
+        <a href="#faq" data-i18n="faqNav"></a>
+    </nav>
+    <div class="tools">
+        <details id="locale">
+            <summary data-i18n="language"><span data-i18n="locale"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+            <div class="dropdown">
+                <a class="language-button" lang="fr" hreflang="fr" data-lang="fr" aria-label="Français" href="/">Français</a>
+                <a class="language-button" lang="en" hreflang="en" data-lang="en" aria-label="English" href="/en/">English</a>
+                <a class="language-button" lang="es" hreflang="es" data-lang="es" aria-label="Español" href="/es/">Español</a>
+                <a class="language-button" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh" aria-label="中文" href="/zh/">中文</a>
+            </div>
+        </details>
+        <button class="theme-toggle round" data-i18n="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+        <a class="pill nav-cta" href="#contact"><span data-i18n="contact"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <details id="nav-menu">
+            <summary class="round" data-i18n="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></summary>
+            <nav class="dropdown">
+                <a href="#taveni">Taveni</a><a href="#compagnon">Compagnon</a><a href="#studio" data-i18n="studio"></a>
+                <a href="#faq" data-i18n="faqNav"></a><a href="#contact" data-i18n="contact"></a>
+            </nav>
+        </details>
+    </div>
+</header>
+<main id="main">
+    <section class="hero wrap">
+        <div class="copy">
+            <p class="origin" data-i18n="location"></p>
+            <h1 data-i18n="hero.title"></h1>
+            <p class="intro" data-i18n="intro"></p>
+            <div class="actions"><a class="pill primary" href="#produits"><span data-i18n="explore"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+                <button class="reel" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#triangle"/></svg><span data-i18n="gallery"></span></button>
+            </div>
+        </div>
+        <div class="object">
+            <img width="1440" height="1080" src="/assets/films/matiere.webp" alt="" fetchpriority="high">
+            <video id="sculpture" width="832" height="624" data-src="/assets/films/matiere.mp4" loop muted playsinline preload="none" aria-hidden="true"></video>
+            <button type="button" class="round toggle" data-i18n="motion pause" hidden>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#triangle"/><path d="M9 5v14m6-14v14" stroke-width="3"/></svg>
+            </button>
+        </div>
+    </section>
+    <section class="wrap" id="produits">
+        <h2 class="section-label" data-i18n="pair"></h2>
+        <div class="grid">
+            <article id="taveni">
+                <a class="poster" href="/assets/films/taveni.mp4" aria-haspopup="dialog">
+                    <img width="1440" height="810" src="/assets/films/taveni.webp" decoding="async" loading="lazy" alt="">
+                    <div class="product-title"><h3><svg aria-hidden="true"><use href="#wave"/></svg>Taveni</h3><span data-i18n="tTag"></span></div>
+                    <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"/></svg></span><span data-i18n="watch"></span><time datetime="PT24S">00:24</time></span>
+                </a>
+                <div class="body">
+                    <h4 data-i18n="tLead"></h4>
+                    <p data-i18n="tBody"></p>
+                    <div class="product-actions">
+                        <button class="example" data-for="taveni" aria-haspopup="dialog" hidden><span data-i18n="example"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+                        <a class="link" data-i18n="TaveniLink"><span data-i18n="tMail"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                    </div>
+                </div>
+                <div class="aux">
+                    <p class="state" data-i18n="tStatus"></p>
+                    <details class="story"><summary data-i18n="transcript"></summary><p data-i18n="taveniStory"></p></details>
+                </div>
+            </article>
+            <article id="compagnon">
+                <a class="poster" href="/assets/films/compagnon.mp4" aria-haspopup="dialog">
+                    <img width="1440" height="810" src="/assets/films/compagnon.webp" decoding="async" loading="lazy" alt="">
+                    <div class="product-title"><h3><svg aria-hidden="true"><use href="#sun"/></svg>Compagnon</h3><span data-i18n="cTag"></span></div>
+                    <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"/></svg></span><span data-i18n="watch"></span><time datetime="PT24S">00:24</time></span>
+                </a>
+                <div class="body">
+                    <h4 data-i18n="cLead"></h4>
+                    <p data-i18n="cBody"></p>
+                    <div class="product-actions">
+                        <button class="example" data-for="compagnon" aria-haspopup="dialog" hidden><span data-i18n="example"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+                        <a class="link" data-i18n="CompagnonLink"><span data-i18n="cMail"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                    </div>
+                </div>
+                <div class="aux">
+                    <p class="state" data-i18n="cStatus"></p>
+                    <details class="story"><summary data-i18n="transcript"></summary><p data-i18n="compagnonStory"></p></details>
+                </div>
+            </article>
+        </div>
+    </section>
+    <section id="studio">
+        <div class="wrap">
+            <div class="engraving" aria-hidden="true"></div>
+            <div>
+                <h2 class="eyebrow" data-i18n="studio"></h2>
+                <h3 data-i18n="belief"></h3>
+                <p data-i18n="origin"></p><p data-i18n="principle"></p>
+            </div>
+        </div>
+    </section>
+    <section id="faq" class="wrap">
+        <h2 data-i18n="questions"></h2>
+        <div>
+            <details class="faq-1" name="faq"><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.a"></p></details>
+            <details class="faq-2" name="faq"><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.a"></p></details>
+            <details class="faq-3" name="faq"><summary data-i18n="faq.3.q"></summary><p data-i18n="faq.3.a"></p></details>
+            <details class="faq-4" name="faq"><summary data-i18n="faq.4.q"></summary><p data-i18n="faq.4.a"></p></details>
+            <details class="faq-5" name="faq"><summary data-i18n="faq.5.q"></summary><p data-i18n="faq.5.a"></p></details>
+        </div>
+    </section>
+    <section id="contact"><div class="wrap">
+        <h2 data-i18n="invite"></h2>
+        <div class="mail"><a class="link" data-i18n="HyléLink">contact@hyle-labs.net<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button id="copy" class="round" data-i18n="copyEmail copied copyManual" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg></button>
+            <small role="status"></small>
+        </div>
+    </div></section>
+</main>
+<footer class="wrap">
+    <span>© <span id="year">2026</span> Hylé Labs</span>
+    <a href="/privacy/" data-i18n="privacy"></a>
+    <details id="legal"><summary data-i18n="legal"></summary>
+        <div class="dropdown">
+            <strong>HYLE LABS · SASU</strong>
+            <p>254 rue Vendôme, 69003 Lyon, France<br>SIREN 101 857 431 · RCS Lyon<br>TVA FR92101857431</p>
+            <strong data-i18n="director"></strong><p>Adryan Perez, Président</p>
+            <strong data-i18n="host"></strong><p>GitHub Pages · GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA</p>
+            <a href="mailto:contact@hyle-labs.net">contact@hyle-labs.net</a>
+        </div>
+    </details>
+    <a class="round up" href="#top" data-i18n="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a>
+</footer>
+<dialog id="cinema" aria-labelledby="film-title">
+    <div class="bar"><strong id="film-title"></strong><small data-i18n="fiction"></small>
+        <form method="dialog"><button class="round" data-i18n="close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form>
+    </div>
+    <video id="screen" controls playsinline preload="none"></video>
+    <div class="bar"><details class="story"><summary data-i18n="transcript"></summary><p></p></details>
+        <button id="next"><span data-i18n="next"></span> · <strong></strong> →</button>
+    </div>
+</dialog>
+<dialog id="taveni-case" class="case" aria-labelledby="taveni-title">
+    <div class="bar"><strong>Taveni</strong><small data-i18n="sample"></small>
+        <form method="dialog"><button class="round" data-i18n="close"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+    </div>
+    <div class="scene">
+        <h2 id="taveni-title" data-i18n="tScene"></h2>
+        <p data-i18n="tContext"></p>
+        <fieldset>
+            <legend data-i18n="source"></legend>
+            <label><input type="radio" name="taveni-choice" checked autofocus><span data-i18n="tFirst"></span></label>
+            <label><input type="radio" name="taveni-choice"><span data-i18n="tSecond"></span></label>
+        </fieldset>
+        <div aria-live="polite" aria-atomic="true">
+        <div class="answer">
+            <div class="stamp"><svg aria-hidden="true"><use href="#wave"/></svg>Maya &nbsp; / &nbsp; 14:32</div>
+            <p class="quote" data-i18n="tQuote1"></p>
+            <p data-i18n="tResult1"></p>
+        </div>
+        <div class="answer">
+            <div class="stamp"><svg aria-hidden="true"><use href="#wave"/></svg>Maya &nbsp; / &nbsp; 09:18</div>
+            <p class="quote" data-i18n="tQuote2"></p>
+            <p data-i18n="tResult2"></p>
+        </div>
+        </div>
+        <p class="note" data-i18n="tNote"></p>
+        <a class="link" data-i18n="TaveniLink"><span data-i18n="tMail"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+</dialog>
+<dialog id="compagnon-case" class="case" aria-labelledby="compagnon-title">
+    <div class="bar"><strong>Compagnon</strong><small data-i18n="sample"></small>
+        <form method="dialog"><button class="round" data-i18n="close"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+    </div>
+    <div class="scene">
+        <h2 id="compagnon-title" data-i18n="cScene"></h2>
+        <p data-i18n="cContext"></p>
+        <fieldset>
+            <legend data-i18n="stop"></legend>
+            <label><input type="radio" name="compagnon-choice" checked autofocus><span data-i18n="cFirst"></span></label>
+            <label><input type="radio" name="compagnon-choice"><span data-i18n="cSecond"></span></label>
+        </fieldset>
+        <div aria-live="polite" aria-atomic="true">
+        <div class="answer">
+            <div class="stamp"><svg aria-hidden="true"><use href="#sun"/></svg>Kyoto &nbsp; / &nbsp; 09:30</div>
+            <p class="quote" data-i18n="cQuote1"></p>
+            <p data-i18n="cResult1"></p>
+        </div>
+        <div class="answer">
+            <div class="stamp"><svg aria-hidden="true"><use href="#sun"/></svg>Kyoto &nbsp; / &nbsp; 09:30</div>
+            <p class="quote" data-i18n="cQuote2"></p>
+            <p data-i18n="cResult2"></p>
+        </div>
+        </div>
+        <p class="note" data-i18n="cNote"></p>
+        <a class="link" data-i18n="CompagnonLink"><span data-i18n="cMail"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+</dialog>
+</body>
+</html>

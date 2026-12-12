@@ -28,7 +28,7 @@ for (const language of languageCodes) {
         assert(meta[field].trim(), `Empty ${language} metadata field ${field}`);
     }
 
-    if (language === "fr") continue;
+
     const dictionary = translations[language];
     assert(dictionary, `Missing translation dictionary for ${language}`);
     assert.deepEqual(
@@ -151,7 +151,7 @@ for (const [language, page] of Object.entries(pages)) {
     assert.deepEqual(actualHreflangs, expectedHreflangs, `${language} hreflang cluster mismatch`);
     assert(!html.includes("?lang="), `${language} still links to a query-string locale`);
 
-    if (language !== "fr") {
+    {
         for (const [key, selector, type] of bindings) {
             const actual = readBinding($, selector, type);
             const rawExpected = translations[language][key];
@@ -244,13 +244,12 @@ for (const [language, page] of Object.entries(pages)) {
         `${language} active locale link mismatch`
     );
 
-    for (const selector of [".start-table", ".difference-board"]) {
-        const table = $(selector);
-        assert.equal(table.attr("role"), "table", `${language} ${selector} is not an accessible table`);
-        assert(table.find('[role="row"]').length > 1, `${language} ${selector} has no data rows`);
-        assert(table.find('[role="columnheader"]').length > 0, `${language} ${selector} has no headers`);
-        assert(table.find('[role="cell"]').length > 0, `${language} ${selector} has no cells`);
-    }
+    const travel = graph.find(item => item.name === "Compagnon");
+    assert.equal(travel["@id"], canonicalUrl + "#compagnon");
+    assert.equal(travel.publisher["@id"], organization["@id"]);
+    assert.equal(travel.description, translations[language].cBody);
+    assert(!travel.offers && !travel.review && !travel.aggregateRating);
+    assert.equal(graph.filter(item => item["@type"] === "SoftwareApplication").length, 2);
 
     const ids = $("[id]").toArray().map((node) => $(node).attr("id"));
     assert.equal(new Set(ids).size, ids.length, `${language} contains duplicate element IDs`);
@@ -265,31 +264,20 @@ for (const [language, page] of Object.entries(pages)) {
         assert(Number(image.attr("height")) > 0, `${language} image is missing an explicit height`);
         assert.notEqual(image.attr("alt"), undefined, `${language} image is missing an alt attribute`);
     });
-    // Démonstration du hero : une maquette, donc signalée comme exemple fictif,
-    // décrite aux lecteurs d'écran et racontée en trois temps légendés.
-    const demo = $("#demo");
-    assert.equal(demo.length, 1, `${language} hero demonstration is missing`);
-    assert(demo.find(".demo-note").text().trim(), `${language} hero demo must be labelled as illustrative`);
-    assert.equal(demo.find(".demo-stage").attr("role"), "img", `${language} hero demo stage must be an image`);
-    assert(demo.find(".demo-stage").attr("aria-label")?.trim(), `${language} hero demo needs a text alternative`);
-    assert.equal(demo.find(".demo-steps > li").length, 3, `${language} hero demo must tell three steps`);
-    demo.find(".demo-steps > li").each((_index, node) => {
-        assert($(node).find(".demo-step-body").text().trim(), `${language} hero demo step lacks its caption`);
-    });
-    // La capture réelle reste à un clic, dans le hero : masquée par défaut, image
-    // différée (aucun poids au premier affichage), lien de repli vers la section.
-    const realPanel = demo.find("#demo-real");
-    assert.equal(realPanel.length, 1, `${language} hero real screenshot panel is missing`);
-    assert(realPanel.is("[hidden]"), `${language} hero real screenshot must start hidden`);
-    assert.equal(realPanel.find("img").attr("loading"), "lazy", `${language} hero real screenshot must be lazy`);
-    assert(realPanel.find("img").attr("alt")?.trim(), `${language} hero real screenshot needs an alt text`);
-    assert.equal(demo.find("#demo-proof").attr("href"), "#capture-reelle", `${language} hero proof link fallback mismatch`);
-    // Captures produit réelles : aucune au-dessus de la ligne de flottaison, toutes différées.
-    $(".doc-frame img").each((_index, node) => {
-        assert.equal($(node).attr("loading"), "lazy");
-        assert.equal($(node).attr("decoding"), "async");
-    });
-
+    assert.equal($("#produits article").length, 2);
+    for (const name of ["taveni", "compagnon"]) {
+        const card = $("#" + name);
+        assert.equal(card.find("h3").text().toLowerCase(), name);
+        assert.equal(card.find(".poster").attr("href"), "/assets/films/" + name + (language === "fr" ? "" : "-" + language) + ".mp4");
+        assert.equal(card.find("img").attr("loading"), "lazy");
+        assert.equal(card.find(".story p").text(), contract.subtitles[language][name].join(" "));
+        assert(card.find(".link").attr("href").startsWith("mailto:contact@hyle-labs.net?"));
+    }
+    assert.equal($("#cinema video[controls]").length, 1);
+    assert.equal($("video[src],video source,video[autoplay]").length, 0);
+    assert.equal($('video[preload="none"]').length, 2);
+    assert($("#sculpture").is("[muted][playsinline][loop]"));
+    assert($("#cinema [data-i18n=fiction]").text());
     $('a[href]').each((_index, node) => {
         const link = $(node);
         const href = link.attr("href");
@@ -301,14 +289,9 @@ for (const [language, page] of Object.entries(pages)) {
         }
     });
 
-    // Tous les CTA « Demander une évaluation » (hero, navigation, CTA mobile) mènent à
-    // #contact, dont le bouton ouvre un e-mail prérempli. taveni.ai/contact n'est pas
-    // servi (domaine parqué au 03/11/2026) : ne le réintroduire qu'une fois en ligne,
-    // avec son contrat d'attribution (source_page, plan_interest — voir 7c1f479).
-    for (const selector of [".hero-actions .button-primary", ".nav .nav-cta", ".mobile-cta"]) {
-        assert.equal($(selector).attr("href"), "#contact", `${language} ${selector} must lead to #contact`);
-    }
-    const contactHref = $(".contact-box .button-primary").attr("href") || "";
+    assert.equal($(".nav-cta").attr("href"), "#contact");
+    assert.equal($(".primary").attr("href"), "#produits");
+    const contactHref = $("#contact a").attr("href") || "";
     assert(contactHref.startsWith("mailto:contact@hyle-labs.net?"), `${language} contact email is missing`);
     // RFC 6068 : un « + » s'afficherait tel quel dans le client mail.
     assert(!contactHref.includes("+"), `${language} contact email encodes spaces as "+"`);
@@ -337,6 +320,7 @@ for (const [language, page] of Object.entries(pages)) {
         assert(existsSync(target), `${language} has a missing local reference: ${reference}`);
         referencedLocalAssets.add(target);
     };
+    collectReference($("#sculpture").attr("data-src"));
     $("[src], [href]").each((_index, node) => {
         collectReference($(node).attr("src") || $(node).attr("href"));
     });

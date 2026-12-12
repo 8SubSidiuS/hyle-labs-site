@@ -14,6 +14,7 @@ export const localeRoutes = Object.freeze({
     zh: "/zh/"
 });
 export const generatedLocaleFiles = Object.freeze({
+    fr: "index.html",
     en: "en/index.html",
     es: "es/index.html",
     zh: "zh/index.html"
@@ -98,6 +99,11 @@ const setLocalizedMetadata = ($, language, contract) => {
     software.url = canonicalUrl;
     software.description = meta.schemaDescription;
     software.inLanguage = htmlLang;
+    const travel = graph.find(item => item.name === "Compagnon");
+    travel["@id"] = travel.url = canonicalUrl + "#compagnon";
+    travel.description = contract.translations[language].cBody;
+    // The locale describes this page, not the languages supported by either product.
+    delete travel.inLanguage;
     faq["@id"] = `${canonicalUrl}#faq`;
     faq.inLanguage = htmlLang;
     faq.mainEntity = [1, 2, 3, 4, 5].map((number) => ({
@@ -135,7 +141,7 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
     const $ = load(sourceHtml, { decodeEntities: false });
 
     for (const [key, selector, type] of contract.bindings) {
-        const element = $(selector).first();
+        const element = $(selector);
         assert(element.length, `Missing binding target ${selector}`);
         const value = contract.translations[language]?.[key];
         assert.equal(typeof value, "string", `Missing ${language} translation for ${key}`);
@@ -144,10 +150,15 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
 
     setLocalizedMetadata($, language, contract);
     makeRootRelativeAssets($);
+    $(".poster").each((_, node) => {
+        const name = $(node).closest("article").attr("id");
+        const file = language === "fr" ? name : name + "-" + language;
+        $(node).attr("href", "/assets/films/" + file + ".mp4");
+    });
     $(".language-button").removeAttr("aria-current");
     $(`.language-button[data-lang="${language}"]`).attr("aria-current", "page");
 
-    const serialized = $.html();
+    const serialized = $.html().replace(/[ \t]+$/gm, "");
     const output = serialized.replace(
         /^<!DOCTYPE html>/i,
         `<!DOCTYPE html>\n${generatedMarker(language)}\n`
@@ -181,11 +192,19 @@ export const renderSitemap = (contract) => {
 };
 
 export const generateLocalizedArtifacts = (root = repoRoot) => {
-    const sourceHtml = readFileSync(resolve(root, "index.html"), "utf8");
+    const sourceHtml = readFileSync(resolve(root, "_docs/index.template.html"), "utf8");
     const contract = loadSiteContract(root);
     const artifacts = new Map();
     for (const [language, relativePath] of Object.entries(generatedLocaleFiles)) {
         artifacts.set(relativePath, renderLocalizedPage(language, sourceHtml, contract));
+    }
+    const cue = seconds => "00:00:" + String(seconds).padStart(2, "0") + ".000";
+    const times = [0, 4, 9, 14, 20, 24];
+    for (const [language, stories] of Object.entries(contract.subtitles)) {
+        for (const [name, lines] of Object.entries(stories)) {
+            const cues = lines.map((line, i) => cue(times[i]) + " --> " + cue(times[i+1]) + "\n" + line);
+            artifacts.set("assets/films/" + name + "-" + language + ".vtt", "WEBVTT\n\n" + cues.join("\n\n") + "\n");
+        }
     }
     artifacts.set("sitemap.xml", renderSitemap(contract));
     return artifacts;

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" id="theme-color-meta" content="#f7f8f3">
+    <meta name="theme-color" id="theme-color-meta" content="#fbfbf9">
     <script>
         /* Même thème que l'accueil : choix de la session (bascule sur l'accueil), sinon
            préférence du système. Appliqué avant le premier rendu, sans flash. */
@@ -14,11 +14,11 @@
                 window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
             document.documentElement.dataset.theme = dark ? "dark" : "light";
             var meta = document.getElementById("theme-color-meta");
-            if (meta) meta.setAttribute("content", dark ? "#0b1113" : "#f7f8f3");
+            if (meta) meta.setAttribute("content", dark ? "#101716" : "#fbfbf9");
         })();
     </script>
-    <title>Politique de confidentialité | Hyle Labs</title>
-    <meta name="description" content="Politique de confidentialité de Hyle Labs pour son site, ses échanges professionnels et l'outil interne SNS, notamment son intégration LinkedIn.">
+    <title>Politique de confidentialité | Hylé Labs</title>
+    <meta name="description" content="Politique de confidentialité de Hylé Labs pour son site, ses échanges professionnels et l'outil interne SNS, notamment son intégration LinkedIn.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://hyle-labs.net/privacy/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -40,12 +40,12 @@
         }
         :root {
             color-scheme: light;
-            --paper: #f7f8f3;
+            --paper: #fbfbf9;
             --surface: #fff;
-            --ink: #111418;
-            --muted: #536064;
+            --ink: #151915;
+            --muted: #535751;
             --line: #d9dfdc;
-            --teal: #0f766e;
+            --teal: #006c5f;
             --deep: #0d1416;
         }
         /* Thème sombre, mêmes teintes que l'accueil. Sans JS, la préférence du système
@@ -53,12 +53,12 @@
         @media (prefers-color-scheme: dark) {
             :root:not([data-theme="light"]) {
                 color-scheme: dark;
-                --paper: #0b1113;
+                --paper: #101716;
                 --surface: #121a1d;
                 --ink: #eef2ef;
                 --muted: #9aa6a3;
                 --line: #25302f;
-                --teal: #7ee7d8;
+                --teal: #80dacc;
                 --deep: #eef2ef;
                 --th: #0e1517;
                 --english: #34403f;
@@ -66,18 +66,19 @@
         }
         :root[data-theme="dark"] {
             color-scheme: dark;
-            --paper: #0b1113;
+            --paper: #101716;
             --surface: #121a1d;
             --ink: #eef2ef;
             --muted: #9aa6a3;
             --line: #25302f;
-            --teal: #7ee7d8;
+            --teal: #80dacc;
             --deep: #eef2ef;
             --th: #0e1517;
             --english: #34403f;
         }
         * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+        body { overflow-wrap: anywhere; }
         body {
             margin: 0;
             background: var(--paper);
@@ -102,8 +103,12 @@
         .brand {
             color: var(--deep);
             font-family: "Bricolage Grotesque", sans-serif;
-            font-size: 1.2rem;
-            font-weight: 800;
+            font-size: 1.65rem;
+            letter-spacing: -.032em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 680;
             text-decoration: none;
         }
         .language-links { display: flex; gap: 14px; font-size: .9rem; }
@@ -116,7 +121,7 @@
             letter-spacing: .12em;
             text-transform: uppercase;
         }
-        h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.15; }
+        h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.15; font-weight: 550; letter-spacing: -.022em; overflow-wrap: anywhere; }
         h1 { max-width: 780px; margin: 0; font-size: clamp(2.35rem, 7vw, 4.5rem); }
         h2 { margin: 0 0 20px; font-size: clamp(1.65rem, 4vw, 2.3rem); }
         h3 { margin: 30px 0 8px; font-size: 1.12rem; }
@@ -160,7 +165,7 @@
 <body>
     <header>
         <div class="wrap header-inner">
-            <a class="brand" href="/">Hyle Labs</a>
+            <a class="brand" href="/"><svg width="23" height="28" viewBox="0 0 74 88" aria-hidden="true"><path fill="currentColor" d="M1 0h16v36l-4 8 4 8v36H1V50l4-6-4-6zM73 0H57v36l4 8-4 8v36h16V50l-4-6 4-6z"/><rect x="29" y="36" width="16" height="16" rx="3" fill="var(--teal)"/><circle cx="37" cy="44" r="3" fill="var(--paper)"/></svg>Hylé Labs</a>
             <nav class="language-links" aria-label="Langue de la politique">
                 <a href="#fr">Français</a>
                 <a href="#en" lang="en">English</a>
@@ -172,11 +177,11 @@
         <div id="fr">
             <p class="eyebrow">Information et maîtrise des données</p>
             <h1>Politique de confidentialité</h1>
-            <p class="lead">Cette politique décrit les traitements réalisés par Hyle Labs pour son site public, ses échanges professionnels et son outil interne de communication et de marketing SNS, notamment lorsqu’il est relié à une page LinkedIn.</p>
+            <p class="lead">Cette politique décrit les traitements réalisés par Hylé Labs pour son site public, ses échanges professionnels et son outil interne de communication et de marketing SNS, notamment lorsqu’il est relié à une page LinkedIn.</p>
             <p class="meta">Dernière mise à jour : 22 juillet 2026 · Version 1.0</p>
 
             <div class="summary">
-                <strong>En bref.</strong> Le site Hyle Labs n’ajoute aucun traceur publicitaire ou outil d’analytics. SNS est un outil interne : il ne lit pas les messages privés, ne collecte pas de prospects et ne répond jamais automatiquement. Une publication ou une réponse exige toujours une validation humaine explicite.
+                <strong>En bref.</strong> Le site Hylé Labs n’ajoute aucun traceur publicitaire ou outil d’analytics. SNS est un outil interne : il ne lit pas les messages privés, ne collecte pas de prospects et ne répond jamais automatiquement. Une publication ou une réponse exige toujours une validation humaine explicite.
             </div>
         </div>
 
@@ -191,12 +196,12 @@
             <h3>Site public et échanges professionnels</h3>
             <ul>
                 <li>afficher et sécuriser le site <code>hyle-labs.net</code> ;</li>
-                <li>répondre aux messages envoyés volontairement à Hyle Labs ;</li>
+                <li>répondre aux messages envoyés volontairement à Hylé Labs ;</li>
                 <li>préparer une relation commerciale ou une évaluation demandée par l’interlocuteur.</li>
             </ul>
             <h3>SNS et intégration LinkedIn</h3>
             <ul>
-                <li>authentifier un administrateur autorisé et vérifier ses droits sur la page Hyle Labs ;</li>
+                <li>authentifier un administrateur autorisé et vérifier ses droits sur la page Hylé Labs ;</li>
                 <li>préparer, faire valider puis publier des contenus sur la page ;</li>
                 <li>afficher temporairement les commentaires et réactions nécessaires à la gestion de cette page ;</li>
                 <li>préparer une proposition de réponse soumise à modification, rejet ou validation humaine ;</li>
@@ -208,7 +213,7 @@
 
         <section aria-labelledby="data-title">
             <h2 id="data-title">3. Données, bases légales et conservation</h2>
-            <p>Hyle Labs limite chaque traitement aux données nécessaires. Les bases légales sont, selon le cas, l’intérêt légitime de Hyle Labs à exploiter et sécuriser ses services et sa communication professionnelle, les mesures précontractuelles demandées par un interlocuteur, et le respect de ses obligations légales. L’autorisation OAuth LinkedIn contrôle techniquement l’accès et peut être retirée à tout moment.</p>
+            <p>Hylé Labs limite chaque traitement aux données nécessaires. Les bases légales sont, selon le cas, l’intérêt légitime de Hylé Labs à exploiter et sécuriser ses services et sa communication professionnelle, les mesures précontractuelles demandées par un interlocuteur, et le respect de ses obligations légales. L’autorisation OAuth LinkedIn contrôle techniquement l’accès et peut être retirée à tout moment.</p>
             <table>
                 <thead><tr><th>Données</th><th>Finalité</th><th>Durée maximale appliquée</th></tr></thead>
                 <tbody>
@@ -221,24 +226,24 @@
                     <tr><td>Reçus techniques sans texte brut ni profil</td><td>Audit des validations et prévention des doubles envois</td><td>12 mois au maximum</td></tr>
                 </tbody>
             </table>
-            <p>Ces plafonds reprennent les exigences de conservation du programme LinkedIn Marketing API. Une durée plus courte est appliquée lorsqu’elle suffit. Les contenus créés directement par Hyle Labs et disponibles indépendamment de LinkedIn ne sont pas des copies de données obtenues par l’API.</p>
+            <p>Ces plafonds reprennent les exigences de conservation du programme LinkedIn Marketing API. Une durée plus courte est appliquée lorsqu’elle suffit. Les contenus créés directement par Hylé Labs et disponibles indépendamment de LinkedIn ne sont pas des copies de données obtenues par l’API.</p>
         </section>
 
         <section aria-labelledby="ai-title">
             <h2 id="ai-title">4. Assistance par IA et contrôle humain</h2>
-            <p>À la date de cette politique, la génération IA de réponses LinkedIn n’est pas activée en production dans SNS. Avant toute activation, Hyle Labs documentera le fournisseur éventuel, les données strictement nécessaires, les conditions de sous-traitance, la conservation et les garanties de transfert applicables, puis mettra cette politique à jour.</p>
+            <p>À la date de cette politique, la génération IA de réponses LinkedIn n’est pas activée en production dans SNS. Avant toute activation, Hylé Labs documentera le fournisseur éventuel, les données strictement nécessaires, les conditions de sous-traitance, la conservation et les garanties de transfert applicables, puis mettra cette politique à jour.</p>
             <p>Une suggestion ne constitue jamais une décision automatisée : un humain peut la modifier ou la rejeter, puis doit la valider et confirmer séparément son envoi. SNS ne prend aucune décision produisant un effet juridique ou significatif sur une personne.</p>
         </section>
 
         <section aria-labelledby="sharing-title">
             <h2 id="sharing-title">5. Destinataires, sous-traitants et transferts</h2>
-            <p>Les données sont accessibles uniquement aux personnes Hyle Labs autorisées à gérer la page concernée. Elles peuvent être traitées par :</p>
+            <p>Les données sont accessibles uniquement aux personnes Hylé Labs autorisées à gérer la page concernée. Elles peuvent être traitées par :</p>
             <ul>
                 <li><strong>LinkedIn</strong>, pour l’authentification, l’accès à la page et l’exécution des publications ;</li>
                 <li><strong>GitHub Pages</strong>, pour l’hébergement statique du site public ;</li>
                 <li>les prestataires techniques ultérieurement documentés et contractuellement encadrés avant leur activation.</li>
             </ul>
-            <p>LinkedIn et GitHub peuvent traiter certaines données hors de l’Espace économique européen selon leurs propres rôles et garanties contractuelles. Hyle Labs ne vend pas les données et n’exporte pas les données personnelles de membres LinkedIn hors de SNS.</p>
+            <p>LinkedIn et GitHub peuvent traiter certaines données hors de l’Espace économique européen selon leurs propres rôles et garanties contractuelles. Hylé Labs ne vend pas les données et n’exporte pas les données personnelles de membres LinkedIn hors de SNS.</p>
         </section>
 
         <section aria-labelledby="security-title">
@@ -249,7 +254,7 @@
                 <li>aucun envoi incertain n’est relancé automatiquement ;</li>
                 <li>le site n’ajoute ni cookie publicitaire ni traceur d’audience ; un stockage de session peut seulement mémoriser le thème d’affichage pendant l’onglet courant.</li>
             </ul>
-            <p>L’administrateur peut révoquer l’accès depuis LinkedIn ou demander la déconnexion à Hyle Labs. Les données devenues inutiles sont alors supprimées ou rendues anonymes selon les délais ci-dessus.</p>
+            <p>L’administrateur peut révoquer l’accès depuis LinkedIn ou demander la déconnexion à Hylé Labs. Les données devenues inutiles sont alors supprimées ou rendues anonymes selon les délais ci-dessus.</p>
         </section>
 
         <section aria-labelledby="rights-title">
@@ -262,17 +267,17 @@
             <p class="eyebrow">English summary</p>
             <h2 id="english-title">Privacy policy</h2>
             <p><strong>Controller.</strong> HYLE LABS, a French SASU registered with the Lyon Trade and Companies Register under SIREN 101 857 431. Privacy contact: <a href="mailto:contact@hyle-labs.net?subject=Privacy%20request">contact@hyle-labs.net</a>.</p>
-            <p><strong>Scope.</strong> This policy covers the public Hyle Labs website, professional email exchanges, and SNS, Hyle Labs’ internal communications and marketing tool. SNS may authenticate an authorized Page administrator, publish approved Page posts, temporarily display comments and reactions, prepare reply drafts for human review, publish a reply only after a separate confirmation, and retrieve aggregate Page analytics.</p>
+            <p><strong>Scope.</strong> This policy covers the public Hylé Labs website, professional email exchanges, and SNS, Hylé Labs’ internal communications and marketing tool. SNS may authenticate an authorized Page administrator, publish approved Page posts, temporarily display comments and reactions, prepare reply drafts for human review, publish a reply only after a separate confirmation, and retrieve aggregate Page analytics.</p>
             <p><strong>No unrelated use.</strong> LinkedIn data is not used for lead generation, recruiting, advertising targeting, CRM enrichment, member profiling, resale, private-message access, or scraping. It is displayed only to people authorized to manage the relevant Page.</p>
             <p><strong>Retention.</strong> Other members’ profile data is cached for no more than 24 hours; member social activity, including comments, for no more than 48 hours; imported social activity of an authenticated organization for no more than 6 months; and aggregate Page reporting data for no more than 12 months. SNS favors transient in-memory processing and does not durably archive raw member comments.</p>
             <p><strong>AI and human control.</strong> AI-generated LinkedIn reply suggestions are not enabled in production as of this update. Any provider and international-transfer safeguards will be documented before activation. A human must always review, edit or reject a draft, approve its exact text, and separately confirm publication. SNS makes no automated decision with legal or similarly significant effects.</p>
-            <p><strong>Recipients and rights.</strong> Data is limited to authorized Hyle Labs personnel and the technical services required for the stated purposes, currently LinkedIn and GitHub Pages. You may request access, correction, deletion, restriction, portability where applicable, or object to legitimate-interest processing by emailing Hyle Labs. You may also lodge a complaint with the French data protection authority, the <a href="https://www.cnil.fr/fr/plaintes" rel="noreferrer">CNIL</a>.</p>
+            <p><strong>Recipients and rights.</strong> Data is limited to authorized Hylé Labs personnel and the technical services required for the stated purposes, currently LinkedIn and GitHub Pages. You may request access, correction, deletion, restriction, portability where applicable, or object to legitimate-interest processing by emailing Hylé Labs. You may also lodge a complaint with the French data protection authority, the <a href="https://www.cnil.fr/fr/plaintes" rel="noreferrer">CNIL</a>.</p>
             <p><strong>Last updated:</strong> 22 July 2026.</p>
         </section>
     </main>
 
     <footer>
-        <div class="wrap">© 2026 Hyle Labs · <a href="/">Retour au site / Back to website</a></div>
+        <div class="wrap">© 2026 Hylé Labs · <a href="/">Retour au site / Back to website</a></div>
     </footer>
 </body>
 </html>

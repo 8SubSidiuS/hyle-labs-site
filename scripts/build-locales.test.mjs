@@ -15,11 +15,11 @@ import {
 import { loadSiteContract } from "./site-contract.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const sourceHtml = readFileSync(resolve(repoRoot, "index.html"), "utf8");
+const sourceHtml = readFileSync(resolve(repoRoot, "_docs/index.template.html"), "utf8");
 const contract = loadSiteContract(repoRoot);
 
 test("each generated page has localized crawlable content and a self-canonical URL", () => {
-    for (const language of ["en", "es", "zh"]) {
+    for (const language of ["fr", "en", "es", "zh"]) {
         const $ = load(renderLocalizedPage(language, sourceHtml, contract));
         const schema = JSON.parse($('script[type="application/ld+json"]').text());
         const faq = schema["@graph"].find((item) => item["@type"] === "FAQPage");
@@ -89,5 +89,51 @@ test("sitemap exposes a reciprocal hreflang cluster for every locale", () => {
         const hreflang = contract.supportedLanguages[language].htmlLang;
         const occurrences = sitemap.match(new RegExp(`hreflang="${hreflang}"`, "g")) || [];
         assert.equal(occurrences.length, Object.keys(localeRoutes).length);
+    }
+});
+
+test("the publisher gives each product its own local film, transcript and contact", () => {
+    const artifacts = generateLocalizedArtifacts(repoRoot);
+    for (const [locale, route] of Object.entries(localeRoutes)) {
+        const $ = load(artifacts.get(route.slice(1) + "index.html"));
+        const graph = JSON.parse($('script[type="application/ld+json"]').text())["@graph"];
+        const publisher = graph.find(item => item["@type"] === "Organization");
+        const software = graph.filter(item => item["@type"] === "SoftwareApplication");
+        assert.deepEqual(software.map(item => item.name), ["Taveni", "Compagnon"]);
+        for (const app of software) {
+            assert.equal(app.publisher["@id"], publisher["@id"]);
+            const name = app.name.toLowerCase();
+            const card = $("#" + name);
+            const suffix = locale === "fr" ? "" : "-" + locale;
+            assert.equal(card.find(".poster").attr("href"), "/assets/films/" + name + suffix + ".mp4");
+            const vtt = artifacts.get("assets/films/" + name + "-" + locale + ".vtt");
+            assert.equal(vtt.match(/ --> /g).length, 5);
+            assert(vtt.includes("00:00:20.000 --> 00:00:24.000"));
+            for (const line of contract.subtitles[locale][name]) {
+                assert(vtt.includes(line));
+                assert(card.find(".story").text().includes(line));
+            }
+            assert(new URL(card.find(".link").attr("href")).searchParams.get("body").includes(app.name));
+        }
+        assert.equal($("video[src], video source, video[autoplay]").length, 0);
+    }
+});
+
+test("each fictional example has two localized choices and a product-specific outcome", () => {
+    const pages = generateLocalizedArtifacts(repoRoot);
+    for (const [locale, route] of Object.entries(localeRoutes)) {
+        const $ = load(pages.get(route.slice(1) + "index.html"));
+        for (const name of ["taveni", "compagnon"]) {
+            const trigger = $("#" + name + " .example");
+            const dialog = $("#" + trigger.attr("data-for") + "-case");
+            assert(dialog.is("dialog"));
+            assert.equal(dialog.find("small").text(), contract.translations[locale].sample);
+            assert.equal(dialog.find("input[type=radio]").length, 2);
+            assert.equal(dialog.find("input[checked]").length, 1);
+            const answers = dialog.find("[aria-live=polite] .answer").toArray();
+            assert.equal(answers.length, 2);
+            assert.notEqual($(answers[0]).text(), $(answers[1]).text());
+            assert.equal(dialog.find(".link").attr("href"), $("#" + name + " .link").attr("href"));
+        }
     }
 });
