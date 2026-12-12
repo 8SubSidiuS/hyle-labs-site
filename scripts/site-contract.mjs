@@ -7,6 +7,7 @@ const supportedLanguages = {
     zh: { htmlLang: "zh-Hans", ogLocale: "zh_CN" }
 };
 const attributes = {
+    cueCopy: "data-label", linkCopied: "data-ok",
     tBeforeAlt: "alt", tAfterAlt: "alt", cBeforeAlt: "alt", cAfterAlt: "alt",
     copyEmail: "aria-label", copied: "data-ok", copyManual: "data-fallback",
     theme: "aria-label", language: "aria-label", menu: "aria-label", home: "aria-label",

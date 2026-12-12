@@ -166,10 +166,19 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
         const lines = contract.subtitles[language][name];
         assert.equal(lines.length, times.length - 1, "Missing narration segment for " + name);
         const transcript = card.find(".story p").empty();
+        const rows = $("<ol>");
         lines.forEach((text, i) => {
             if (i) transcript.append(" ");
-            transcript.append($("<span>").attr("data-start", times[i]).text(text));
+            const id = "film-" + name + "-" + (i + 1);
+            const stamp = "0:" + String(Math.floor(times[i])).padStart(2, "0");
+            const label = contract.translations[language].cueCopy + " · " + stamp;
+            transcript.append($("<span>").attr({ id, "data-start": times[i] }).text(text));
+            const play = $("<button>").attr("value", times[i]).append($("<span>").text(stamp), $("<b>").text(text));
+            const link = $("<a>").attr({ href: "#" + id, title: label, "aria-label": label })
+                .append('<svg aria-hidden="true"><use href="#chain"/></svg>');
+            rows.append($("<li>").append(play, link));
         });
+        card.append("<template>" + rows.html() + "</template>");
         const file = language === "fr" ? name : name + "-" + language;
         $(node).attr("href", "/assets/films/" + file + ".mp4");
         $(node).attr("data-portrait", "/assets/films/" + file + "-portrait.mp4");
@@ -218,6 +227,11 @@ export const generateLocalizedArtifacts = (root = repoRoot) => {
     const sourceHtml = readFileSync(resolve(root, "_docs/index.template.html"), "utf8");
     const contract = loadSiteContract(root);
     const artifacts = new Map();
+    // The small runtime uses single-line strings. Only strip indentation and empty lines.
+    const js = readFileSync(resolve(root, "_docs/site.runtime.js"), "utf8");
+    if (js.includes("`") || js.includes("\\\n")) throw new Error("Runtime must use single-line strings");
+    const compact = js.split("\n").map(line => line.trimStart()).filter(Boolean).join("\n");
+    artifacts.set("assets/site.js", "// Generated from _docs/site.runtime.js\n" + compact + "\n");
     for (const [language, relativePath] of Object.entries(generatedLocaleFiles)) {
         artifacts.set(relativePath, renderLocalizedPage(language, sourceHtml, contract));
     }

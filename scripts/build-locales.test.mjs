@@ -211,3 +211,27 @@ test("the film picker offers both products and defers the portrait streams", () 
         }
     }
 });
+
+test("every film link matches its translated transcript and cue time", () => {
+    for (const language of Object.keys(localeRoutes)) {
+        const $ = load(renderLocalizedPage(language, sourceHtml, contract));
+        for (const product of ["taveni", "compagnon"]) {
+            const rows = load($("#" + product + " template").html());
+            assert.equal(rows("li").length, 6);
+            rows("li").each((index, row) => {
+                const link = rows(row).find("a");
+                const cue = rows(row).find("button");
+                const hash = "#film-" + product + "-" + (index + 1);
+                const transcript = $(hash);
+                assert.equal(link.attr("href"), hash);
+                assert.equal(transcript.length, 1);
+                assert.equal(cue.find("b").text(), transcript.text());
+                assert.equal(cue.attr("value"), transcript.attr("data-start"));
+                assert.equal(link.attr("aria-label"),
+                    contract.translations[language].cueCopy + " · " + cue.find("span").text());
+            });
+        }
+        assert.equal($("#screen").attr("preload"), "none");
+        assert.equal($("#screen[src], #screen[autoplay]").length, 0);
+    }
+});

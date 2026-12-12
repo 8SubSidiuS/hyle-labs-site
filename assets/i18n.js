@@ -2,6 +2,10 @@
 export const copy = {
     faqNav: ["FAQ", "FAQ", "Preguntas", "常见问题"],
     choose: ["Choisir un film", "Choose a film", "Elige un corto", "选择短片"],
+    startAt: ["Lire à partir de", "Play from", "Reproducir desde", "从这里播放"],
+    replay: ["Revoir le film", "Replay film", "Volver a ver", "重新播放"],
+    cueCopy: ["Copier le lien vers ce passage", "Copy link to this passage", "Copiar enlace al fragmento", "复制片段链接"],
+    linkCopied: ["Lien copié", "Link copied", "Enlace copiado", "链接已复制"],
     gallery: ["Voir les films", "Watch films", "Ver cortos", "观看短片"],
     pair: ["Nos deux produits", "Our two products", "Nuestros dos productos", "两款产品"],
     tTag: ["La mémoire des réunions", "Meeting memory", "La memoria de las reuniones", "会议记忆"],
