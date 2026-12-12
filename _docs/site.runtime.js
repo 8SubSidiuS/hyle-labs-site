@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const all = selector => document.querySelectorAll(selector);
+  const $ = (s, root = document) => root.querySelector(s);
+  const all = s => document.querySelectorAll(s);
   const get = id => document.getElementById(id);
   const loc = window.location;
   const url = new URL(loc.href);
@@ -19,10 +19,11 @@
   } catch {}
 
   const year = get("year");
-  if (year) year.textContent = String(new Date().getFullYear());
+  if (!year) return;
+  year.textContent = new Date().getFullYear();
 
   const dialog = get("cinema");
-  if (!dialog) return;
+
   function navigate() {
     const hash = loc.hash.slice(1);
     const match = /^film-(taveni|compagnon)-([1-6])$/.exec(hash);
@@ -34,22 +35,33 @@
     }
   }
 
-  const menus = all("header details, footer details");
-  document.addEventListener("click", event => {
+  const menus = all("header details,footer details");
+  document.onclick = e => {
     for (const menu of menus) {
-      if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
+      if (!menu.contains(e.target) || e.target.closest("a")) menu.open = false;
     }
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
+  };
+  document.onkeydown = e => {
+    if (e.key !== "Escape") return;
     for (const menu of menus) {
       if (menu.open) {
         menu.open = false;
         $("summary", menu).focus();
       }
     }
-  });
+  };
 
+  const film = get("long");
+  get("feature").onclick = e => {
+    e.preventDefault();
+    const a = e.currentTarget;
+    a.hidden = true;
+    film.src = a.href;
+    film.hidden = false;
+    film.focus();
+    film.play().catch(() => {});
+  };
+  if (!dialog) return;
   const loop = get("sculpture");
   const toggle = $(".toggle");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -69,10 +81,10 @@
   loop.onplaying = () => { loop.classList.add("ready"); label(); };
   loop.onpause = label;
   loop.onerror = () => { toggle.hidden = true; loop.classList.remove("ready"); };
-  toggle.addEventListener("click", () => {
+  toggle.onclick = () => {
     enabled = loop.paused;
     sync();
-  });
+  };
   label();
   toggle.hidden = false;
   reduced.addEventListener("change", () => { enabled = false; sync(); });
@@ -84,7 +96,7 @@
     }).observe(loop);
   } else visible = true;
 
-  const screen = get("screen");
+  const video = get("screen");
   const cards = [...all("#produits article")];
   const next = get("next");
   const html = document.documentElement;
@@ -93,11 +105,11 @@
   const listen = get("listen");
   const status = get("link-status");
   let timer;
-  function followNarration() {
+  function highlight() {
     if (!listen.hidden) return;
     let active;
-    for (const button of all("#passages button")) {
-      if (+button.value <= screen.currentTime) active = button;
+    for (const btn of all("#passages button")) {
+      if (+btn.value <= video.currentTime) active = btn;
     }
     const last = $("[aria-current]", cues);
     if (last === active) return;
@@ -106,17 +118,17 @@
   }
   function play(start = 0) {
     listen.hidden = true;
-    screen.controls = true;
-    if (!screen.src) screen.src = screen.dataset.src;
-    screen.currentTime = start;
-    screen.play().catch(() => {});
+    video.controls = true;
+    if (!video.src) video.src = video.dataset.src;
+    video.currentTime = start;
+    video.play().catch(() => {});
   }
   get("replay").onclick = () => play();
   cues.onclick = async e => {
-    const button = e.target.closest("button");
-    if (button) {
+    const btn = e.target.closest("button");
+    if (btn) {
       if (e.detail) dialog.scrollTop = 0;
-      play(+button.value);
+      play(+btn.value);
     }
     const link = e.target.closest("a");
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -129,17 +141,17 @@
       timer = setTimeout(() => status.value = "", 2200);
     } catch { prompt(cues.dataset.label, href); }
   };
-  screen.ontimeupdate = screen.onseeked = followNarration;
-  screen.onplaying = () => dialog.classList.remove("finished");
-  screen.onended = () => {
-    if (!document.fullscreenElement && !screen.webkitDisplayingFullscreen) screen.controls = false;
+  video.ontimeupdate = video.onseeked = highlight;
+  video.onplaying = () => dialog.classList.remove("finished");
+  video.onended = () => {
+    if (!document.fullscreenElement && !video.webkitDisplayingFullscreen) video.controls = false;
     dialog.classList.add("finished");
   };
   const title = get("film-title");
   function show(card, cue) {
     const other = cards.find(c => c !== card);
     title.textContent = $(".film-label strong", card).textContent;
-    screen.setAttribute("aria-label", $("h3", card).textContent + " · " + title.textContent);
+    video.setAttribute("aria-label", $("h3", card).textContent + " · " + title.textContent);
     dialog.dataset.product = card.id;
     dialog.classList.remove("finished");
     status.value = "";
@@ -147,39 +159,41 @@
     const example = $('#studio .example[data-for="' + card.id + '"]');
     $("span", explore).textContent = $("span", example).textContent;
     explore.onclick = () => {
-      screen.pause();
+      video.pause();
       dialog.close();
       example.click();
     };
     $("strong", next).textContent = $("h3", other).textContent;
     next.onclick = () => { unlink(); show(other); };
-    const cc = screen.textTracks[0]?.mode === "showing";
+    const cc = video.textTracks[0]?.mode === "showing";
     reset();
     const poster = $(".poster", card);
     const portrait = matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
     dialog.classList.toggle("portrait", portrait);
-    screen.poster = portrait ? $('[data-film="' + card.id + '"] img').src : $("img", card).src;
-    screen.dataset.src = portrait ? poster.dataset.portrait : poster.href;
+    video.poster = portrait ? $('[data-film="' + card.id + '"] img').src : $("img", card).src;
+    video.dataset.src = portrait ? poster.dataset.portrait : poster.href;
     const track = document.createElement("track");
     track.kind = "captions";
     track.label = $(".language-button[aria-current]").textContent;
     track.srclang = html.lang;
     track.src = "/assets/films/" + card.id + "-" + html.dataset.siteLocale + ".vtt";
-    screen.append(track);
+    video.append(track);
     if (cc) track.track.mode = "showing";
     openPanel(dialog);
     if (!cue) return play();
-    const button = $("button", cues.children[cue - 1]);
-    button.setAttribute("aria-current", "time");
-    $(".excerpt", listen).textContent = $("b", button).textContent;
-    $("time", listen).textContent = $("span", button).textContent;
-    screen.controls = false;
+    const btn = cues.children[cue - 1].firstChild;
+    btn.setAttribute("aria-current", "time");
+    $(".excerpt", listen).textContent = $("b", btn).textContent;
+    $("time", listen).textContent = $("span", btn).textContent;
+    video.controls = false;
     listen.hidden = false;
-    listen.onclick = () => play(+button.value);
+    listen.onclick = () => play(+btn.value);
   }
   if (!dialog.showModal) return;
   const films = get("films");
+  get("manifest-link").onclick = () => films.close();
   function openPanel(panel) {
+    film.pause();
     if (!panel.open) panel.showModal();
     panel.scrollTop = 0;
     sync();
@@ -187,16 +201,16 @@
   const reel = $(".reel");
   reel.hidden = false;
   reel.onclick = () => openPanel(films);
-  for (const button of all("[data-film]")) {
-    button.onclick = () => {
+  for (const btn of all("[data-film]")) {
+    btn.onclick = () => {
       films.close();
-      show(get(button.dataset.film));
+      show(get(btn.dataset.film));
     };
   }
-  for (const button of all(".example")) {
-    const panel = get(button.dataset.for + "-case");
-    button.hidden = false;
-    button.onclick = () => {
+  for (const btn of all(".example")) {
+    const panel = get(btn.dataset.for + "-case");
+    btn.hidden = false;
+    btn.onclick = () => {
       $("input", panel).checked = true;
       openPanel(panel);
     };
@@ -218,31 +232,32 @@
         status.textContent = copy.dataset.fallback;
       }
       clearTimeout(timer);
-      timer = setTimeout(() => { status.textContent = ""; }, 3000);
+      timer = setTimeout(() => status.textContent = "", 3000);
     };
   }
   for (const card of cards) {
-    $(".poster", card).addEventListener("click", event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
+    $(".poster", card).onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
       show(card);
-    });
+    };
   }
 
-  window.addEventListener("hashchange", navigate);
+  window.onhashchange = navigate;
   navigate();
-  dialog.addEventListener("close", () => {
+  dialog.onclose = () => {
     if (dialog.open) return;
     unlink();
     reset();
-  });
+    sync();
+  };
   function unlink() {
     if (loc.hash.startsWith("#film-")) history.replaceState(null, "", loc.pathname + loc.search);
   }
   function reset() {
-    screen.pause();
-    screen.replaceChildren();
-    screen.removeAttribute("src");
-    screen.load();
+    video.pause();
+    video.replaceChildren();
+    video.removeAttribute("src");
+    video.load();
   }
 })();

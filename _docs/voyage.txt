@@ -1,0 +1,22 @@
+1|On est quatre à partir au Japon.|Four of us are going to Japan.|Nos vamos cuatro a Japón.|我们四个人要去日本。
+3|Et pour l’instant, une seule personne sait où sont tous les billets.|And right now, only one of us knows where all the tickets are.|Y de momento solo una persona sabe dónde están todos los billetes.|到现在，只有一个人知道所有车票在哪。
+7.35|Vous voyez de qui je parle ?|Know who I mean?|¿Sabes de quién hablo?|你知道我说的是谁吧？
+9|C’est souvent la même qui passe le voyage à répondre aux questions.|Often the same person who spends the whole trip answering questions.|Suele ser la que se pasa el viaje respondiendo preguntas.|往往也是那位一路都在回答问题的人。
+11.95|À quelle heure on part ? On dort où, ce soir ? C’est loin de la gare ?|When do we leave? Where are we staying tonight? Far from the station?|¿A qué hora salimos? ¿Dónde dormimos hoy? ¿Está lejos de la estación?|几点出发？今晚住哪儿？离车站远吗？
+17.45|Avant le départ, dans Compagnon, je rassemble nos étapes,|Before leaving, I use Compagnon to gather our stops,|Antes de salir, en Compagnon reúno las etapas,|出发前，我在 Compagnon 里整理各站行程、
+21.5|les adresses des hôtels et nos billets de train.|hotel addresses and train tickets.|las direcciones de los hoteles y los billetes de tren.|酒店地址和火车票。
+24|Je peux reprendre le voyage jour par jour.|I can go through our trip day by day.|Puedo repasar el viaje día a día.|可以按天查看计划。
+26.9|De Tokyo à Kyoto. Puis de Kyoto à Osaka.|Tokyo to Kyoto. Then Kyoto to Osaka.|De Tokio a Kioto. Y de Kioto a Osaka.|从东京到京都，再从京都到大阪。
+31.7|Jeudi matin, à Kyoto, on voulait voir le jardin.|Thursday morning in Kyoto, we wanted to see the garden.|El jueves por la mañana en Kioto queríamos visitar el jardín.|周四上午在京都，本来想去逛花园。
+35.3|Et là… une averse.|Then… a downpour.|Y de repente… un chaparrón.|结果下起了大雨。
+37.8|On a déjà nos places pour le train de midi.|We already have seats on the noon train.|Ya tenemos plazas para el tren de mediodía.|中午的火车票已经买好了。
+43|Je demande à mon assistant une idée près de la gare.|I ask my assistant for an idea near the station.|Le pido a mi asistente una idea cerca de la estación.|我请助手推荐车站附近的去处。
+46.3|Il propose un musée, à dix minutes à pied.|It suggests a museum, ten minutes away on foot.|Me propone un museo a diez minutos a pie.|它推荐了一家步行十分钟就到的博物馆。
+49.6|Je vérifie la proposition.|I check the suggestion.|Reviso la propuesta.|我看了看这个提议。
+51.85|Le musée à 9 h 30, ça nous laisse le temps. Je l’accepte.|The museum at 9:30 gives us time. I accept.|El museo a las 9:30 nos da margen. Acepto.|九点半去博物馆，时间够用。我接受了。
+55.8|Seule la matinée change. Notre train reste à midi.|Only the morning changes. Our train is still at noon.|Solo cambia la mañana. El tren sigue saliendo a mediodía.|只有上午变了，火车还是中午出发。
+59.85|Ce soir, on dort toujours à Osaka.|We’re still staying in Osaka tonight.|Esta noche seguimos durmiendo en Osaka.|今晚还是住在大阪。
+62.55|Dans la rue, je retrouve l’adresse du musée en japonais.|Out on the street, I find the museum address in Japanese.|En la calle encuentro la dirección del museo en japonés.|走在路上，我找到了博物馆的日文地址。
+65.7|Je peux la montrer, tout simplement.|I can just show it to someone.|Solo tengo que enseñarla.|直接给人看就行了。
+67.8|Et cette fois, quand on me demande ce qu’on fait après… je lève les yeux.|This time, when they ask what we’ll do next… I look up.|Y esta vez, cuando me preguntan qué hacemos después… levanto la mirada.|这次，他们问我接下来做什么时，我抬起头。
+72.8|Compagnon. Votre carnet de voyage.|Compagnon. Your travel journal.|Compagnon. Tu cuaderno de viaje.|Compagnon。你的旅行手册。

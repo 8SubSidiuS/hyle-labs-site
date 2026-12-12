@@ -1,0 +1,20 @@
+1|Demain, on change les caisses de 120 magasins.|Tomorrow we’re replacing the tills in 120 stores.|Mañana cambiamos las cajas de 120 tiendas.|明天要给 120 家门店换收银机。
+4.8|Ou de 12 ? Ça fait une sacrée différence.|Or is it 12? That’s quite a difference.|¿O de 12? Menuda diferencia.|还是 12 家？差别可大了。
+9.1|Et pourtant, les deux chiffres figurent dans les comptes rendus.|Yet both numbers appear in the meeting notes.|Y los dos números aparecen en las actas.|但会议纪要里两个数字都有。
+12.75|Imaginez que vous repreniez ce projet aujourd’hui. Par où commencer ?|Imagine taking over the project today. Where would you start?|Imagina que hoy te haces cargo del proyecto. ¿Por dónde empiezas?|要是你今天接手这个项目，会从哪里开始？
+17.6|Le 1er décembre, le comité donne son feu vert.|On 1 December, the committee gives the go-ahead.|El 1 de diciembre el comité da luz verde.|12 月 1 日，委员会批准了计划。
+21.35|Tout le réseau est concerné. 120 magasins.|The entire chain. All 120 stores.|Toda la red. 120 tiendas.|覆盖全部 120 家门店。
+25|Une semaine plus tard, pendant les essais, un client est remboursé deux fois.|A week later, during testing, a customer gets two refunds for one purchase.|Una semana después, en las pruebas, un cliente recibe dos reembolsos por una compra.|一周后，测试时一位顾客被重复退款。
+30.5|Cette fois, le comité tranche.|The committee makes a call.|Esta vez el comité decide.|委员会作出新决定。
+32.3|On reste sur les 12 magasins pilotes jusqu’à la fin des tests.|Stick to the 12 pilot stores until testing is over.|Seguimos con las 12 tiendas piloto hasta acabar las pruebas.|测试结束前，范围限定在 12 家试点门店。
+37|C’est ici que la mémoire d’une réunion prend tout son sens.|This is where meeting memory comes into its own.|Aquí cobra sentido la memoria de las reuniones.|这就是会议记忆的价值。
+40.35|Dans Taveni, je recherche la décision précédente.|In Taveni, I look up the earlier decision.|En Taveni busco la decisión anterior.|我在 Taveni 里查找上一次决定。
+43.7|Je relis les deux passages côte à côte.|I read the two passages side by side.|Releo los dos fragmentos en paralelo.|把两段原话放在一起读。
+46.65|Est-ce que le second confirme le premier ?|Does the second confirm the first?|¿El segundo confirma el primero?|第二次是对第一次的确认吗？
+49|Non. Il en change la portée.|No. It changes the scope.|No. Cambia su alcance.|不是。它改变了实施范围。
+51.4|Je choisis « Révise ».|I select “Revises”.|Elijo «Revisa».|我选择“修订”。
+53.75|Au troisième comité, l’équipe maintient la limite. 12 magasins.|At the third meeting, the team keeps the limit at 12 stores.|En la tercera reunión el equipo mantiene el límite de 12 tiendas.|第三次会议上，团队维持 12 家门店的限制。
+59|Pour les 108 autres, on attend.|The other 108 will wait.|Las otras 108 tendrán que esperar.|其余 108 家暂缓。
+62.2|Avant de partager le compte rendu, je vérifie le chiffre et la raison de ce choix.|Before sharing the notes, I check the figure and the reason behind it.|Antes de compartir el acta, verifico la cifra y el motivo.|分享纪要前，我先核对数字和原因。
+66.3|Quand un collègue me demande pourquoi, je peux lui montrer les mots du comité.|When a colleague asks why, I can show them what the committee said.|Si alguien pregunta por qué, puedo enseñarle las palabras del comité.|同事问起时，我可以给他看委员会的原话。
+70.9|Taveni. D’une réunion à l’autre, gardez le fil des décisions.|Taveni. Follow decisions from one meeting to the next.|Taveni. Sigue el hilo de las decisiones entre reuniones.|Taveni。跟踪历次会议中的决策变化。

@@ -88,7 +88,7 @@ test("sitemap exposes a reciprocal hreflang cluster for every locale", () => {
     for (const language of Object.keys(localeRoutes)) {
         const hreflang = contract.supportedLanguages[language].htmlLang;
         const occurrences = sitemap.match(new RegExp(`hreflang="${hreflang}"`, "g")) || [];
-        assert.equal(occurrences.length, Object.keys(localeRoutes).length);
+        assert.equal(occurrences.length, 3 * Object.keys(localeRoutes).length);
     }
 });
 
@@ -152,7 +152,7 @@ test("the philosophy links each product to its own example and identifies synthe
         const $ = load(pages.get(route.slice(1) + "index.html"));
         const dict = contract.translations[locale];
         assert.equal($("#studio h2").text(), dict.studio);
-        assert.equal($("#studio details p").text(), dict.meaning);
+        assert.equal($("#studio .etymology p").text(), dict.meaning);
         assert.equal($("#cinema").attr("aria-describedby"), "film-info");
         assert.equal($("#film-info").text(), dict.fiction);
         for (const name of ["taveni", "compagnon"]) {
@@ -233,5 +233,52 @@ test("every film link matches its translated transcript and cue time", () => {
         }
         assert.equal($("#screen").attr("preload"), "none");
         assert.equal($("#screen[src], #screen[autoplay]").length, 0);
+    }
+});
+
+test("the three longer films have transcripts and four matching caption tracks, with no automatic playback", () => {
+    const pages = generateLocalizedArtifacts(repoRoot);
+    for (const [locale, route] of Object.entries(localeRoutes)) {
+        const home = load(pages.get(route.slice(1) + "index.html"));
+        assert.equal(home("#films .full-films a").length, 3);
+        for (const [path, film] of [["", "manifeste"], ["taveni/", "memoire"], ["compagnon/", "voyage"]]) {
+            const $ = load(pages.get(route.slice(1) + path + "index.html"));
+            const href = "/assets/films/" + film + ".mp4";
+            assert.equal($("#feature").attr("href"), href);
+            assert(readFileSync(resolve(repoRoot, href.slice(1))).length < 13_000_000);
+            assert.equal($("video[src], video source, video[autoplay]").length, 0);
+            assert.equal($("#long[preload=none] track").length, 4);
+            assert.equal($("#long track[default]").attr("srclang"), locale);
+            const vtt = pages.get($("#long track[default]").attr("src").slice(1));
+            const speech = vtt.trim().split("\n\n").slice(1).map(block => block.split("\n")[1]);
+            assert(speech.length >= 15);
+            assert.equal($(".feature details div").text(), speech.join(locale === "zh" ? "" : " "));
+        }
+    }
+});
+
+test("product navigation, canonical URLs, language switches and examples maintain context", () => {
+    const pages = generateLocalizedArtifacts(repoRoot);
+    for (const route of Object.values(localeRoutes)) {
+        const home = load(pages.get(route.slice(1) + "index.html"));
+        for (const name of ["taveni", "compagnon"]) {
+            const path = route + name + "/";
+            const $ = load(pages.get(path.slice(1) + "index.html"));
+            assert.equal(home("#" + name + " .read-product").attr("href"), path);
+            assert.equal(home('#films a[href="' + path + '"]').length, 1);
+            assert.equal($('link[rel=canonical]').attr("href"), siteOrigin + path);
+            assert.equal($(".brand").attr("href"), route);
+            assert.equal($("#scenario input[type=radio]").length, 3);
+            assert.equal($("#scenario .moment").length, 3);
+            assert.equal($("#scenario input[checked]").length, 1);
+            assert.equal($("h1").length, 1);
+            assert(pages.get("sitemap.xml").includes("<loc>" + siteOrigin + path + "</loc>"));
+            for (const [language, other] of Object.entries(localeRoutes)) {
+                assert.equal($('.language-button[data-lang="' + language + '"]').attr("href"), other + name + "/");
+            }
+            const ids = $("[id]").toArray().map(node => node.attribs.id);
+            assert.equal(ids.length, new Set(ids).size);
+            $('a[href^="#"]').each((_, n) => assert.equal($(n.attribs.href).length, 1));
+        }
     }
 });

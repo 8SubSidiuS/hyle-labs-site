@@ -275,7 +275,7 @@ for (const [language, page] of Object.entries(pages)) {
     }
     assert.equal($("#cinema video[controls]").length, 1);
     assert.equal($("video[src],video source,video[autoplay]").length, 0);
-    assert.equal($('video[preload="none"]').length, 2);
+    assert.equal($('video[preload="none"]').length, 3);
     assert($("#sculpture").is("[muted][playsinline][loop]"));
     assert($("#cinema [data-i18n=fiction]").text());
     $('a[href]').each((_index, node) => {
@@ -340,7 +340,7 @@ const forbiddenClaims = [
     ["absolute model portability", /remain your capital, whatever model|restent votre capital, indépendamment du modèle|siguen siendo tu capital, sea cual sea el modelo|始终是您的资产，与所用模型无关/i],
     ["response SLA", /reply within 48\s*h|réponse sous 48\s*h|respuesta en 48\s*h|48\s*小时内回复/i]
 ];
-const publicSurfaceSource = `${Object.values(pages).map(({ html }) => html).join("\n")}\n${i18nSource}`;
+const publicSurfaceSource = `${[...expectedArtifacts.values()].join("\n")}\n${i18nSource}`;
 // Termes personnels du fondateur (anciens éléments d'adresse) : ce script est servi tel quel par
 // GitHub Pages, donc les termes ne sont jamais écrits ici en clair. On compare les empreintes
 // SHA-256 des mots de la surface publique (minuscules, NFC) à celles des termes bloqués.

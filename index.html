@@ -128,7 +128,7 @@
       "publisher": {
         "@id": "https://hyle-labs.net/#organization"
       },
-      "description": "Taveni prépare le compte rendu et repère les engagements. Retrouvez le passage où une décision a été prise, vérifiez qui s’en charge et validez ce qui peut être partagé."
+      "description": "Taveni prépare le compte rendu et repère les engagements. Quand la décision évolue, relisez les deux passages côte à côte. Vous vérifiez ce qui a changé avant de partager."
     },
     {
       "@type": "SoftwareApplication",
@@ -139,7 +139,7 @@
       "publisher": {
         "@id": "https://hyle-labs.net/#organization"
       },
-      "description": "Compagnon rassemble étapes, billets et adresses dans un carnet. Votre assistant IA peut proposer un autre itinéraire. Vous choisissez ce qui change et ce qui reste."
+      "description": "Vos billets, vos hôtels et vos étapes tiennent dans un carnet. Une averse à Kyoto ? Votre assistant propose un musée près de la gare. Vous changez la matinée et gardez le train de midi."
     },
     {
       "@type": "FAQPage",
@@ -190,8 +190,8 @@
     }
   ]
 }</script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261212-7">
-    <script src="/assets/site.js?v=20261212-7" defer=""></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261212-8">
+    <script src="/assets/site.js?v=20261212-8" defer=""></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -214,8 +214,8 @@
         <details class="catalog">
             <summary><span data-i18n="products">Produits</span><svg aria-hidden="true"><use href="#chevron"></use></svg></summary>
             <div class="dropdown">
-                <a href="#taveni"><svg aria-hidden="true"><use href="#wave"></use></svg><span>Taveni<small data-i18n="tTag">La mémoire des réunions</small></span></a>
-                <a href="#compagnon"><svg aria-hidden="true"><use href="#sun"></use></svg><span>Compagnon<small data-i18n="cTag">Le carnet de voyage</small></span></a>
+                <a href="/taveni/"><svg aria-hidden="true"><use href="#wave"></use></svg><span>Taveni<small data-i18n="tTag">La mémoire des réunions</small></span></a>
+                <a href="/compagnon/"><svg aria-hidden="true"><use href="#sun"></use></svg><span>Compagnon<small data-i18n="cTag">Le carnet de voyage</small></span></a>
                 <a href="#interfaces"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="M2 9h20M10 9v11"></path></svg><span data-i18n="interfaces">Les interfaces en action</span></a>
             </div>
         </details>
@@ -237,7 +237,7 @@
         <details id="nav-menu">
             <summary class="round" data-i18n="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"></path></svg></summary>
             <nav class="dropdown">
-                <a href="#taveni">Taveni</a><a href="#compagnon">Compagnon</a><a href="#interfaces" data-i18n="interfaces">Les interfaces en action</a><a href="#studio" data-i18n="studio">Notre philosophie</a>
+                <a href="/taveni/">Taveni</a><a href="/compagnon/">Compagnon</a><a href="#interfaces" data-i18n="interfaces">Les interfaces en action</a><a href="#studio" data-i18n="studio">Notre philosophie</a>
                 <a href="#faq" data-i18n="faqNav">FAQ</a><a href="#contact" data-i18n="contact">Nous contacter</a>
             </nav>
         </details>
@@ -248,7 +248,7 @@
         <div class="copy">
             <p class="origin" data-i18n="location">Éditeur de logiciels indépendant à Lyon</p>
             <h1 data-i18n="hero.title">L’IA prépare.<br><em>Vous décidez.</em></h1>
-            <p class="intro" data-i18n="intro">En réunion, <a href="#taveni">Taveni</a> prépare le compte rendu pour vous laisser écouter. En voyage, <a href="#compagnon">Compagnon</a> rassemble vos étapes et vos billets pour vous laisser improviser.</p>
+            <p class="intro" data-i18n="intro"><a href="#taveni">Taveni</a> prépare vos comptes rendus de réunion. Retrouvez qui s’est engagé, pour quand et ce qui a changé depuis. En voyage, <a href="#compagnon">Compagnon</a> réunit étapes et billets pour que vous puissiez improviser sans perdre le fil.</p>
             <div class="actions"><a class="pill primary" href="#produits"><span data-i18n="explore">Découvrir les produits</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"></path></svg></a>
                 <button class="reel" aria-haspopup="dialog" aria-controls="films" hidden=""><span class="reel-art" aria-hidden="true"><svg><use href="#triangle"></use></svg></span><span data-i18n="gallery">Voir les films</span></button>
             </div>
@@ -271,8 +271,9 @@
                     <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span class="film-label"><strong data-i18n="tFilm">Le devis de vendredi</strong><span data-i18n="watch">Voir le film</span><time datetime="PT24S">00:24</time></span></span>
                 </a>
                 <div class="body">
-                    <h4 data-i18n="tLead">Qui fait quoi, pour quand ?</h4>
-                    <p data-i18n="tBody">Taveni prépare le compte rendu et repère les engagements. Retrouvez le passage où une décision a été prise, vérifiez qui s’en charge et validez ce qui peut être partagé.</p>
+                    <h4 data-i18n="tLead">Qu’a-t-on décidé, finalement ?</h4>
+                    <p data-i18n="tBody">Taveni prépare le compte rendu et repère les engagements. Quand la décision évolue, relisez les deux passages côte à côte. Vous vérifiez ce qui a changé avant de partager.</p>
+                    <a class="read-product" href="/taveni/"><span data-i18n="tMore">Découvrir Taveni</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
                     <div class="product-actions">
                         <button class="example" data-for="taveni" aria-haspopup="dialog" hidden=""><span data-i18n="example">Explorer un exemple</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></button>
                         <a class="link" data-i18n="TaveniLink" href="mailto:contact@hyle-labs.net?subject=Demander%20une%20%C3%A9valuation&amp;body=Bonjour%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20de%20Taveni."><span data-i18n="tMail">Demander une évaluation</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a>
@@ -290,8 +291,9 @@
                     <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span class="film-label"><strong data-i18n="cFilm">Kyoto sous la pluie</strong><span data-i18n="watch">Voir le film</span><time datetime="PT24S">00:24</time></span></span>
                 </a>
                 <div class="body">
-                    <h4 data-i18n="cLead">Une averse. On change de plan ?</h4>
-                    <p data-i18n="cBody">Compagnon rassemble étapes, billets et adresses dans un carnet. Votre assistant IA peut proposer un autre itinéraire. Vous choisissez ce qui change et ce qui reste.</p>
+                    <h4 data-i18n="cLead">Et si on changeait de plan ?</h4>
+                    <p data-i18n="cBody">Vos billets, vos hôtels et vos étapes tiennent dans un carnet. Une averse à Kyoto ? Votre assistant propose un musée près de la gare. Vous changez la matinée et gardez le train de midi.</p>
+                    <a class="read-product" href="/compagnon/"><span data-i18n="cMore">Découvrir Compagnon</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
                     <div class="product-actions">
                         <button class="example" data-for="compagnon" aria-haspopup="dialog" hidden=""><span data-i18n="example">Explorer un exemple</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></button>
                         <a class="link" data-i18n="CompagnonLink" href="mailto:contact@hyle-labs.net?subject=Parler%20de%20votre%20voyage&amp;body=Bonjour%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20de%20Compagnon."><span data-i18n="cMail">Parler de votre voyage</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a>
@@ -307,12 +309,19 @@
     <section id="studio" aria-labelledby="philosophy">
         <div class="wrap">
             <div class="manifesto">
-                <div class="engraving" aria-hidden="true"></div>
+                <div id="manifeste"><figure class="feature">
+        <a id="feature" href="/assets/films/manifeste.mp4" aria-label="Voir le film · Le manifeste">
+            <img width="1280" height="720" src="/assets/films/manifeste.webp" alt="" loading="lazy">
+            <span><svg aria-hidden="true"><use href="#triangle"></use></svg>Le manifeste<time>1:02</time></span>
+        </a>
+        <video id="long" aria-label="Le manifeste" controls="" hidden="" playsinline="" preload="none"><track kind="captions" label="Français" srclang="fr" src="/assets/films/manifeste-fr.vtt" default=""><track kind="captions" label="English" srclang="en" src="/assets/films/manifeste-en.vtt"><track kind="captions" label="Español" srclang="es" src="/assets/films/manifeste-es.vtt"><track kind="captions" label="中文" srclang="zh" src="/assets/films/manifeste-zh.vtt"></video>
+        <figcaption><small>Voix française générée par IA</small><details><summary>Version texte du film</summary><div>Vous vous souvenez de la dernière fois où vous avez vraiment écouté quelqu’un ? Sans écrire la phrase d’avant pendant qu’il prononçait déjà la suivante. Ou de cette rue, en voyage, où vous avez eu envie de vous perdre un peu ? Encore fallait-il savoir à quelle heure repartait le train. Chez Hylé Labs, on part de ces petits moments où notre attention se partage en deux. Avec Taveni, vous pouvez revenir aux mots exacts d’une réunion. Qui s’est engagé ? Pour quand ? Vous vérifiez le passage, puis vous décidez de ce que vous partagez. Avec Compagnon, votre voyage tient dans un carnet. Si la journée change, votre assistant peut proposer un détour. Vous gardez le train de midi. Le reste de la matinée vous appartient. C’est à ça qu’on reconnaît un logiciel utile. À la place qu’il laisse à la personne en face. Ou à la ville autour de nous. Hylé Labs. L’intelligence artificielle prépare. Vous décidez.</div></details></figcaption>
+    </figure></div>
                 <div>
                     <h2 class="eyebrow" id="philosophy" data-i18n="studio">Notre philosophie</h2>
                     <h3 data-i18n="belief">Avoir le temps d’être là.</h3>
-                    <p data-i18n="origin">En réunion, on peut être tellement occupé à prendre des notes qu’on en oublie d’écouter. En voyage, on peut passer la matinée à organiser la journée, les yeux rivés sur son téléphone.</p>
-                    <p data-i18n="principle">Chez Hylé Labs, nous concevons chaque produit autour d’un choix qui vous appartient. L’IA rassemble ce qu’il faut pour décider, puis elle vous passe la main.</p>
+                    <p data-i18n="origin">Quand vous notez la phrase d’avant, vous risquez de manquer la suivante. Quand vous cherchez un billet dans vos e-mails, vous passez à côté de la ville que vous êtes venu voir.</p>
+                    <p data-i18n="principle">C’est le point de départ d’Hylé Labs. Nos logiciels rassemblent les informations utiles et préparent la suite. À vous de vérifier un nom, de retenir un détour ou de refuser une proposition. Un bon logiciel vous laisse du temps pour ce qui vous entoure.</p>
                     <details class="etymology"><summary data-i18n="why">Pourquoi « Hylé » ?</summary><p data-i18n="meaning">Hylé vient du grec ὕλη, la matière. Une parole enregistrée, un billet de train, une adresse griffonnée sont notre matière première. À Lyon, nous créons des logiciels qui lui donnent une forme utile, du compte rendu au carnet de voyage.</p></details>
                 </div>
             </div>
@@ -353,6 +362,10 @@
                 </div>
             </div>
         </div>
+    </section>
+    <section class="wrap publisher">
+        <h2 data-i18n="editor">L’éditeur</h2>
+        <p data-i18n="founder">Fondé à Lyon par Adryan Perez, Hylé Labs est un éditeur indépendant. Nous développons Taveni pour les équipes et Compagnon pour les voyageurs. Vous pouvez nous écrire directement pour nous raconter une situation qui mérite d’être simplifiée.</p>
     </section>
     <section id="faq" class="wrap">
         <h2 data-i18n="questions">Questions fréquentes</h2>
@@ -404,7 +417,11 @@
             <strong data-i18n="cFilm">Kyoto sous la pluie</strong>
             <span class="play"><span class="round"><svg aria-hidden="true"><use href="#triangle"></use></svg></span><span data-i18n="watch">Voir le film</span><time datetime="PT24S">00:24</time></span>
         </button>
-    </div>
+    </div><nav class="full-films" aria-label="Voir les films">
+        <a id="manifest-link" href="#manifeste"><span>Hylé Labs</span>Le manifeste<time>1:02</time></a>
+        <a href="/taveni/"><span>Taveni</span>La mémoire d’un projet<time>1:18</time></a>
+        <a href="/compagnon/"><span>Compagnon</span>Un voyage qui évolue<time>1:18</time></a>
+    </nav>
     <p data-i18n="fiction">Fiction · Voix générée par IA · Musique originale</p>
 </dialog>
 <dialog id="cinema" aria-labelledby="film-title" aria-describedby="film-info">

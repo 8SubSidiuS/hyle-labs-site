@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { load } from "cheerio";
 
+import { addStories, productPage, longTracks } from "./stories.mjs";
 import { loadSiteContract } from "./site-contract.mjs";
 
 export const siteOrigin = "https://hyle-labs.net";
@@ -159,6 +160,7 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
 
     setLocalizedMetadata($, language, contract);
     makeRootRelativeAssets($);
+    addStories($, language, contract.translations[language], localeRoutes[language]);
     $(".poster").each((_, node) => {
         const card = $(node).closest("article");
         const name = card.attr("id");
@@ -199,20 +201,20 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
 };
 
 export const renderSitemap = (contract) => {
-    const entries = Object.entries(localeRoutes).map(([language, route]) => {
+    const entries = ["", "taveni/", "compagnon/"].flatMap(path => Object.entries(localeRoutes).map(([language, route]) => {
         const alternates = Object.entries(localeRoutes).map(([alternateLanguage, alternateRoute]) =>
-            `    <xhtml:link rel="alternate" hreflang="${contract.supportedLanguages[alternateLanguage].htmlLang}" href="${siteOrigin}${alternateRoute}"/>`
+            `    <xhtml:link rel="alternate" hreflang="${contract.supportedLanguages[alternateLanguage].htmlLang}" href="${siteOrigin}${alternateRoute}${path}"/>`
         );
         alternates.push(
-            `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteOrigin}/"/>`
+            `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteOrigin}/${path}"/>`
         );
         return [
             "  <url>",
-            `    <loc>${siteOrigin}${route}</loc>`,
+            `    <loc>${siteOrigin}${route}${path}</loc>`,
             ...alternates,
             "  </url>"
         ].join("\n");
-    });
+    }));
     return [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
@@ -233,7 +235,12 @@ export const generateLocalizedArtifacts = (root = repoRoot) => {
     const compact = js.split("\n").map(line => line.trimStart()).filter(Boolean).join("\n");
     artifacts.set("assets/site.js", "// Generated from _docs/site.runtime.js\n" + compact + "\n");
     for (const [language, relativePath] of Object.entries(generatedLocaleFiles)) {
-        artifacts.set(relativePath, renderLocalizedPage(language, sourceHtml, contract));
+        const home = renderLocalizedPage(language, sourceHtml, contract);
+        artifacts.set(relativePath, home);
+        for (const product of ["taveni", "compagnon"]) {
+            artifacts.set(localeRoutes[language].slice(1) + product + "/index.html",
+                productPage(home, language, product, contract, localeRoutes, siteOrigin));
+        }
     }
     const cue = seconds => "00:00:" + seconds.toFixed(3).padStart(6, "0");
     for (const [language, stories] of Object.entries(contract.subtitles)) {
@@ -243,6 +250,7 @@ export const generateLocalizedArtifacts = (root = repoRoot) => {
             artifacts.set("assets/films/" + name + "-" + language + ".vtt", "WEBVTT\n\n" + cues.join("\n\n") + "\n");
         }
     }
+    longTracks(artifacts);
     artifacts.set("sitemap.xml", renderSitemap(contract));
     return artifacts;
 };

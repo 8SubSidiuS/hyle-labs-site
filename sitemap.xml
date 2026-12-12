@@ -33,4 +33,68 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hyle-labs.net/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hyle-labs.net/"/>
   </url>
+  <url>
+    <loc>https://hyle-labs.net/taveni/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hyle-labs.net/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hyle-labs.net/en/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hyle-labs.net/es/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hyle-labs.net/zh/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hyle-labs.net/taveni/"/>
+  </url>
+  <url>
+    <loc>https://hyle-labs.net/en/taveni/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hyle-labs.net/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hyle-labs.net/en/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hyle-labs.net/es/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hyle-labs.net/zh/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hyle-labs.net/taveni/"/>
+  </url>
+  <url>
+    <loc>https://hyle-labs.net/es/taveni/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hyle-labs.net/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hyle-labs.net/en/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hyle-labs.net/es/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hyle-labs.net/zh/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hyle-labs.net/taveni/"/>
+  </url>
+  <url>
+    <loc>https://hyle-labs.net/zh/taveni/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hyle-labs.net/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hyle-labs.net/en/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hyle-labs.net/es/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hyle-labs.net/zh/taveni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hyle-labs.net/taveni/"/>
+  </url>
+  <url>
+    <loc>https://hyle-labs.net/compagnon/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hyle-labs.net/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hyle-labs.net/en/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hyle-labs.net/es/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hyle-labs.net/zh/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hyle-labs.net/compagnon/"/>
+  </url>
+  <url>
+    <loc>https://hyle-labs.net/en/compagnon/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hyle-labs.net/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hyle-labs.net/en/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hyle-labs.net/es/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hyle-labs.net/zh/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hyle-labs.net/compagnon/"/>
+  </url>
+  <url>
+    <loc>https://hyle-labs.net/es/compagnon/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hyle-labs.net/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hyle-labs.net/en/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hyle-labs.net/es/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hyle-labs.net/zh/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hyle-labs.net/compagnon/"/>
+  </url>
+  <url>
+    <loc>https://hyle-labs.net/zh/compagnon/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hyle-labs.net/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hyle-labs.net/en/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hyle-labs.net/es/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hyle-labs.net/zh/compagnon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hyle-labs.net/compagnon/"/>
+  </url>
 </urlset>
