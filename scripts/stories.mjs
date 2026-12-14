@@ -65,7 +65,7 @@ function feature(name, language, title, dict) {
     const duration = name === "manifeste" ? "1:02" : "1:18";
     return `<figure class="feature">
         <a id="feature" href="/assets/films/${localizedStem(name, language)}.mp4" aria-haspopup="dialog" aria-label="${title} ${duration} · ${copy.film}">
-            <img width="1280" height="720" src="/assets/films/${name}.webp" alt="" ${name === "manifeste" ? 'loading="lazy"' : 'fetchpriority="high"'}>
+            <img width="1280" height="720" src="/assets/films/${localizedStem(name, language)}-cover.webp" alt="" ${name === "manifeste" ? 'loading="lazy"' : 'fetchpriority="high"'}>
             <span><svg aria-hidden="true"><use href="#triangle"/></svg>${title} <time>${duration}</time></span>
         </a>
         <dialog id="theater" aria-labelledby="long-title">
@@ -87,6 +87,9 @@ const taveniLogo = '<svg class="taveni-logo" aria-hidden="true" focusable="false
 export function addStories($, language, dict, root) {
     $("[data-taveni-logo]").replaceWith(taveniLogo);
     const copy = Object.fromEntries(rows("stories", language));
+    $(".poster, .covers button[data-film]").each((_, node) => {
+        $(node).append($("<small>").addClass("spoken").text(copy.spoken));
+    });
     $("#manifeste").html(feature("manifeste", language, copy.manifest, dict));
     $("#films .covers").after(`<nav class="full-films" aria-label="${dict.gallery}">
         <a id="manifest-link" href="#manifeste"><span>Hylé Labs</span>${copy.manifest}<time>1:02</time></a>

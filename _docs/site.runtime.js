@@ -76,7 +76,10 @@
     if (!theater.open) theater.showModal();
     if (dialog) sync();
     retry.hidden = true;
-    if (!film.src || film.error) film.src = cover.href;
+    if (!film.src || film.error) {
+      film.poster = $("img", cover).src;
+      film.src = cover.href;
+    }
     film.currentTime = time;
     film.play().catch(() => {
       if (film.error) retry.hidden = false;
@@ -232,7 +235,7 @@
     const poster = $(".poster", card);
     const portrait = matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
     dialog.classList.toggle("portrait", portrait);
-    video.poster = portrait ? $('[data-film="' + card.id + '"] img').src : $("img", card).src;
+    video.poster = portrait ? poster.dataset.portraitCover : poster.dataset.cover;
     video.dataset.src = portrait ? poster.dataset.portrait : poster.href;
     const track = document.createElement("track");
     track.kind = "captions";

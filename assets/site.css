@@ -481,7 +481,18 @@ fieldset:has(label:last-of-type :checked)+div .answer:first-child {display:none}
 .feature {margin:0;min-width:0}
 #feature {position:relative;width:100%;display:block;border-radius:20px;aspect-ratio:16/9;overflow:hidden;background:#061b1b;color:white}
 #feature img {width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-#feature:after {content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#071212e0)}
+#feature:after {content:"";position:absolute;inset:59% 0 0;background:linear-gradient(transparent,#071212e0)}
+.spoken {position:absolute;top:8%;right:5%;display:flex;align-items:center;gap:7px;color:#fff;background:#061b1bde;border:1px solid #ffffff36;border-radius:20px;padding:5px 10px;font:500 12px/1.2 Inter,sans-serif;letter-spacing:0}
+.spoken:before {content:"";width:14px;height:12px;background:linear-gradient(currentColor,currentColor) left center/2px 4px,linear-gradient(currentColor,currentColor) 4px center/2px 12px,linear-gradient(currentColor,currentColor) 8px center/2px 8px,linear-gradient(currentColor,currentColor) right center/2px 4px;background-repeat:no-repeat}
+.covers .spoken {top:14px;right:14px}
+@media (max-width:760px),(max-height:520px) {
+    .spoken {font-size:11px}
+    .covers .spoken {top:10px;right:12px}
+}
+@media (max-height:740px) and (max-width:620px) and (orientation:portrait),(max-height:440px) and (orientation:landscape) {
+    .covers .spoken {top:12%;right:64px;padding:3px 6px}
+    #films .covers button:after {background:linear-gradient(90deg,#031211bf,#03121126)}
+}
 #feature span {position:absolute;bottom:8%;left:5%;right:5%;display:flex;align-items:center;gap:14px;z-index:1;font:550 clamp(21px,1.85vw,30px)/1.1 var(--display);letter-spacing:-.03em}
 #feature time {margin-left:auto;font:500 14px/1.1 Inter,sans-serif;letter-spacing:0}
 #feature svg {width:50px;height:50px;padding:15px;fill:currentColor;stroke:none;background:white;color:#0c2823;border-radius:50%}

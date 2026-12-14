@@ -356,3 +356,34 @@ test("Odalio has four canonical pages, with old links retaining their locale, qu
         if (/\.(html|vtt)$/.test(path)) assert.doesNotMatch(content, /Compagnon/, path);
     }
 });
+
+test("every film preview matches its audio language and player format before play", () => {
+    const pages = generateLocalizedArtifacts(repoRoot);
+    const voices = { fr: "Français", en: "English", es: "Español", zh: "普通话" };
+    const seen = new Set();
+    function checkCover(src, movie) {
+        assert.equal(src, movie.replace(/\.mp4$/, "-cover.webp"));
+        const image = readFileSync(resolve(repoRoot, src.slice(1)));
+        assert.equal(image.toString("ascii", 8, 12), "WEBP");
+        assert(image.length < 150_000);
+        seen.add(src);
+    }
+    for (const [locale, route] of Object.entries(localeRoutes)) {
+        for (const path of ["", "taveni/", "odalio/"]) {
+            const $ = load(pages.get(route.slice(1) + path + "index.html"));
+            checkCover($("#feature img").attr("src"), $("#feature").attr("href"));
+            const voice = $(".feature figcaption small").text();
+            assert.equal($("#theater .bar small").text(), voice);
+            assert(voice.toLowerCase().includes(voices[locale].toLowerCase()));
+            if (path) continue;
+            for (const name of ["taveni", "odalio"]) {
+                const card = $("#" + name + " .poster");
+                assert.equal(card.find(".spoken").text(), voices[locale]);
+                assert.equal($(`[data-film="${name}"] .spoken`).text(), voices[locale]);
+                checkCover(card.attr("data-cover"), card.attr("href"));
+                checkCover(card.attr("data-portrait-cover"), card.attr("data-portrait"));
+            }
+        }
+    }
+    assert.equal(seen.size, 28);
+});

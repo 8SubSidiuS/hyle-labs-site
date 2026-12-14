@@ -184,6 +184,8 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
         card.append("<template>" + rows.html() + "</template>");
         const file = localizedStem(name, language);
         $(node).attr("href", "/assets/films/" + file + ".mp4");
+        $(node).attr("data-cover", "/assets/films/" + file + "-cover.webp");
+        $(node).attr("data-portrait-cover", "/assets/films/" + file + "-portrait-cover.webp");
         $(node).attr("data-portrait", "/assets/films/" + file + "-portrait.mp4");
     });
     $("#taveni-images img").each((_, node) => {

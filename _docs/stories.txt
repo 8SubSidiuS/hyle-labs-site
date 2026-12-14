@@ -1,6 +1,7 @@
 manifest|Le manifeste|Our manifesto|El manifiesto|我们的理念
 film|Voir le film|Watch the film|Ver el vídeo|观看影片
-audio|Voix française générée par IA|AI-generated French narration|Voz en francés generada por IA|AI 生成的法语旁白
+audio|Voix française générée par IA|AI-generated English narration|Voz en español generada por IA|AI 生成的普通话旁白
+spoken|Français|English|Español|普通话
 note|Récit fictif et extraits d’interface sur données de démonstration.|Fictional story with interface excerpts using sample data.|Relato ficticio con fragmentos de interfaz y datos de ejemplo.|虚构故事，画面为使用示例数据的界面片段。
 other|Découvrir aussi|Also explore|Descubre también|继续了解
 tTitle|Gardez le fil des décisions.|Follow decisions across meetings.|Sigue el hilo de las decisiones.|跟踪每一次决策变化。
