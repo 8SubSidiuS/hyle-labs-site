@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { load } from "cheerio";
+import vm from "node:vm";
 
 import {
     generateLocalizedArtifacts,
@@ -59,11 +60,15 @@ test("artifact generation is deterministic and keeps the build-time catalog out 
     assert.deepEqual(second, first);
     for (const [relativePath, content] of first) {
         if (!relativePath.endsWith(".html")) continue;
+        assert(!content.includes("assets/i18n.js"));
+        if (relativePath.endsWith("compagnon/index.html")) {
+            assert.match(content, /<meta name="robots" content="noindex">/);
+            continue;
+        }
         assert.match(
             content,
             /<script src="\/assets\/site\.js\?v=\d{8}(?:-\d+)?" defer(?:="")?><\/script>/
         );
-        assert(!content.includes("assets/i18n.js"));
     }
 });
 
@@ -99,7 +104,7 @@ test("the publisher gives each product its own local film, transcript and contac
         const graph = JSON.parse($('script[type="application/ld+json"]').text())["@graph"];
         const publisher = graph.find(item => item["@type"] === "Organization");
         const software = graph.filter(item => item["@type"] === "SoftwareApplication");
-        assert.deepEqual(software.map(item => item.name), ["Taveni", "Compagnon"]);
+        assert.deepEqual(software.map(item => item.name), ["Taveni", "Odalio"]);
         for (const app of software) {
             assert.equal(app.publisher["@id"], publisher["@id"]);
             const name = app.name.toLowerCase();
@@ -131,7 +136,7 @@ test("each fictional example has two localized choices and a product-specific ou
     const pages = generateLocalizedArtifacts(repoRoot);
     for (const [locale, route] of Object.entries(localeRoutes)) {
         const $ = load(pages.get(route.slice(1) + "index.html"));
-        for (const name of ["taveni", "compagnon"]) {
+        for (const name of ["taveni", "odalio"]) {
             const trigger = $("#" + name + " .example");
             const dialog = $("#" + trigger.attr("data-for") + "-case");
             assert(dialog.is("dialog"));
@@ -155,7 +160,7 @@ test("the philosophy links each product to its own example and identifies synthe
         assert.equal($("#studio .etymology p").text(), dict.meaning);
         assert.equal($("#cinema").attr("aria-describedby"), "film-info");
         assert.equal($("#film-info").text(), dict.fiction);
-        for (const name of ["taveni", "compagnon"]) {
+        for (const name of ["taveni", "odalio"]) {
             assert.equal($('#studio button[data-for="' + name + '"]').length, 1);
             assert.equal($("#" + name + "-case").length, 1);
             const vtt = pages.get("assets/films/" + name + "-" + locale + ".vtt");
@@ -173,9 +178,9 @@ test("the two interface comparisons are localized and usable without scripts", (
     const pages = generateLocalizedArtifacts(repoRoot);
     for (const [locale, route] of Object.entries(localeRoutes)) {
         const $ = load(pages.get(route.slice(1) + "index.html"));
-        for (const name of ["taveni", "compagnon"]) {
+        for (const name of ["taveni", "odalio"]) {
             const panel = $("#" + name + "-preview");
-            assert(panel.find("legend").text().includes(name === "taveni" ? "Taveni" : "Compagnon"));
+            assert(panel.find("legend").text().includes(name === "taveni" ? "Taveni" : "Odalio"));
             assert.equal(panel.find('input[type="radio"][aria-controls="' + name + '-images"]').length, 2);
             assert.equal(panel.find("input[checked]").length, 1);
             const shots = panel.find("img");
@@ -200,7 +205,7 @@ test("the film picker offers both products and defers the portrait streams", () 
         const picker = $("#" + $(".reel").attr("aria-controls"));
         assert.equal(picker.find("[data-film]").length, 2);
         assert.equal(picker.find("video,source").length, 0);
-        for (const name of ["taveni", "compagnon"]) {
+        for (const name of ["taveni", "odalio"]) {
             const cover = picker.find('[data-film="' + name + '"]');
             const poster = $("#" + name + " .poster");
             assert.equal(cover.find("strong").text(), poster.find("strong").text());
@@ -215,7 +220,7 @@ test("the film picker offers both products and defers the portrait streams", () 
 test("every film link matches its translated transcript and cue time", () => {
     for (const language of Object.keys(localeRoutes)) {
         const $ = load(renderLocalizedPage(language, sourceHtml, contract));
-        for (const product of ["taveni", "compagnon"]) {
+        for (const product of ["taveni", "odalio"]) {
             const rows = load($("#" + product + " template").html());
             assert.equal(rows("li").length, 6);
             rows("li").each((index, row) => {
@@ -241,7 +246,7 @@ test("the three longer films have transcripts and four matching caption tracks, 
     for (const [locale, route] of Object.entries(localeRoutes)) {
         const home = load(pages.get(route.slice(1) + "index.html"));
         assert.equal(home("#films .full-films a").length, 3);
-        for (const [path, film] of [["", "manifeste"], ["taveni/", "memoire"], ["compagnon/", "voyage"]]) {
+        for (const [path, film] of [["", "manifeste"], ["taveni/", "memoire"], ["odalio/", "voyage"]]) {
             const $ = load(pages.get(route.slice(1) + path + "index.html"));
             const href = "/assets/films/" + film + ".mp4";
             assert.equal($("#feature").attr("href"), href);
@@ -272,7 +277,7 @@ test("product navigation, canonical URLs, language switches and examples maintai
     const pages = generateLocalizedArtifacts(repoRoot);
     for (const route of Object.values(localeRoutes)) {
         const home = load(pages.get(route.slice(1) + "index.html"));
-        for (const name of ["taveni", "compagnon"]) {
+        for (const name of ["taveni", "odalio"]) {
             const path = route + name + "/";
             const $ = load(pages.get(path.slice(1) + "index.html"));
             assert.equal(home("#" + name + " .read-product").attr("href"), path);
@@ -296,7 +301,7 @@ test("product navigation, canonical URLs, language switches and examples maintai
 
 test("Taveni uses a single wordmark with the check as its v in every locale", () => {
     for (const [file, html] of generateLocalizedArtifacts(repoRoot)) {
-        if (!file.endsWith("index.html")) continue;
+        if (!file.endsWith("index.html") || file.endsWith("compagnon/index.html")) continue;
         const $ = load(html);
         assert.equal($("#taveni-wordmark").length, 1, file);
         assert.equal($("#taveni-wordmark path").length, 2, file);
@@ -310,5 +315,30 @@ test("Taveni uses a single wordmark with the check as its v in every locale", ()
             assert.equal(logo.find("use").attr("href"), "#taveni-wordmark");
             assert.equal(logo.next(".taveni-label").text(), "Taveni");
         }
+    }
+});
+
+test("Odalio has four canonical pages, with old links retaining their locale, query and fragment", () => {
+    const pages = generateLocalizedArtifacts(repoRoot);
+    for (const [locale, root] of Object.entries(localeRoutes)) {
+        const path = root + "odalio/";
+        const old = load(pages.get(root.slice(1) + "compagnon/index.html"));
+        const page = load(pages.get(path.slice(1) + "index.html"));
+        assert.equal(page("html").attr("lang"), contract.supportedLanguages[locale].htmlLang);
+        assert.equal(page('link[rel="canonical"]').attr("href"), siteOrigin + path);
+        assert.match(page("h1").text(), /Odalio/);
+        assert.doesNotMatch(page("html").html(), /compagnon|undefined/i);
+        assert.equal(old('link[rel="canonical"]').attr("href"), siteOrigin + path);
+        assert.equal(old("a").attr("href"), path);
+        assert.match(old("noscript").html(), new RegExp("url=" + path));
+        let target;
+        vm.runInNewContext(old("script").text(), {
+            location: { search: "?ref=share", hash: "#scenario", replace: url => { target = url; } }
+        });
+        assert.equal(target, path + "?ref=share#scenario");
+    }
+    assert.doesNotMatch(pages.get("sitemap.xml"), /compagnon/);
+    for (const [path, content] of pages) {
+        if (/\.(html|vtt)$/.test(path)) assert.doesNotMatch(content, /Compagnon/, path);
     }
 });

@@ -244,8 +244,8 @@ for (const [language, page] of Object.entries(pages)) {
         `${language} active locale link mismatch`
     );
 
-    const travel = graph.find(item => item.name === "Compagnon");
-    assert.equal(travel["@id"], canonicalUrl + "#compagnon");
+    const travel = graph.find(item => item.name === "Odalio");
+    assert.equal(travel["@id"], canonicalUrl + "#odalio");
     assert.equal(travel.publisher["@id"], organization["@id"]);
     assert.equal(travel.description, translations[language].cBody);
     assert(!travel.offers && !travel.review && !travel.aggregateRating);
@@ -265,7 +265,7 @@ for (const [language, page] of Object.entries(pages)) {
         assert.notEqual(image.attr("alt"), undefined, `${language} image is missing an alt attribute`);
     });
     assert.equal($("#produits article").length, 2);
-    for (const name of ["taveni", "compagnon"]) {
+    for (const name of ["taveni", "odalio"]) {
         const card = $("#" + name);
         assert.equal(card.find("h3").text().toLowerCase(), name);
         assert.equal(card.find(".poster").attr("href"), "/assets/films/" + name + (language === "fr" ? "" : "-" + language) + ".mp4");

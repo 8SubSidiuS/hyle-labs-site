@@ -73,7 +73,7 @@ em {font-style:normal;color:var(--green)}
 .reel {gap:10px;font-size:15px;font-weight:540;letter-spacing:-.02em;min-height:44px}
 .reel-art {--size:47px;isolation:isolate;position:relative;display:grid;place-items:center;width:var(--size);aspect-ratio:1.36;margin-right:13px;color:white}
 .reel-art:before,.reel-art:after {content:"";position:absolute;inset:0;border-radius:20%;box-shadow:0 0 0 2px var(--paper);transition:transform .32s ease;z-index:-1;background:linear-gradient(#00383533,#001f2561),url(films/taveni.webp) right center/cover;transform:rotate(-6deg)}
-.reel-art:after {z-index:-2;background:#ef9052 url(films/compagnon.webp) 84% center/cover;transform:translateX(26%) rotate(9deg)}
+.reel-art:after {z-index:-2;background:#ef9052 url(films/odalio.webp) 84% center/cover;transform:translateX(26%) rotate(9deg)}
 .reel-art svg {width:44%;filter:drop-shadow(0 1px 3px #002e2c99)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
     .reel:hover .reel-art:before {transform:translateX(-5%) rotate(-12deg)}
@@ -101,12 +101,12 @@ article {min-width:0;display:flex;flex-direction:column}
 .poster h3 {font-size:clamp(28px,3.1vw,52px);font-weight:570;letter-spacing:-.028em;display:flex;gap:.26em;align-items:center}
 .poster h3 svg {width:.77em;height:.77em}
 .product-title span {font-weight:460;letter-spacing:-.015em;font-size:clamp(13px,1.18vw,18px);display:block;margin-top:10px}
-#compagnon .poster {background:#fbb682}
-#compagnon .product-title {color:#3c1b09}
+#odalio .poster {background:#fbb682}
+#odalio .product-title {color:#3c1b09}
 #taveni .product-title {text-shadow:0 1px 5px #002223aa}
 #taveni .poster:after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#02191e99,transparent 59%)}
 .poster:before {content:"";position:absolute;inset:45% 0 0;z-index:-1;background:linear-gradient(0deg,#001011b8,transparent)}
-#compagnon .poster:before {background:linear-gradient(0deg,#260e0abc,transparent)}
+#odalio .poster:before {background:linear-gradient(0deg,#260e0abc,transparent)}
 .play {gap:14px;font-size:13px;font-weight:460;text-shadow:0 1px 5px #0005}
 .film-label strong {display:block;font:560 clamp(18px,1.72vw,26px)/1.16 var(--display);letter-spacing:-.02em;margin-bottom:4px}
 .film-label time {margin-left:11px}
@@ -121,7 +121,7 @@ article {min-width:0;display:flex;flex-direction:column}
 .aux {margin:20px 1.2% 0;border-top:1px solid var(--line);padding-top:12px;display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--tone)}
 .state {gap:9px}
 .state:before {content:"";background:var(--green);width:7px;height:7px;border-radius:50%}
-#compagnon .state:before {background:#da6836}
+#odalio .state:before {background:#da6836}
 h4 {font-size:clamp(26px,2.2vw,35px);margin:0 0 14px;letter-spacing:-.022em}
 .body>p,.story p,#faq p {color:var(--tone);letter-spacing:-.013em;max-width:56ch}
 .body>p {padding-bottom:25px;line-height:1.66;text-wrap:pretty}
@@ -133,8 +133,8 @@ h4 {font-size:clamp(26px,2.2vw,35px);margin:0 0 14px;letter-spacing:-.022em}
 .example {background:#def1ed;color:#004e43;border-radius:30px;padding:0 17px;transition:background .28s}
 .example:hover {background:#c3e6df}
 .example:hover svg {transform:translateX(3px)}
-#compagnon .example {background:#ffead9;color:#793908}
-#compagnon .example:hover {background:#fcdbbd}
+#odalio .example {background:#ffead9;color:#793908}
+#odalio .example:hover {background:#fcdbbd}
 .story {font-size:13px}
 .story summary {display:inline-flex;align-items:center;gap:8px}
 .story summary:before {content:"+";font-size:18px}
@@ -167,7 +167,7 @@ h4 {font-size:clamp(26px,2.2vw,35px);margin:0 0 14px;letter-spacing:-.022em}
 .peek input:checked+span {background:var(--thread);color:#082e2a}
 .peek input:focus-visible+span {outline:3px solid white;outline-offset:2px}
 .peek>div {grid-column:1/-1;display:grid;place-items:center;aspect-ratio:1.73;margin-top:12px;isolation:isolate;position:relative;overflow:hidden;border-radius:18px;background:#064343 url(films/taveni.webp) center/cover}
-#compagnon-images {background:#d77e48 url(films/compagnon.webp) center/cover}
+#odalio-images {background:#d77e48 url(films/odalio.webp) center/cover}
 .peek img {display:block;grid-area:1/1;width:84%;height:auto;background:white;border-radius:14px;box-shadow:0 12px 25px #001c2738,0 0 0 5px #ffffff38}
 #taveni-images img {padding:0 3% 1.5%;align-self:start;margin-top:6%;border-top:1px solid white}
 .peek:has(input:checked) img {visibility:hidden}
@@ -269,7 +269,7 @@ dialog::backdrop {background:#081313cf;backdrop-filter:blur(12px)}
     #films p {margin-top:8px}
 }
 #cinema {--accent:#8df2d8;--panel:#0f1b1b;background:var(--panel);width:min(95vw,1360px,185dvh);color-scheme:dark;box-shadow:0 24px 96px #0005}
-#cinema[data-product=compagnon] {--accent:#ffcb98;--panel:#201818}
+#cinema[data-product=odalio] {--accent:#ffcb98;--panel:#201818}
 #cinema>.bar {position:sticky;top:0;z-index:2;background:var(--panel)}
 #cinema :focus-visible {outline-color:var(--accent);outline-offset:2px}
 #film-title {font:600 23px/1.1 var(--display);letter-spacing:-.03em;color:var(--accent)}
@@ -333,7 +333,7 @@ dialog::backdrop {background:#081313cf;backdrop-filter:blur(12px)}
 }
 .case {width:min(94vw,568px);border-radius:24px;background:var(--paper);color:var(--ink)}
 .case .bar {padding:12px 20px 12px 30px;background:#063f3b;color:white;position:sticky;top:0;z-index:1}
-#compagnon-case .bar {background:#6f3417}
+#odalio-case .bar {background:#6f3417}
 .case .bar small {color:white;opacity:.85}
 .scene {padding:28px 30px 32px}
 .scene h2 {font-size:clamp(28px,3vw,38px);margin-bottom:14px}
@@ -346,7 +346,7 @@ dialog::backdrop {background:#081313cf;backdrop-filter:blur(12px)}
 .scene input:checked+span {box-shadow:0 1px 5px #0001;background:var(--paper);color:var(--ink)}
 .scene input:focus-visible+span {outline:3px solid #168bba}
 .answer {padding:24px;background:#e1f3ee;border-radius:14px;color:#073d38}
-#compagnon-case .answer {background:#ffebda;color:#5f2d13}
+#odalio-case .answer {background:#ffebda;color:#5f2d13}
 .answer p {color:inherit}
 .stamp {display:flex;align-items:center;gap:9px;font-size:13px;font-weight:560}
 .answer .quote {font:500 clamp(20px,2.4vw,26px)/1.2 var(--display);letter-spacing:-.018em;margin:15px 0}
@@ -470,8 +470,8 @@ fieldset:has(label:last-of-type :checked)+div .answer:first-child {display:none}
 .read-product {display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:600;letter-spacing:-.02em;color:var(--green)}
 .read-product:hover {text-decoration:underline;text-underline-offset:5px}
 .read-product svg {width:17px}
-#compagnon,.product.compagnon {--green:#903f18}
-[data-theme=dark] :is(#compagnon,.product.compagnon) {--green:#ffbf8f}
+#odalio,.product.odalio {--green:#903f18}
+[data-theme=dark] :is(#odalio,.product.odalio) {--green:#ffbf8f}
 .body>p {padding-bottom:10px}
 .body .read-product {margin-top:auto;margin-bottom:12px}
 .product-actions {margin-top:0}
@@ -502,7 +502,7 @@ fieldset:has(label:last-of-type :checked)+div .answer:first-child {display:none}
 .opening .pill svg,.takeaway svg {stroke:currentColor}
 .opening .state {display:inline-flex;font-size:13px;color:var(--tone);margin-top:10px}
 #scenario {background:#052f2d;color:white;--tone:#d4ede6;--tint:#91e7cd;padding-block:clamp(56px,6vw,96px)}
-.compagnon #scenario {background:#381c1c;--tone:#fbe2d3;--tint:#ffbc83}
+.odalio #scenario {background:#381c1c;--tone:#fbe2d3;--tint:#ffbc83}
 #scenario h2 {font-size:clamp(40px,4.75vw,74px);margin:18px 0;letter-spacing:-.04em}
 #scenario fieldset {margin:36px 0 20px;min-width:0;border:0;padding:0}
 #scenario legend {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -625,7 +625,7 @@ fieldset:has(label:last-of-type :checked)+div .answer:first-child {display:none}
     width:min(96vw,1320px,calc((98dvh - 228px) * 1.77));
     color-scheme:dark;background:var(--panel);box-shadow:0 20px 94px #0007
 }
-.compagnon #theater {--accent:#ffcb98;--panel:#251b19;--matte:#1b1314}
+.odalio #theater {--accent:#ffcb98;--panel:#251b19;--matte:#1b1314}
 #theater .bar {position:sticky;top:0;z-index:2;background:var(--panel);padding:8px 14px 8px 22px}
 #long-title {font:560 clamp(20px,2vw,27px)/1.1 var(--display);color:var(--accent)}
 #theater :focus-visible {outline-color:var(--accent);outline-offset:-3px}

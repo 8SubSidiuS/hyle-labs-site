@@ -86,9 +86,9 @@ export function addStories($, language, dict, root) {
     $("#films .covers").after(`<nav class="full-films" aria-label="${dict.gallery}">
         <a id="manifest-link" href="#manifeste"><span>Hylé Labs</span>${copy.manifest}<time>1:02</time></a>
         <a href="${root}taveni/"><span>${taveniLogo}</span>${copy.tFilm}<time>1:18</time></a>
-        <a href="${root}compagnon/"><span>Compagnon</span>${copy.cFilm}<time>1:18</time></a>
+        <a href="${root}odalio/"><span>Odalio</span>${copy.cFilm}<time>1:18</time></a>
     </nav>`);
-    for (const name of ["taveni","compagnon"]) {
+    for (const name of ["taveni","odalio"]) {
         $('header a[href="#' + name + '"]').attr("href", root + name + "/");
         $("#" + name + " .read-product").attr("href", root + name + "/");
     }
@@ -99,11 +99,12 @@ export function productPage(html, language, name, contract, routes, origin) {
     const copy = Object.fromEntries(rows("stories", language));
     const dict = contract.translations[language];
     const isTeam = name === "taveni";
-    const brand = isTeam ? "Taveni" : "Compagnon";
-    const other = isTeam ? "Compagnon" : "Taveni";
+    const brand = isTeam ? "Taveni" : "Odalio";
+    const other = isTeam ? "Odalio" : "Taveni";
     const root = routes[language];
     const path = name + "/";
-    const t = key => copy[name[0] + key];
+    const prefix = isTeam ? "t" : "c";
+    const t = key => copy[prefix + key];
     const url = origin + root + path;
     const title = brand + " · " + t("Title") + " | Hylé Labs";
     $("title").text(title);
@@ -122,7 +123,7 @@ export function productPage(html, language, name, contract, routes, origin) {
     $(".brand").attr("href", root);
     $('header nav a[href^="#"],header .catalog a[href^="#"]').each((_, node) => {
         const id = $(node).attr("href").slice(1);
-        $(node).attr("href", root + (["taveni","compagnon"].includes(id) ? id + "/" : "#" + id));
+        $(node).attr("href", root + (["taveni","odalio"].includes(id) ? id + "/" : "#" + id));
     });
     $("dialog").remove();
     const parts = [1,2,3];
@@ -130,7 +131,7 @@ export function productPage(html, language, name, contract, routes, origin) {
     const moments = parts.map(i => {
         const visual = isTeam
             ? `<div class="stores" aria-hidden="true" data-count="${i === 1 ? 120 : 12}">${"<i></i>".repeat(120)}</div>`
-            : `<img width="1095" height="579" src="/assets/screens/compagnon-${i === 3 ? "rain" : "sun"}.webp" alt="${dict[i === 3 ? "cAfterAlt" : "cBeforeAlt"]}" loading="lazy">`;
+            : `<img width="1095" height="579" src="/assets/screens/odalio-${i === 3 ? "rain" : "sun"}.webp" alt="${dict[i === 3 ? "cAfterAlt" : "cBeforeAlt"]}" loading="lazy">`;
         return `<section class="moment" id="moment${i}">
             <div><h3>${t("At"+i)}</h3><blockquote>${t("Q"+i)}</blockquote><p>${t("R"+i)}</p></div>
             ${visual}
@@ -138,9 +139,9 @@ export function productPage(html, language, name, contract, routes, origin) {
     }).join("");
     $("main").attr("class","product "+name).html(`
         <section class="wrap opening">
-            <div><h1><span>${isTeam ? taveniLogo : '<svg aria-hidden="true"><use href="#sun"/></svg>Compagnon'}</span>${t("Title")}</h1>
+            <div><h1><span>${isTeam ? taveniLogo : '<svg aria-hidden="true"><use href="#sun"/></svg>Odalio'}</span>${t("Title")}</h1>
             <p>${t("Intro")}</p><a class="pill" href="#scenario">${dict.example}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-            <small class="state">${dict[name[0]+"Status"]}</small></div>
+            <small class="state">${dict[prefix+"Status"]}</small></div>
             ${feature(isTeam?"memoire":"voyage", language, t("Film"), dict)}
         </section>
         <section id="scenario"><div class="wrap">
@@ -154,10 +155,10 @@ export function productPage(html, language, name, contract, routes, origin) {
         </div></section>
         <section class="wrap takeaway">
             <div><span class="eyebrow">${t("How")}</span><h2>${t("Why")}</h2></div>
-            <div><p>${t("Detail")}</p><a class="read-product" href="${root}#film-${name}-1">${dict[name[0]+"Film"]} · 0:24<svg aria-hidden="true"><use href="#triangle"/></svg></a></div>
+            <div><p>${t("Detail")}</p><a class="read-product" href="${root}#film-${name}-1">${dict[prefix+"Film"]} · 0:24<svg aria-hidden="true"><use href="#triangle"/></svg></a></div>
         </section>
-        <section class="wrap enquiry" id="contact"><div><strong>${dict[name[0]+"Status"]}</strong><p>${t("Ask")}</p></div>
-            <a class="pill" href="${dict[brand+"Link"]}">${dict[name[0]+"Mail"]}<svg aria-hidden="true"><use href="#arrow"/></svg></a></section>
+        <section class="wrap enquiry" id="contact"><div><strong>${dict[prefix+"Status"]}</strong><p>${t("Ask")}</p></div>
+            <a class="pill" href="${dict[brand+"Link"]}">${dict[prefix+"Mail"]}<svg aria-hidden="true"><use href="#arrow"/></svg></a></section>
         <a class="wrap also" href="${root+other.toLowerCase()}/">${copy.other} <strong>${other}</strong><svg aria-hidden="true"><use href="#arrow"/></svg></a>`);
     return $.html().replace(/[ \t]+$/gm,"");
 }

@@ -26,14 +26,14 @@ export function loadSiteContract() {
             ogImage: 'assets/og-' + lang + '.png', schemaDescription: dict.tBody
         };
         subtitles[lang] = {};
-        for (const product of ["taveni", "compagnon"]) {
+        for (const product of ["taveni", "odalio"]) {
             const lines = captions[product].map(row => row[index]);
             if (lines.some(text => !text)) throw new Error("Missing captions for " + lang);
             subtitles[lang][product] = lines;
             dict[product + "Story"] = lines.join(" ");
         }
-        for (const name of ["Taveni", "Compagnon", "Hylé Labs"]) {
-            const subject = name === "Taveni" ? dict.tMail : name === "Compagnon" ? dict.cMail : name;
+        for (const name of ["Taveni", "Odalio", "Hylé Labs"]) {
+            const subject = name === "Taveni" ? dict.tMail : name === "Odalio" ? dict.cMail : name;
             const body = greeting + " " + name + (lang === "zh" ? "。" : ".");
             dict[name.split(" ")[0] + "Link"] = "mailto:contact@hyle-labs.net?subject=" + encodeURIComponent(subject) +
                 "&body=" + encodeURIComponent(body);

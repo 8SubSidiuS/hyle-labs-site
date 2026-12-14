@@ -3,7 +3,7 @@
 7.05|Vous voyez de qui je parle ?|Know who I mean?|¿Sabes de quién hablo?|你知道我说的是谁吧？
 8.62|C’est souvent la même qui passe le voyage à répondre aux questions.|Often the same person who spends the whole trip answering questions.|Suele ser la que se pasa el viaje respondiendo preguntas.|往往也是那位一路都在回答问题的人。
 12.09|À quelle heure on part ? On dort où, ce soir ? C’est loin de la gare ?|When do we leave? Where are we staying tonight? Far from the station?|¿A qué hora salimos? ¿Dónde dormimos hoy? ¿Está lejos de la estación?|几点出发？今晚住哪儿？离车站远吗？
-17.45|Avant le départ, dans Compagnon, je rassemble nos étapes,|Before leaving, I use Compagnon to gather our stops,|Antes de salir, en Compagnon reúno las etapas,|出发前，我在 Compagnon 里整理各站行程、
+17.45|Avant le départ, je rassemble nos étapes,|Before leaving, I gather our stops,|Antes de salir, reúno las etapas,|出发前，我整理各站行程、
 21.22|les adresses des hôtels et nos billets de train.|hotel addresses and train tickets.|las direcciones de los hoteles y los billetes de tren.|酒店地址和火车票。
 24|Je peux reprendre le voyage jour par jour.|I can go through our trip day by day.|Puedo repasar el viaje día a día.|可以按天查看计划。
 26.9|De Tokyo à Kyoto. Puis de Kyoto à Osaka.|Tokyo to Kyoto. Then Kyoto to Osaka.|De Tokio a Kioto. Y de Kioto a Osaka.|从东京到京都，再从京都到大阪。
@@ -19,4 +19,4 @@
 62.55|Dans la rue, je retrouve l’adresse du musée en japonais.|Out on the street, I find the museum address in Japanese.|En la calle encuentro la dirección del museo en japonés.|走在路上，我找到了博物馆的日文地址。
 65.7|Je peux la montrer, tout simplement.|I can just show it to someone.|Solo tengo que enseñarla.|直接给人看就行了。
 67.8|Et cette fois, quand on me demande ce qu’on fait après… je lève les yeux.|This time, when they ask what we’ll do next… I look up.|Y esta vez, cuando me preguntan qué hacemos después… levanto la mirada.|这次，他们问我接下来做什么时，我抬起头。
-72.8|Compagnon. Votre carnet de voyage.|Compagnon. Your travel journal.|Compagnon. Tu cuaderno de viaje.|Compagnon。你的旅行手册。
+72.8|Odalio. Votre carnet de voyage.|Odalio. Your travel journal.|Odalio. Tu cuaderno de viaje.|Odalio。你的旅行手册。

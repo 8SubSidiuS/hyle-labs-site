@@ -101,8 +101,8 @@ const setLocalizedMetadata = ($, language, contract) => {
     software.url = canonicalUrl;
     software.description = meta.schemaDescription;
     software.inLanguage = htmlLang;
-    const travel = graph.find(item => item.name === "Compagnon");
-    travel["@id"] = travel.url = canonicalUrl + "#compagnon";
+    const travel = graph.find(item => item.name === "Odalio");
+    travel["@id"] = travel.url = canonicalUrl + "#odalio";
     travel.description = contract.translations[language].cBody;
     // The locale describes this page, not the languages supported by either product.
     delete travel.inLanguage;
@@ -142,7 +142,7 @@ function cueTimes(name, language) {
     // The fourth shot has two spoken beats. Keep the subtitle break on the recorded pause.
     const breaks = {
         taveni: { fr: 16.65, en: 17.1, es: 16.9, zh: 17.1 },
-        compagnon: { fr: 16.95, en: 16.6, es: 17, zh: 16.85 }
+        odalio: { fr: 16.95, en: 16.6, es: 17, zh: 16.85 }
     };
     return [0, 4, 9, 14, breaks[name][language], 20, 24];
 }
@@ -202,7 +202,7 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
 };
 
 export const renderSitemap = (contract) => {
-    const entries = ["", "taveni/", "compagnon/"].flatMap(path => Object.entries(localeRoutes).map(([language, route]) => {
+    const entries = ["", "taveni/", "odalio/"].flatMap(path => Object.entries(localeRoutes).map(([language, route]) => {
         const alternates = Object.entries(localeRoutes).map(([alternateLanguage, alternateRoute]) =>
             `    <xhtml:link rel="alternate" hreflang="${contract.supportedLanguages[alternateLanguage].htmlLang}" href="${siteOrigin}${alternateRoute}${path}"/>`
         );
@@ -226,6 +226,26 @@ export const renderSitemap = (contract) => {
     ].join("\n");
 };
 
+// GitHub Pages serves static files. Keep previously published links in each language.
+function previousProductPage(language, contract) {
+    const target = localeRoutes[language] + "odalio/";
+    const label = contract.translations[language].cMore;
+    return `<!DOCTYPE html>
+<html lang="${contract.supportedLanguages[language].htmlLang}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Odalio · Hylé Labs</title>
+    <link rel="canonical" href="${siteOrigin}${target}">
+    <script>location.replace("${target}" + location.search + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
+</head>
+<body><a href="${target}">${label}</a></body>
+</html>
+`;
+}
+
 export const generateLocalizedArtifacts = (root = repoRoot) => {
     const sourceHtml = readFileSync(resolve(root, "_docs/index.template.html"), "utf8");
     const contract = loadSiteContract(root);
@@ -236,7 +256,9 @@ export const generateLocalizedArtifacts = (root = repoRoot) => {
     for (const [language, relativePath] of Object.entries(generatedLocaleFiles)) {
         const home = renderLocalizedPage(language, sourceHtml, contract);
         artifacts.set(relativePath, home);
-        for (const product of ["taveni", "compagnon"]) {
+        artifacts.set(localeRoutes[language].slice(1) + "compagnon/index.html",
+            previousProductPage(language, contract));
+        for (const product of ["taveni", "odalio"]) {
             artifacts.set(localeRoutes[language].slice(1) + product + "/index.html",
                 productPage(home, language, product, contract, localeRoutes, siteOrigin));
         }

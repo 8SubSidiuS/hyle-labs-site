@@ -3,7 +3,7 @@
 > Hylé Labs est un éditeur de logiciels indépendant à Lyon, en France. Ses deux produits aident les personnes à préparer une décision et à en garder le contrôle.
 
 - [Taveni](https://hyle-labs.net/#taveni) aide les équipes à retrouver les décisions et les actions issues de leurs réunions. Un envoi vers un outil externe requiert une approbation humaine explicite du contenu. Évaluation sur demande.
-- [Compagnon](https://hyle-labs.net/#compagnon) est le nom de travail d’un carnet de voyage en développement privé. Les voyageurs choisissent les modifications de leur itinéraire. Aucun accès public ni date de sortie annoncée.
+- [Odalio](https://hyle-labs.net/odalio/) est un carnet de voyage en développement privé. Les voyageurs choisissent les modifications de leur itinéraire. Aucun accès public ni date de sortie annoncée.
 - Les films sont des scénarios fictifs illustrés. Ils ne constituent pas des démonstrations de fonctionnalités en production.
 
 ## Pages

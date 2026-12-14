@@ -10,7 +10,7 @@
   const code = ["cn", "mandarin", "中文"].includes(lang) ? "zh" : lang?.slice(0, 2);
   if (["fr", "en", "es", "zh"].includes(code) && loc.protocol !== "file:") {
     url.searchParams.delete("lang");
-    const product = url.pathname.match(/^\/(?:en\/|es\/|zh\/)?(taveni|compagnon)\/(?:index\.html)?$/);
+    const product = url.pathname.match(/^\/(?:en\/|es\/|zh\/)?(taveni|odalio)\/(?:index\.html)?$/);
     loc.replace((code === "fr" ? "/" : "/" + code + "/") + (product ? product[1] + "/" : "") + url.search + url.hash);
     return;
   }
@@ -26,8 +26,14 @@
   const dialog = get("cinema");
 
   function navigate() {
-    const hash = loc.hash.slice(1);
-    const match = /^film-(taveni|compagnon)-([1-6])$/.exec(hash);
+    // Previously shared home anchors and chapter links still open the same content.
+    const original = loc.hash.slice(1);
+    const hash = original.replace(/^(film-)?compagnon(?=-|$)/, "$1odalio");
+    if (hash !== original && get(hash)) {
+      history.replaceState(null, "", loc.pathname + loc.search + "#" + hash);
+      get(hash).scrollIntoView();
+    }
+    const match = /^film-(taveni|odalio)-([1-6])$/.exec(hash);
     if (match) return show(get(match[1]), +match[2]);
     const id = {questions:"faq", "hyle-labs":"studio", contenu:"main"}[hash];
     if (typeof id === "string") get(id).scrollIntoView();
