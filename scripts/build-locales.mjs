@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { load } from "cheerio";
 import { minify_sync } from "terser";
 
-import { addStories, productPage, longTracks } from "./stories.mjs";
+import { addStories, productPage, longTracks, localizedStem } from "./stories.mjs";
 import { loadSiteContract } from "./site-contract.mjs";
 
 export const siteOrigin = "https://hyle-labs.net";
@@ -182,13 +182,17 @@ export const renderLocalizedPage = (language, sourceHtml, contract) => {
             rows.append($("<li>").append(play, link));
         });
         card.append("<template>" + rows.html() + "</template>");
-        const file = language === "fr" ? name : name + "-" + language;
+        const file = localizedStem(name, language);
         $(node).attr("href", "/assets/films/" + file + ".mp4");
         $(node).attr("data-portrait", "/assets/films/" + file + "-portrait.mp4");
     });
     $("#taveni-images img").each((_, node) => {
         const image = $(node);
         image.attr("src", image.attr("src").replace("taveni-fr-", "taveni-" + language + "-"));
+    });
+    $("#odalio-images img").each((_, node) => {
+        const image = $(node);
+        image.attr("src", image.attr("src").replace("odalio-", localizedStem("odalio", language) + "-"));
     });
     $(".language-button").removeAttr("aria-current");
     $(`.language-button[data-lang="${language}"]`).attr("aria-current", "page");

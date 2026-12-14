@@ -187,7 +187,7 @@ test("the two interface comparisons are localized and usable without scripts", (
             assert.equal(shots.length, 2);
             const files = name === "taveni" ? ["empty", "saved"] : ["sun", "rain"];
             shots.each((i, el) => {
-                const stem = name === "taveni" ? name + "-" + locale : name;
+                const stem = name === "odalio" && locale === "fr" ? name : name + "-" + locale;
                 const src = "/assets/screens/" + stem + "-" + files[i] + ".webp";
                 assert.equal($(el).attr("src"), src);
                 assert($(el).attr("alt").trim());
@@ -248,7 +248,8 @@ test("the three longer films have transcripts and four matching caption tracks, 
         assert.equal(home("#films .full-films a").length, 3);
         for (const [path, film] of [["", "manifeste"], ["taveni/", "memoire"], ["odalio/", "voyage"]]) {
             const $ = load(pages.get(route.slice(1) + path + "index.html"));
-            const href = "/assets/films/" + film + ".mp4";
+            const suffix = locale === "fr" ? "" : "-" + locale;
+            const href = "/assets/films/" + film + suffix + ".mp4";
             assert.equal($("#feature").attr("href"), href);
             assert(readFileSync(resolve(repoRoot, href.slice(1))).length < 13_000_000);
             assert.equal($("video[src], video source, video[autoplay]").length, 0);
@@ -269,6 +270,19 @@ test("the three longer films have transcripts and four matching caption tracks, 
             assert($("#feature").attr("aria-label").startsWith($("#feature span").text().replace(/1:\d+$/, "")));
             assert($(".brand").attr("aria-label").includes("Hylé Labs"));
             assert($("#locale summary").attr("aria-label").includes($("#locale summary span").text()));
+        }
+    }
+});
+
+test("Odalio uses the matching localized itinerary in all three stages", () => {
+    const pages = generateLocalizedArtifacts(repoRoot);
+    for (const [locale, route] of Object.entries(localeRoutes)) {
+        const $ = load(pages.get(route.slice(1) + "odalio/index.html"));
+        const stem = locale === "fr" ? "odalio" : "odalio-" + locale;
+        assert.deepEqual($(".moment img").toArray().map(node => $(node).attr("src")),
+            ["sun", "sun", "rain"].map(scene => `/assets/screens/${stem}-${scene}.webp`));
+        if (locale !== "fr") {
+            assert.doesNotMatch($("#moment1 img").attr("alt"), /French|en francés|法语/);
         }
     }
 });

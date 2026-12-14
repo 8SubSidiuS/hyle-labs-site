@@ -42,6 +42,11 @@ const chapterCues = {
     voyage: [[0, "tickets"], [5, "stages"], [9, "rain"], [14, "choice"]]
 };
 
+// Keep the original French asset URLs for existing links.
+export function localizedStem(name, language) {
+    return language === "fr" ? name : name + "-" + language;
+}
+
 function feature(name, language, title, dict) {
     const copy = Object.fromEntries(rows("stories", language));
     const tracks = locales.map((code, i) =>
@@ -59,7 +64,7 @@ function feature(name, language, title, dict) {
         `<section><button hidden value="${start}"><svg aria-hidden="true"><use href="#triangle"/></svg>${stamp} · ${label}</button><div>${text}</div></section>`).join("");
     const duration = name === "manifeste" ? "1:02" : "1:18";
     return `<figure class="feature">
-        <a id="feature" href="/assets/films/${name}.mp4" aria-haspopup="dialog" aria-label="${title} ${duration} · ${copy.film}">
+        <a id="feature" href="/assets/films/${localizedStem(name, language)}.mp4" aria-haspopup="dialog" aria-label="${title} ${duration} · ${copy.film}">
             <img width="1280" height="720" src="/assets/films/${name}.webp" alt="" ${name === "manifeste" ? 'loading="lazy"' : 'fetchpriority="high"'}>
             <span><svg aria-hidden="true"><use href="#triangle"/></svg>${title} <time>${duration}</time></span>
         </a>
@@ -131,7 +136,7 @@ export function productPage(html, language, name, contract, routes, origin) {
     const moments = parts.map(i => {
         const visual = isTeam
             ? `<div class="stores" aria-hidden="true" data-count="${i === 1 ? 120 : 12}">${"<i></i>".repeat(120)}</div>`
-            : `<img width="1095" height="579" src="/assets/screens/odalio-${i === 3 ? "rain" : "sun"}.webp" alt="${dict[i === 3 ? "cAfterAlt" : "cBeforeAlt"]}" loading="lazy">`;
+            : `<img width="1095" height="579" src="/assets/screens/${localizedStem("odalio", language)}-${i === 3 ? "rain" : "sun"}.webp" alt="${dict[i === 3 ? "cAfterAlt" : "cBeforeAlt"]}" loading="lazy">`;
         return `<section class="moment" id="moment${i}">
             <div><h3>${t("At"+i)}</h3><blockquote>${t("Q"+i)}</blockquote><p>${t("R"+i)}</p></div>
             ${visual}
