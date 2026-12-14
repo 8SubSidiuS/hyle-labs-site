@@ -6,7 +6,7 @@
 24|Avec Taveni, vous pouvez revenir aux mots exacts d’une réunion.|Taveni takes you back to the exact words spoken in a meeting.|Con Taveni puedes volver a las palabras exactas de una reunión.|用 Taveni，你可以回到会议中的原话。
 28.1|Qui s’est engagé ? Pour quand ?|Who made the commitment? By when?|¿Quién se comprometió? ¿Para cuándo?|谁答应了？什么时候完成？
 30.9|Vous vérifiez le passage, puis vous décidez de ce que vous partagez.|Check the passage, then decide what to share.|Compruebas el fragmento y decides qué compartir.|核对原话后，由你决定分享什么。
-35.45|Votre voyage tient dans un carnet.|Your whole trip fits in a journal.|Tu viaje cabe en un cuaderno.|整趟旅程都装进一本手册。
+35.45|Avec Odalio, votre voyage tient dans un carnet.|With Odalio, your whole trip fits in a journal.|Con Odalio, tu viaje cabe en un cuaderno.|有了 Odalio，整趟旅程都装进一本手册。
 38.9|Si la journée change, votre assistant peut proposer un détour.|If plans change, your assistant can suggest a detour.|Si cambia el día, tu asistente puede sugerir otra ruta.|计划有变，助手可以提议换条路线。
 42.85|Vous gardez le train de midi. Le reste de la matinée vous appartient.|You keep the noon train. The rest of the morning is yours.|Mantienes el tren de mediodía. El resto de la mañana es tuyo.|中午的车照坐，上午的时间由你安排。
 47|C’est à ça qu’on reconnaît un logiciel utile.|That’s how you recognise useful software.|Así se reconoce un programa útil.|软件是否有用，
