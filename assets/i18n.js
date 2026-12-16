@@ -80,7 +80,7 @@ export const copy = {
     cFilm: ["Kyoto sous la pluie", "Kyoto in the rain", "Kioto bajo la lluvia", "雨中的京都"],
     watch: ["Voir le film", "Watch film", "Ver el corto", "观看影片"],
     chapters: ["Écouter un passage", "Jump to a line", "Escuchar un fragmento", "选择片段播放"],
-    fiction: ["Fiction · Voix générée par IA · Musique originale", "Fiction · AI-generated voice · Original score", "Ficción · Voz generada por IA · Música original", "虚构故事 · AI 配音 · 原创音乐"],
+    fiction: ["Fiction · Voix générée par IA · Musique créée avec l’IA", "Fiction · AI-generated voice · AI-assisted music", "Ficción · Voz generada por IA · Música creada con IA", "虚构故事 · AI 配音与配乐"],
     transcript: ["Version texte du film", "Film transcript", "Transcripción del corto", "阅读短片文字版"],
     next: ["Voir aussi", "Watch next", "Ver también", "另一部短片"],
     close: ["Fermer", "Close", "Cerrar", "关闭"],
