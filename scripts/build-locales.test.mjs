@@ -287,6 +287,23 @@ test("Odalio uses the matching localized itinerary in all three stages", () => {
     }
 });
 
+test("home and product pages keep the registered identity without publishing a VAT number", () => {
+    const pages = generateLocalizedArtifacts(repoRoot);
+    for (const route of Object.values(localeRoutes)) {
+        for (const section of ["", "taveni/", "odalio/"]) {
+            const file = route.slice(1) + section + "index.html";
+            const $ = load(pages.get(file));
+            const legal = $("#legal").text();
+            assert.match(legal, /SIREN 101 857 431 · RCS Lyon/, file);
+            assert.doesNotMatch(legal, /\b(?:TVA|VAT|IVA)\b|FR(?:[\s.-]*\d){11}/i, file);
+            const graph = JSON.parse($('script[type="application/ld+json"]').text())["@graph"];
+            const organization = graph.find(item => item["@type"] === "Organization");
+            assert.equal(organization.identifier.value, "101857431", file);
+            assert(!Object.hasOwn(organization, "vatID"), file);
+        }
+    }
+});
+
 test("product navigation, canonical URLs, language switches and examples maintain context", () => {
     const pages = generateLocalizedArtifacts(repoRoot);
     for (const route of Object.values(localeRoutes)) {
