@@ -108,6 +108,7 @@ export const copy = {
     invite: ["Une question, une idée ?", "A question or an idea?", "¿Una pregunta, una idea?", "有问题或想法？"],
     privacy: ["Confidentialité", "Privacy", "Privacidad", "隐私政策"],
     legal: ["Mentions légales", "Legal notice", "Aviso legal", "法律声明"],
+    vatLabel: ["TVA intracommunautaire", "EU VAT number", "NIF-IVA intracomunitario", "欧盟增值税号"],
     director: ["Directeur de publication", "Publishing director", "Director de publicación", "出版负责人"],
     host: ["Hébergement", "Hosting", "Alojamiento", "网站托管"],
     back: ["Retour en haut", "Back to top", "Volver arriba", "返回顶部"]

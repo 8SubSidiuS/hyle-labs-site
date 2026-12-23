@@ -172,6 +172,7 @@ for (const [language, page] of Object.entries(pages)) {
     assert(organization && software && faq, `${language} JSON-LD graph is incomplete`);
     assert.equal(organization["@id"], `${siteOrigin}/#organization`);
     assert.equal(organization.url, `${siteOrigin}/`);
+    assert.equal(organization.vatID, "FR92101857431");
     assert.equal(organization.identifier.propertyID, "SIREN");
     assert.equal(organization.identifier.value, "101857431");
     assert.deepEqual(
